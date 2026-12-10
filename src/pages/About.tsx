@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BadgeCheck, MapPin, GraduationCap, Briefcase } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, MapPin, Briefcase } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -16,10 +16,10 @@ const About = () => {
     <div className="min-h-screen bg-background text-foreground">
       <SEO
         title="About Md Shahed — CEO & Founder of Shahed IT | Rajshahi, Bangladesh"
-        description="About Md Shahed: CEO & Founder of Shahed IT (est. 2019), CNPI CSE alumnus, and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. Next.js, Node.js, Express.js & PostgreSQL."
+        description="About Md Shahed: CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. Next.js, Node.js, Express.js & PostgreSQL."
         canonical="https://shahed.com.bd/about"
         type="profile"
-        keywords="About Md Shahed, Shahed IT, Md Shahed Rajshahi, CNPI, Next.js developer Bangladesh"
+        keywords="About Md Shahed, Shahed IT, Md Shahed Rajshahi, Next.js developer Bangladesh"
       />
       <Navbar onOpenSearch={() => setOpen(true)} />
 
@@ -58,10 +58,6 @@ const About = () => {
                     <span>CEO &amp; Founder at Shahed IT (2019 – Present)</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <GraduationCap className="w-3.5 h-3.5 text-primary" />
-                    <span>Chapainawabganj Govt. Polytechnic Institute (CNPI)</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <MapPin className="w-3.5 h-3.5 text-primary" />
                     <span>Rajshahi, Bangladesh</span>
                   </div>
@@ -73,9 +69,7 @@ const About = () => {
               <p>
                 I'm <strong className="text-foreground font-semibold">Md Shahed</strong>, a Bangladeshi entrepreneur and
                 Senior Full-Stack Web Developer based in <strong className="text-foreground font-medium">Rajshahi</strong>.
-                My background in Computer Science &amp; Engineering at{" "}
-                <strong className="text-foreground font-medium">Chapainawabganj Govt. Polytechnic Institute (CNPI)</strong>{" "}
-                shaped how I think about software — clean fundamentals, structured data, and pragmatic problem solving.
+                My engineering approach is rooted in clean fundamentals, structured relational data, and pragmatic problem solving.
               </p>
               <p>
                 In <strong className="text-foreground font-medium">2019</strong>, I founded{" "}

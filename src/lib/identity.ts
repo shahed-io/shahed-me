@@ -25,7 +25,7 @@ export const PERSON_ALTERNATE_NAMES = [
 export const PERSON_JOB_TITLE = "CEO & Founder of Shahed IT · Senior Full-Stack Web Developer";
 
 export const DISAMBIGUATING_DESCRIPTION =
-  "Official website of Md Shahed, CEO & Founder of Shahed IT and Senior Full-Stack Web Developer from Rajshahi, Bangladesh (CNPI CSE alumnus). Contact: ceo@shahed.com.bd · +880 1823-378888. This site is the personal brand of this developer and entrepreneur — not other public figures who share the same name.";
+  "Official website of Md Shahed, CEO & Founder of Shahed IT and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Contact: ceo@shahed.com.bd · +880 1823-378888. This site is the personal brand of this developer and entrepreneur — not other public figures who share the same name.";
 
 export const PERSON_DESCRIPTION =
   "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. CEO & Founder of Shahed IT (est. 2019), specializing in Next.js, Node.js, Express.js, PostgreSQL, TypeScript, e-commerce systems, and technical SEO.";
@@ -82,10 +82,6 @@ export const personJsonLd = {
   telephone: "+8801823378888",
   gender: "Male",
   nationality: "Bangladeshi",
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "Chapainawabganj Govt. Polytechnic Institute (CNPI)",
-  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Rajshahi",

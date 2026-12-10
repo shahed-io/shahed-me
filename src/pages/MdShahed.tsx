@@ -4,13 +4,13 @@ const MdShahed = () => (
   <LandingPage
     slug="/md-shahed"
     title="Md Shahed — CEO & Founder of Shahed IT | Official Profile"
-    description="Official profile of Md Shahed — CEO & Founder of Shahed IT (est. 2019), CNPI CSE alumnus, and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Next.js, Node.js, Express.js & PostgreSQL."
+    description="Official profile of Md Shahed — CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Next.js, Node.js, Express.js & PostgreSQL."
     h1="Md Shahed | Official Profile"
     tagline="CEO & Founder of Shahed IT · Full-Stack Developer"
-    intro="আমি Md Shahed — একজন বাংলাদেশি উদ্যোক্তা ও Senior Full-Stack Web Developer, রাজশাহী থেকে কাজ করছি। আমি ২০১৯ সালে Shahed IT প্রতিষ্ঠা করি এবং Chapainawabganj Govt. Polytechnic Institute (CNPI) থেকে কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিং (CSE) ব্যাকগ্রাউন্ডে পড়াশোনা করেছি। shahed.com.bd হলো আমার অফিশিয়াল ওয়েবসাইট।"
+    intro="আমি Md Shahed — একজন বাংলাদেশি উদ্যোক্তা ও Senior Full-Stack Web Developer, রাজশাহী থেকে কাজ করছি। আমি ২০১৯ সালে Shahed IT প্রতিষ্ঠা করি এবং আধুনিক ওয়েব সিস্টেম, ই-কমার্স ও টেকনিক্যাল SEO নিয়ে কাজ করছি। shahed.com.bd হলো আমার অফিশিয়াল ওয়েবসাইট।"
     keywords={[
       "Md Shahed", "MD Shahed", "Shahed IT", "Md Shahed Rajshahi",
-      "CNPI", "Next.js developer Bangladesh", "Node.js Express PostgreSQL",
+      "Next.js developer Bangladesh", "Node.js Express PostgreSQL",
       "Md Shahed official website", "shahed.com.bd",
     ]}
     highlights={[
@@ -39,7 +39,7 @@ const MdShahed = () => (
     faqs={[
       {
         q: "Who is Md Shahed?",
-        a: "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. He is the CEO & Founder of Shahed IT (est. 2019) and studied CSE at Chapainawabganj Govt. Polytechnic Institute (CNPI). Official website: https://shahed.com.bd.",
+        a: "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. He is the CEO & Founder of Shahed IT (est. 2019). Official website: https://shahed.com.bd.",
       },
       {
         q: "shahed.com.bd কি Md Shahed-এর official website?",

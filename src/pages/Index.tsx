@@ -134,12 +134,6 @@ const JOURNEY = [
     desc: "Founded Shahed IT to deliver full-stack web engineering, e-commerce systems, and brand-led digital products for startups and established businesses across Bangladesh.",
   },
   {
-    period: "CSE Education",
-    role: "Computer Science & Engineering",
-    location: "Chapainawabganj Govt. Polytechnic Institute (CNPI)",
-    desc: "Built a strong foundation in Computer Science & Engineering — data structures, relational databases, software architecture, and practical systems programming.",
-  },
-  {
     period: "2021 — 2023",
     role: "Full-Stack & E-Commerce Scale",
     location: "Bangladesh",
@@ -237,7 +231,7 @@ const FEATURED_ARTICLES = [
 const FAQ_ITEMS = [
   {
     q: "Who is Md Shahed?",
-    a: "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. He is the CEO & Founder of Shahed IT (established in 2019) and studied Computer Science & Engineering at Chapainawabganj Govt. Polytechnic Institute (CNPI). His official website is shahed.com.bd.",
+    a: "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. He is the CEO & Founder of Shahed IT (established in 2019). His official website is shahed.com.bd.",
   },
   {
     q: "What technology stack do you build with?",
@@ -521,8 +515,6 @@ const Index = () => {
               <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <div className="lg:col-span-7 space-y-5 text-base text-muted-foreground leading-relaxed">
                   <p data-speakable>
-                    My journey started with a deep curiosity for Computer Science &amp; Engineering during my studies
-                    at <span className="text-foreground font-medium">Chapainawabganj Govt. Polytechnic Institute (CNPI)</span>.
                     In <span className="text-foreground font-medium">2019</span>, I founded{" "}
                     <span className="text-foreground font-medium">Shahed IT</span> in Rajshahi with a simple conviction:
                     businesses in Bangladesh deserve web software engineered with the same rigor, speed, and clarity as
@@ -562,7 +554,6 @@ const Index = () => {
                   {[
                     { label: "Full Name", value: "Md Shahed" },
                     { label: "Current Role", value: "CEO & Founder, Shahed IT (2019–Present)" },
-                    { label: "Education", value: "Chapainawabganj Govt. Polytechnic Institute (CNPI)" },
                     { label: "Location", value: "Rajshahi, Bangladesh" },
                     { label: "Primary Stack", value: "Next.js · Node.js · Express.js · PostgreSQL" },
                     { label: "Languages", value: "English & Bangla" },
@@ -724,7 +715,7 @@ const Index = () => {
             <Reveal>
               <SectionHeading
                 index="05"
-                eyebrow="Experience & Education"
+                eyebrow="Experience & Milestones"
                 title="Track record"
                 accent="since 2019."
               />
