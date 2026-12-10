@@ -13,6 +13,10 @@
   --muted: 210 40% 96.5%;           /* #F1F5F9 Soft Porcelain */
   --muted-foreground: 215 16% 42%;  /* #5B677A Crisp Graphite */
   --border: 214 32% 91%;            /* #E2E8F0 Hairline Slate */
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {

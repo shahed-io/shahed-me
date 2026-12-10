@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getBlogPost } from "@/lib/api";
+import { getBlogPost, getBlogPosts } from "@/lib/api";
+
+export async function generateStaticParams() {
+  const { posts } = await getBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export default async function BlogPostPage({
   params,

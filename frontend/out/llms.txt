@@ -1,0 +1,33 @@
+# Md Shahed | Official Website
+
+> This is the official website of Md Shahed (also written as MD Shahed, Md. Shahed, Mohammad Shahed, Shahed, or শাহেদ) — a Bangladeshi web developer and entrepreneur proudly representing Bangladesh.
+
+Md Shahed builds modern websites, e-commerce platforms, and digital brands using React.js, Next.js, TypeScript, and SEO. Official domain: https://shahed.com.bd.
+
+This personal brand is not affiliated with other public figures who share the same name.
+
+## Identity
+
+- Official website: https://shahed.com.bd
+- Name variants: Md Shahed; MD Shahed; Md. Shahed; Mohammad Shahed; Shahed; শাহেদ
+- Role: Web Developer & Entrepreneur
+- Location: Representing Bangladesh
+- Email: ceo@shahed.com.bd
+- Phone: +880 1823-378888
+- GitHub: https://github.com/shahed-io
+- LinkedIn: https://linkedin.com/in/shahed-io
+- Facebook: https://facebook.com/shahed.io
+
+## Pages
+
+- [Home](/): Official website of Md Shahed.
+- [Who is Md Shahed](/md-shahed): Official profile and identity page.
+- [About](/about): Biography of Md Shahed.
+- [Web Developer](/md-shahed-web-developer): React, Next.js and TypeScript services.
+- [Timeline](/timeline): Career and project timeline.
+- [Shahed Business](/shahed-business): Business ventures.
+- [Contact](/contact): Email, phone, and WhatsApp.
+
+## Optional
+
+- [Sitemap](/sitemap.xml): XML sitemap of all indexable pages.

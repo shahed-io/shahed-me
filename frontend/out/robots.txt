@@ -1,0 +1,105 @@
+# Robots.txt for shahed.com.bd
+# Optimized for maximum search visibility
+
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /ceo
+Disallow: /ceo/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /ceo
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /ceo
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Social preview crawlers
+User-agent: Twitterbot
+Allow: /
+User-agent: facebookexternalhit
+Allow: /
+User-agent: LinkedInBot
+Allow: /
+User-agent: WhatsApp
+Allow: /
+User-agent: TelegramBot
+Allow: /
+User-agent: Discordbot
+Allow: /
+
+# SEMrush Crawlers (Site Audit, Position Tracking & Backlink Analytics)
+User-agent: SemrushBot
+Allow: /
+Disallow: /ceo
+Disallow: /dashboard
+
+User-agent: SemrushBot-SA
+Allow: /
+
+User-agent: SemrushBot-BA
+Allow: /
+
+User-agent: SemrushBot-SI
+Allow: /
+
+User-agent: SemrushBot-SWA
+Allow: /
+
+User-agent: SemrushBot-CT
+Allow: /
+
+# Allow AI assistants to index for AI Overviews / answers
+User-agent: Google-Extended
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+# Block training-only scrapers that do not surface search results
+User-agent: CCBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+
+Sitemap: https://shahed.com.bd/sitemap.xml
+

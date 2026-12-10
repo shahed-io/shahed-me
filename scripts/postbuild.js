@@ -1,23 +1,24 @@
 "use strict";
 
 /**
- * Hostinger's post-build check looks for an output directory (default `dist`) at the
- * repository root. This project is a Node.js web app (Express + Next.js, started via
- * `server.js`), so the real artifacts live in `backend/dist` and `frontend/.next`.
- * This step creates a root `dist/` with the public static assets and a build manifest
- * so the check always finds an output directory, whatever framework preset is stored.
+ * Copies the Next.js static export (`frontend/out`) into root `dist/` so Hostinger
+ * serves the full Next.js website even when the hosting preset points to `dist/`,
+ * while `backend/dist` + `frontend/.next` remain ready for `node server.js`.
  */
 const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
 const dist = path.join(root, "dist");
+const staticOut = path.join(root, "frontend", "out");
 const publicDir = path.join(root, "frontend", "public");
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
-if (fs.existsSync(publicDir)) {
+if (fs.existsSync(staticOut)) {
+  fs.cpSync(staticOut, dist, { recursive: true });
+} else if (fs.existsSync(publicDir)) {
   fs.cpSync(publicDir, dist, { recursive: true });
 }
 
@@ -26,11 +27,12 @@ fs.writeFileSync(
   JSON.stringify(
     {
       app: "shahed-me",
-      type: "node-web-app",
+      type: "nextjs-express-fullstack",
       entry: "server.js",
       start: "npm start",
       backendBuild: "backend/dist",
       frontendBuild: "frontend/.next",
+      staticExport: fs.existsSync(staticOut),
       builtAt: new Date().toISOString(),
     },
     null,
@@ -38,4 +40,4 @@ fs.writeFileSync(
   )
 );
 
-console.log("[postbuild] Created root dist/ output directory for Hostinger.");
+console.log("[postbuild] Populated root dist/ with Next.js export for Hostinger.");
