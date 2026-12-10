@@ -14,10 +14,18 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 
+const defaultOrigins = [
+  "http://localhost:3000",
+  "https://shahed.com.bd",
+  "https://www.shahed.com.bd",
+];
+
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN?.split(",") || ["http://localhost:3000"],
+    origin: process.env.CORS_ORIGIN
+      ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim())
+      : defaultOrigins,
     credentials: true,
   })
 );

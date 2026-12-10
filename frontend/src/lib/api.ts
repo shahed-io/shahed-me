@@ -1,7 +1,13 @@
 import { FALLBACK_POSTS, FALLBACK_PRODUCTS, FALLBACK_PROJECTS } from "./identity";
 
+const SERVER_API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  `${process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:5000"}/api`;
+
 export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+  typeof window !== "undefined"
+    ? process.env.NEXT_PUBLIC_API_URL || "/api"
+    : SERVER_API_BASE;
 
 export interface Product {
   id: string;
