@@ -5,6 +5,7 @@ import { getBlogPosts, getProducts, getProjects } from "@/lib/api";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import ContactForm from "@/components/ContactForm";
+import Tilt3DCard from "@/components/Tilt3DCard";
 
 const POST_BADGES = [
   "bg-indigo-50 text-indigo-700 border-indigo-200",
@@ -78,21 +79,27 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-xl shadow-slate-900/5">
-              <img
-                src="/images/hero-portrait.jpg"
-                alt="Md Shahed — CEO & Founder of Shahed IT"
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
-              />
-              <div className="mt-3 flex items-center justify-between px-2.5 py-1 font-mono text-xs">
-                <span className="font-medium text-slate-700">
-                  {PERSON.name} · <span className="text-amber-600">{PERSON.tagline}</span>
-                </span>
-                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                  Verified Founder
-                </span>
+            <Tilt3DCard maxTilt={6} className="rounded-3xl">
+              <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-xl shadow-slate-900/5">
+                <img
+                  src="/images/hero-portrait.jpg"
+                  alt="Md Shahed — CEO & Founder of Shahed IT"
+                  width={800}
+                  height={1000}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[4/5] w-full rounded-2xl object-cover"
+                />
+                <div className="mt-3 flex items-center justify-between px-2.5 py-1 font-mono text-xs">
+                  <span className="font-medium text-slate-700">
+                    {PERSON.name} · <span className="text-amber-600">{PERSON.tagline}</span>
+                  </span>
+                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    Verified Founder
+                  </span>
+                </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
 
@@ -172,50 +179,53 @@ export default async function HomePage() {
 
         <div className="grid gap-6 md:grid-cols-3">
           {projects.slice(0, 3).map((proj) => (
-            <article
-              key={proj.id}
-              className="group overflow-hidden rounded-2xl card-elevated flex flex-col transition-all"
-            >
-              {proj.image_url && (
-                <div className="overflow-hidden border-b border-slate-100">
-                  <img
-                    src={proj.image_url}
-                    alt={proj.title}
-                    className="aspect-[16/10] w-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                </div>
-              )}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="font-semibold text-indigo-600">{proj.client_or_ventures}</span>
-                    <span className="text-slate-500">{proj.year}</span>
+            <Tilt3DCard key={proj.id} maxTilt={5} className="rounded-2xl h-full">
+              <article className="group h-full overflow-hidden rounded-2xl card-elevated flex flex-col transition-all">
+                {proj.image_url && (
+                  <div className="overflow-hidden border-b border-slate-100">
+                    <img
+                      src={proj.image_url}
+                      alt={proj.title}
+                      width={1200}
+                      height={675}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    />
                   </div>
-                  <h3 className="mt-2 font-heading text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-                    {proj.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{proj.summary}</p>
-                </div>
+                )}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-[11px]">
+                      <span className="font-semibold text-indigo-600">{proj.client_or_ventures}</span>
+                      <span className="text-slate-500">{proj.year}</span>
+                    </div>
+                    <h3 className="mt-2 font-heading text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{proj.summary}</p>
+                  </div>
 
-                <div className="space-y-3 pt-2">
-                  {proj.impact_metric && (
-                    <p className="inline-block rounded-md bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700">
-                      {proj.impact_metric}
-                    </p>
-                  )}
-                  <div className="flex flex-wrap gap-1.5">
-                    {(proj.tech_stack || []).slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="space-y-3 pt-2">
+                    {proj.impact_metric && (
+                      <p className="inline-block rounded-md bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700">
+                        {proj.impact_metric}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                      {(proj.tech_stack || []).slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Tilt3DCard>
           ))}
         </div>
       </section>
@@ -245,6 +255,10 @@ export default async function HomePage() {
               <img
                 src="/images/about-portrait.jpg"
                 alt="Md Shahed — Rajshahi, Bangladesh"
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[4/3] w-full rounded-xl object-cover"
               />
             </div>

@@ -1,4 +1,5 @@
 import { Code2, ShoppingCart, Globe, Server, Palette, SearchCheck } from "lucide-react";
+import Tilt3DCard from "./Tilt3DCard";
 
 const CAPABILITIES = [
   {
@@ -87,31 +88,30 @@ export default function CapabilitiesSection() {
           {CAPABILITIES.map((cap) => {
             const Icon = cap.icon;
             return (
-              <div
-                key={cap.title}
-                className="group relative overflow-hidden rounded-2xl card-elevated p-6 transition-all duration-200"
-              >
-                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${cap.topBar}`} />
-                <div
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl border ${cap.iconBox}`}
-                >
-                  <Icon className="h-5 w-5" />
+              <Tilt3DCard key={cap.title} maxTilt={5} className="rounded-2xl h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl card-elevated p-6 transition-all duration-200">
+                  <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${cap.topBar}`} />
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border ${cap.iconBox}`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className={`mt-4 font-heading text-lg font-bold transition-colors ${cap.titleColor}`}>
+                    {cap.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{cap.desc}</p>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {cap.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium ${cap.tagStyle}`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className={`mt-4 font-heading text-lg font-bold transition-colors ${cap.titleColor}`}>
-                  {cap.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{cap.desc}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {cap.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium ${cap.tagStyle}`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </Tilt3DCard>
             );
           })}
         </div>
