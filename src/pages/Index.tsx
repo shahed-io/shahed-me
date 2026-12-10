@@ -1,1369 +1,333 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  Mail, MapPin, Clock, ArrowDown, ArrowUp, ExternalLink, Facebook, Linkedin, Github,
-  MessageCircle, Code, Palette, ShoppingCart, PenTool, BarChart3, Zap, Cpu,
-  Menu, X, ChevronLeft, ChevronRight, Sparkles, Send, Star, Calendar, BookOpen,
-  ArrowUpRight, LogOut, Phone, Package, Info, FileText, Instagram,
-  LayoutDashboard, User as UserIcon, Settings, Copy, Check, Shield, Search, ChevronDown, LogIn,
+  Mail,
+  MapPin,
+  ArrowUp,
+  ArrowUpRight,
+  ArrowRight,
+  Facebook,
+  Linkedin,
+  Github,
+  MessageCircle,
+  Instagram,
+  Send,
+  Calendar,
+  BookOpen,
+  BadgeCheck,
+  Terminal,
+  Database,
+  Server,
+  Globe,
+  ShoppingBag,
+  Plus,
+  Minus,
+  Search,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 import { Reveal } from "@/hooks/use-scroll-reveal";
-import { RippleButton } from "@/components/ui/ripple-button";
-import { Magnetic } from "@/components/ui/magnetic";
-import { TiltCard } from "@/components/ui/tilt-card";
-import { GlowCard } from "@/components/ui/glow-card";
-import { useAuth } from "@/hooks/use-auth";
-import { useIsAdmin } from "@/hooks/use-is-admin";
-import { toast } from "@/hooks/use-toast";
 import { GlobalSearch, useGlobalSearch } from "@/components/GlobalSearch";
+import { SmartImage } from "@/components/ui/smart-image";
+import { SEO } from "@/components/SEO";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { SectionHeading } from "@/components/SectionHeading";
+import { SystemArchitecture } from "@/components/SystemArchitecture";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SOCIAL_LINKS,
+  personJsonLd,
+  profilePageJsonLd,
+} from "@/lib/identity";
 import profilePhoto from "/hero-portrait.jpg";
-import aboutPhoto from "/hero-portrait.jpg";
 import projectGrowth from "@/assets/project-growth-platform.jpg";
 import projectIt from "@/assets/project-it-venture.jpg";
 import projectEcom from "@/assets/project-ecommerce-brand.jpg";
 import blogWebDev from "@/assets/blog-web-development.jpg";
 import blogBranding from "@/assets/blog-branding.jpg";
 import blogEcom from "@/assets/blog-ecommerce.jpg";
-import { SmartImage } from "@/components/ui/smart-image";
-import { SEO } from "@/components/SEO";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { SectionHeading } from "@/components/SectionHeading";
-import { HOME_DESCRIPTION, HOME_TITLE, personJsonLd, profilePageJsonLd } from "@/lib/identity";
 
-/* ---------- Typing animation ---------- */
-const useTypingAnimation = (words: string[], typingSpeed = 100, deletingSpeed = 50, pauseTime = 2000) => {
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+/* ---------- Data ---------- */
 
-  useEffect(() => {
-    const currentWord = words[wordIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-    if (!isDeleting && text === currentWord) {
-      timeout = setTimeout(() => setIsDeleting(true), pauseTime);
-    } else if (isDeleting && text === "") {
-      setIsDeleting(false);
-      setWordIndex((prev) => (prev + 1) % words.length);
-    } else {
-      timeout = setTimeout(() => {
-        setText(currentWord.substring(0, isDeleting ? text.length - 1 : text.length + 1));
-      }, isDeleting ? deletingSpeed : typingSpeed);
-    }
-    return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseTime]);
-
-  return text;
-};
-
-/* ---------- Section heading helper ---------- */
-const OldSectionHeading = ({ eyebrow, title, accent }: { eyebrow: string; title: string; accent?: string }) => (
-  <div className="text-center mb-16">
-    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium text-muted-foreground tracking-wide mb-5">
-      <span className="w-1.5 h-1.5 rounded-full bg-gradient-accent" />
-      {eyebrow}
-    </span>
-    <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
-      {title} {accent && <span className="text-gradient">{accent}</span>}
-    </h2>
-  </div>
-);
-
-/* ---------- Navbar ---------- */
-const OldNavbar = ({ onOpenSearch }: { onOpenSearch: () => void }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const { user, profile, signOut } = useAuth();
-  const { isAdmin } = useIsAdmin();
-  const navItems = ["About", "Skills", "Projects", "Services", "Timeline", "Blog", "Contact"];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
-    };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, []);
-
-  // Close menu on Escape
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  const initials = (profile?.display_name || user?.email || "U")
-    .split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
-
-  const copyEmail = async () => {
-    if (!user?.email) return;
-    try {
-      await navigator.clipboard.writeText(user.email);
-      setCopied(true);
-      toast({ title: "Email copied", description: user.email });
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      toast({ title: "Copy failed", variant: "destructive" });
-    }
-  };
-
-  const menuLinks: { icon: JSX.Element; label: string; href: string; show: boolean; accent?: boolean }[] = [
-    { icon: <LayoutDashboard className="w-4 h-4" />, label: "Admin Panel", href: "/ceo", show: isAdmin, accent: true },
-    { icon: <LayoutDashboard className="w-4 h-4" />, label: "Dashboard", href: "/dashboard", show: true },
-    { icon: <Calendar className="w-4 h-4" />, label: "Timeline", href: "/timeline", show: true },
-    { icon: <Settings className="w-4 h-4" />, label: "Settings", href: "/ceo/settings", show: isAdmin },
-  ];
-
-  return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "py-2.5" : "py-4"}`}>
-      <div className="container mx-auto px-4 sm:px-6">
-        <div
-          className={`relative flex items-center justify-between gap-3 rounded-[28px] pl-2 pr-2 py-2 overflow-hidden border transition-all duration-500 ${
-            scrolled
-              ? "border-white/15 bg-background/55 backdrop-blur-2xl shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6),inset_0_1px_0_hsl(0_0%_100%/0.1),inset_0_-1px_0_hsl(0_0%_100%/0.04)]"
-              : "border-white/10 bg-white/[0.05] backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)]"
-          }`}
-        >
-          {/* Refined glass highlights */}
-          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-b from-white/[0.06] via-transparent to-transparent" />
-          <span aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-          <span aria-hidden className="pointer-events-none absolute -top-32 left-1/4 w-80 h-32 rounded-full bg-primary/15 blur-3xl opacity-70" />
-          <span aria-hidden className="pointer-events-none absolute -bottom-32 right-1/4 w-80 h-32 rounded-full bg-accent/15 blur-3xl opacity-60" />
-
-          {/* Logo */}
-          <a href="#" className="relative flex items-center gap-2 pl-2 pr-3 group max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2 max-md:pl-0 max-md:pr-0">
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-accent to-primary text-primary-foreground font-bold text-sm shadow-[inset_0_1px_0_hsl(0_0%_100%/0.3),0_4px_14px_-4px_hsl(var(--primary)/0.6)] ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3 max-md:hidden">
-              S
-            </span>
-            <span className="font-heading font-bold text-base tracking-tight max-md:inline hidden sm:inline">
-              SHAHED<span className="text-gradient">.</span>
-            </span>
-          </a>
-
-          {/* Nav pill track */}
-          <div className="relative hidden md:flex items-center gap-0.5 p-1 rounded-full bg-black/20 border border-white/[0.06] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)]">
-            {navItems.map((item) => (
-              <a
-                key={item}
-                href={item === "Timeline" ? "/timeline" : `#${item.toLowerCase()}`}
-                className="group relative px-3.5 py-1.5 text-[12px] font-medium tracking-wide text-muted-foreground hover:text-foreground rounded-full transition-colors"
-              >
-                <span aria-hidden className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.12] to-white/[0.02] border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity shadow-[inset_0_1px_0_hsl(0_0%_100%/0.15)]" />
-                <span className="relative">{item}</span>
-              </a>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            {user ? (
-              <Link
-                to="/dashboard"
-                className="group relative hidden md:inline-flex items-center gap-2 h-9 pl-1 pr-3 rounded-full overflow-hidden border border-white/10 bg-gradient-to-r from-primary/15 via-accent/10 to-primary/15 hover:from-primary/30 hover:via-accent/25 hover:to-primary/30 hover:border-primary/50 hover:shadow-[0_8px_28px_-10px_hsl(var(--primary)/0.7)] transition-all duration-300"
-                title="Open Dashboard"
-              >
-                <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-                <span className="relative shrink-0">
-                  {profile?.avatar_url ? (
-                    <SmartImage
-                      src={profile.avatar_url}
-                      alt={profile.display_name ?? "Profile"}
-                      className="w-7 h-7 rounded-full object-cover ring-1 ring-white/20 group-hover:ring-primary/60 transition-all"
-                      fallbackMessage=""
-                    />
-                  ) : (
-                    <span className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-[11px] font-semibold text-primary-foreground ring-1 ring-white/20 group-hover:ring-primary/60 transition-all">
-                      {initials}
-                    </span>
-                  )}
-                  <span aria-hidden className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-background" />
-                </span>
-
-                <span className="relative inline-flex items-center gap-1.5">
-                  <LayoutDashboard className="w-3.5 h-3.5 text-primary" />
-                  <span className="text-[13px] font-semibold text-foreground tracking-wide">Dashboard</span>
-                </span>
-
-                {isAdmin && (
-                  <span
-                    title="Admin"
-                    className="relative hidden lg:inline-flex items-center justify-center h-5 w-5 rounded-full bg-primary/20 text-primary ring-1 ring-primary/40"
-                  >
-                    <Shield className="w-2.5 h-2.5" />
-                  </span>
-                )}
-              </Link>
-            ) : (
-              <Magnetic strength={0.3} className="hidden md:inline-block">
-                <button
-                  onClick={() => (window.location.href = "/login")}
-                  className="group relative inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold text-primary-foreground overflow-hidden transition-all duration-300 hover:shadow-[0_10px_40px_-8px_hsl(var(--primary)/0.8)] hover:-translate-y-0.5 active:scale-[0.97]"
-                >
-                  {/* Animated gradient base */}
-                  <span aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,hsl(var(--primary)),hsl(var(--accent)),hsl(var(--primary)))] bg-[length:200%_100%] animate-[gradient-x_3s_linear_infinite]" />
-                  {/* Glossy top highlight */}
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
-                  {/* Shine sweep on hover */}
-                  <span aria-hidden className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                  {/* Inner ring */}
-                  <span aria-hidden className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/30" />
-                  {/* Outer soft glow */}
-                  <span aria-hidden className="absolute -inset-1 rounded-full bg-gradient-to-r from-primary/40 to-accent/40 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-                  <LogIn className="relative z-10 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                  <span className="relative z-10 tracking-wide">Login</span>
-                </button>
-              </Magnetic>
-            )}
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden text-foreground p-1.5" aria-label="Toggle menu">
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {mobileOpen && (
-        <>
-          {/* Backdrop */}
-          <div
-            className="md:hidden fixed inset-0 z-40 bg-background/80 backdrop-blur-md animate-fade-in"
-            onClick={() => setMobileOpen(false)}
-          />
-          {/* Drawer panel — Bold gradient design */}
-          <div className="md:hidden fixed inset-x-2 top-2 bottom-2 z-50 rounded-[28px] overflow-hidden animate-fade-in flex flex-col border border-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
-            {/* Vivid gradient base */}
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,hsl(var(--background))_0%,hsl(var(--background))_40%,hsl(var(--primary)/0.25)_100%)]" />
-            <div aria-hidden className="absolute -top-32 -left-20 w-[420px] h-[420px] rounded-full bg-primary/40 blur-[110px]" />
-            <div aria-hidden className="absolute -bottom-32 -right-20 w-[420px] h-[420px] rounded-full bg-accent/40 blur-[110px]" />
-            <div aria-hidden className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[300px] h-[300px] rounded-full bg-pink-500/20 blur-[100px]" />
-
-            {/* Header bar */}
-            <div className="relative flex items-center justify-between px-5 pt-5 pb-4">
-              <a href="#" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary via-pink-500 to-accent text-primary-foreground font-bold text-lg shadow-[inset_0_1px_0_hsl(0_0%_100%/0.4),0_10px_24px_-6px_hsl(var(--primary)/0.7)] ring-1 ring-white/25">
-                  S
-                </span>
-                <span className="flex flex-col leading-tight">
-                  <span className="font-heading font-bold text-lg tracking-tight">
-                    SHAHED<span className="text-gradient">.</span>
-                  </span>
-                  <span className="text-[10px] tracking-[0.2em] text-muted-foreground uppercase">Premium Studio</span>
-                </span>
-              </a>
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-foreground hover:bg-white/[0.12] transition-colors"
-                aria-label="Close menu"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Scrollable content */}
-            <div className="relative flex-1 overflow-y-auto px-4 pb-5 space-y-4">
-              {/* Bold gradient profile card */}
-              {user ? (
-                <Link
-                  to="/dashboard"
-                  onClick={() => setMobileOpen(false)}
-                  className="relative block overflow-hidden rounded-3xl p-5 shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.7)] ring-1 ring-white/20"
-                >
-                  {/* Vivid gradient background */}
-                  <span aria-hidden className="absolute inset-0 bg-[linear-gradient(135deg,hsl(var(--primary))_0%,#a855f7_45%,#ec4899_100%)]" />
-                  <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(0_0%_100%/0.25),transparent_60%)]" />
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-                  <span aria-hidden className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10 blur-2xl" />
-
-                  <div className="relative flex items-center gap-4">
-                    <div className="relative shrink-0">
-                      {profile?.avatar_url ? (
-                        <SmartImage src={profile.avatar_url} alt={`${profile.display_name ?? "User"} profile photo`} className="w-16 h-16 rounded-2xl object-cover ring-2 ring-white/40 shadow-lg" fallbackMessage="" />
-                      ) : (
-                        <span className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-lg font-bold text-white ring-2 ring-white/40 shadow-lg">
-                          {initials}
-                        </span>
-                      )}
-                      <span aria-hidden className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-400 ring-2 ring-white/90 shadow" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] tracking-[0.25em] uppercase text-white/80 font-semibold">Welcome back</p>
-                      <p className="text-lg font-bold text-white truncate flex items-center gap-1.5 mt-0.5">
-                        {profile?.display_name ?? "User"}
-                        {isAdmin && <Shield className="w-4 h-4 text-white" />}
-                      </p>
-                      <p className="text-xs text-white/85 truncate mt-0.5">{user.email}</p>
-                    </div>
-                    <span className="shrink-0 h-9 w-9 rounded-full bg-white/15 backdrop-blur flex items-center justify-center ring-1 ring-white/30">
-                      <ChevronRight className="w-4 h-4 text-white" />
-                    </span>
-                  </div>
-                </Link>
-              ) : (
-                <a
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="relative block overflow-hidden rounded-3xl p-5 shadow-[0_20px_50px_-12px_hsl(var(--primary)/0.7)] ring-1 ring-white/20"
-                >
-                  <span aria-hidden className="absolute inset-0 bg-[linear-gradient(135deg,hsl(var(--primary))_0%,#a855f7_45%,#ec4899_100%)]" />
-                  <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(0_0%_100%/0.25),transparent_60%)]" />
-                  <div className="relative flex items-center gap-4">
-                    <span className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center ring-2 ring-white/40">
-                      <LogIn className="w-7 h-7 text-white" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] tracking-[0.25em] uppercase text-white/80 font-semibold">Welcome</p>
-                      <p className="text-lg font-bold text-white">Sign in to continue</p>
-                      <p className="text-xs text-white/85">Access dashboard & activity</p>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-white shrink-0" />
-                  </div>
-                </a>
-              )}
-
-              {/* Search bar */}
-              <button
-                onClick={() => { setMobileOpen(false); onOpenSearch(); }}
-                className="w-full flex items-center gap-3 h-12 px-4 rounded-2xl border border-white/10 bg-white/[0.05] hover:bg-white/[0.08] transition-colors text-left"
-              >
-                <Search className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground flex-1">Search anything…</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded border border-white/15 text-muted-foreground">Ctrl K</span>
-              </button>
-
-              {/* Navigation list — bold gradient rows */}
-              <div className="space-y-2">
-                {navItems.map((item, idx) => {
-                  const tints = [
-                    "from-primary/30 to-accent/20",
-                    "from-pink-500/30 to-rose-500/20",
-                    "from-emerald-500/30 to-teal-500/20",
-                    "from-amber-500/30 to-orange-500/20",
-                    "from-blue-500/30 to-cyan-500/20",
-                    "from-violet-500/30 to-fuchsia-500/20",
-                  ];
-                  const tint = tints[idx % tints.length];
-                  const href = item === "Timeline" ? "/timeline" : `#${item.toLowerCase()}`;
-                  return (
-                    <a
-                      key={item}
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`relative group flex items-center justify-between px-4 py-3.5 rounded-2xl border border-white/10 bg-gradient-to-r ${tint} hover:border-white/25 transition-all overflow-hidden`}
-                    >
-                      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-accent" />
-                      <span className="relative flex items-center gap-3 text-sm font-medium text-foreground">
-                        <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-primary to-accent shadow-[0_0_10px_hsl(var(--primary)/0.6)]" />
-                        {item}
-                      </span>
-                      <ChevronRight className="relative w-4 h-4 text-foreground/60 group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
-                    </a>
-                  );
-                })}
-              </div>
-
-              {/* Account quick links */}
-              {user && (
-                <div className="space-y-2 pt-1">
-                  <p className="px-2 text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-semibold flex items-center gap-2">
-                    <UserIcon className="w-3 h-3 text-primary" /> Account
-                  </p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { icon: UserIcon, label: "Profile", to: "/dashboard", tint: "from-primary to-accent" },
-                      { icon: MessageCircle, label: "Activity", to: "/dashboard?tab=activity", tint: "from-pink-500 to-rose-500" },
-                      { icon: Shield, label: "Security", to: "/dashboard?tab=security", tint: "from-emerald-500 to-teal-500" },
-                    ].map((a) => {
-                      const Icon = a.icon;
-                      return (
-                        <Link
-                          key={a.label}
-                          to={a.to}
-                          onClick={() => setMobileOpen(false)}
-                          className="flex flex-col items-center gap-2 p-3 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition-colors"
-                        >
-                          <span className={`w-10 h-10 rounded-xl bg-gradient-to-br ${a.tint} flex items-center justify-center ring-1 ring-white/20 shadow-[0_6px_16px_-6px_hsl(var(--primary)/0.5)]`}>
-                            <Icon className="w-4 h-4 text-primary-foreground" />
-                          </span>
-                          <span className="text-[11px] font-medium text-foreground/90">{a.label}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Sticky footer: Admin + Logout */}
-            {user && (
-              <div className="relative px-4 pt-3 pb-4 border-t border-white/10 bg-background/40 backdrop-blur-xl">
-                <div className="flex items-center gap-2.5">
-                  {isAdmin && (
-                    <Link
-                      to="/ceo"
-                      onClick={() => setMobileOpen(false)}
-                      className="relative flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-2xl text-sm font-semibold text-primary-foreground overflow-hidden shadow-[0_10px_30px_-10px_hsl(var(--primary)/0.7)]"
-                    >
-                      <span aria-hidden className="absolute inset-0 bg-[linear-gradient(115deg,hsl(var(--primary)),#ec4899,hsl(var(--accent)),hsl(var(--primary)))] bg-[length:200%_100%] animate-[gradient-x_3s_linear_infinite]" />
-                      <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent" />
-                      <span aria-hidden className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/30" />
-                      <Shield className="relative z-10 w-4 h-4" />
-                      <span className="relative z-10">Admin Panel</span>
-                    </Link>
-                  )}
-                  <button
-                    onClick={() => { setMobileOpen(false); signOut(); }}
-                    className={`${isAdmin ? "flex-1" : "w-full"} inline-flex items-center justify-center gap-2 h-12 rounded-2xl text-sm font-semibold text-destructive border border-destructive/30 bg-destructive/10 hover:bg-destructive/15 transition-colors`}
-                  >
-                    <LogOut className="w-4 h-4" /> Logout
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </>
-      )}
-    </nav>
-  );
-};
-
-/* ---------- Hero ---------- */
-const HeroSection = ({ onOpenSearch }: { onOpenSearch: () => void }) => {
-  const typedRole = useTypingAnimation(
-    ["Businessman", "Brand Strategist", "Web Developer", "Entrepreneur"],
-    100, 50, 2000,
-  );
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setScrollY(window.scrollY));
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const photoTranslate = Math.min(scrollY * 0.25, 120);
-  const haloTranslate = Math.min(scrollY * -0.15, 0);
-  const photoScale = Math.max(1 - scrollY * 0.0006, 0.9);
-  const photoOpacity = Math.max(1 - scrollY * 0.002, 0.4);
-
-  return (
-    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
-      {/* Aurora background blobs */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-primary/30 blur-[120px] animate-float" />
-        <div className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] rounded-full bg-accent/25 blur-[120px] animate-float" style={{ animationDelay: "2s" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-secondary/20 blur-[100px] animate-float" style={{ animationDelay: "4s" }} />
-      </div>
-
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col items-center text-center">
-          {/* Profile photo with glass ring */}
-          <div className="relative mb-10" style={{ willChange: "transform" }}>
-            <div
-              className="absolute -inset-6 rounded-full bg-gradient-aurora blur-2xl opacity-70"
-              style={{ transform: `translate3d(0, ${haloTranslate}px, 0) scale(${1 + scrollY * 0.0008})` }}
-            />
-            <Magnetic strength={0.15}>
-              <div
-                className="relative p-1 rounded-full bg-gradient-accent animate-aurora glow-primary"
-                style={{
-                  transform: `translate3d(0, ${photoTranslate}px, 0) scale(${photoScale})`,
-                  opacity: photoOpacity,
-                }}
-              >
-                <SmartImage
-                  src={profilePhoto}
-                  alt="MD Shahed - Web Developer and Entrepreneur from Bangladesh"
-                  width={160}
-                  height={160}
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="async"
-                  className="w-36 h-36 md:w-40 md:h-40 rounded-full object-cover border-4 border-background"
-                  fallbackMessage="ছবি লোড হয়নি"
-                />
-                <div className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-background flex items-center justify-center">
-                  <div className="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center">
-                    <Code className="w-4 h-4 text-primary-foreground" />
-                  </div>
-                </div>
-              </div>
-            </Magnetic>
-          </div>
-
-          {/* Status badges */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-            <span className="flex items-center gap-2 text-xs text-foreground px-3.5 py-1.5 rounded-full glass">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 rounded-full bg-secondary animate-ping opacity-60" />
-                <span className="relative rounded-full h-2 w-2 bg-secondary" />
-              </span>
-              Available for work
-            </span>
-            <span className="flex items-center gap-2 text-xs text-muted-foreground px-3.5 py-1.5 rounded-full glass">
-              <MapPin className="w-3 h-3" /> Bangladesh
-            </span>
-            <span className="flex items-center gap-2 text-xs text-muted-foreground px-3.5 py-1.5 rounded-full glass">
-              <Clock className="w-3 h-3" /> 7+ Years
-            </span>
-          </div>
-
-          {/* Name */}
-          <h1 aria-label="Md Shahed | Official Website — Web Developer and Entrepreneur from Bangladesh" className="font-heading text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter mb-5 leading-[1.05] text-foreground">
-            MD <span className="text-gradient">SHAHED</span>
-          </h1>
-          <p className="text-sm md:text-base text-muted-foreground mb-4 tracking-wide">
-            Official website of Md Shahed · Web Developer &amp; Entrepreneur · Bangladesh
-          </p>
-
-          {/* Typing role */}
-          <div className="font-mono text-secondary text-sm md:text-base mb-6 h-6 flex items-center gap-1">
-            <span className="text-muted-foreground">{"<"}</span>
-            <span className="text-foreground">{typedRole}</span>
-            <span className="animate-pulse text-secondary">|</span>
-            <span className="text-muted-foreground">{"/>"}</span>
-          </div>
-
-          {/* Tagline */}
-          <p className="text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed mb-10" data-speakable>
-            I am <span className="text-foreground font-medium">Md Shahed</span> — a web developer and entrepreneur from Bangladesh.
-            I build powerful digital brands that turn ideas into{" "}
-            <span className="text-gradient font-medium">profitable online businesses</span>.
-          </p>
-
-          {/* Google-style Search bar */}
-          <button
-            onClick={onOpenSearch}
-            className="group relative w-full max-w-2xl mb-6 flex items-center gap-3 px-5 py-4 rounded-full glass-strong border border-white/10 hover:border-primary/40 hover:bg-white/[0.07] transition-all duration-300 shadow-[0_8px_32px_-12px_hsl(var(--primary)/0.25)] hover:shadow-[0_12px_40px_-12px_hsl(var(--primary)/0.5)]"
-            aria-label="Open search"
-          >
-            <Search className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
-            <span className="flex-1 text-left text-sm md:text-base text-muted-foreground truncate">
-              Search projects, services, blog, contact…
-            </span>
-            <span className="hidden sm:flex items-center gap-1 text-[10px] text-muted-foreground">
-              <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono">Ctrl</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono">K</kbd>
-            </span>
-            <span className="absolute inset-0 rounded-full bg-gradient-aurora opacity-0 group-hover:opacity-20 -z-10 blur-xl transition-opacity" />
-          </button>
-
-          {/* Quick search chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-10 max-w-2xl">
-            {["Projects", "Services", "Blog", "Contact", "Timeline"].map((chip) => (
-              <button
-                key={chip}
-                onClick={onOpenSearch}
-                className="px-3 py-1 rounded-full glass text-xs text-muted-foreground hover:text-foreground hover:bg-white/10 transition-colors"
-              >
-                {chip}
-              </button>
-            ))}
-          </div>
-
-
-          {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
-            <Magnetic strength={0.3}>
-              <RippleButton variant="primary" size="lg" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}>
-                <Sparkles className="w-4 h-4" /> View My Work
-              </RippleButton>
-            </Magnetic>
-            <Magnetic strength={0.3}>
-              <RippleButton variant="secondary" size="lg" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
-                Contact Me <ArrowUpRight className="w-4 h-4" />
-              </RippleButton>
-            </Magnetic>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full max-w-3xl">
-            {[
-              { value: "38+", label: "Projects Completed" },
-              { value: "7+", label: "Years Experience" },
-              { value: "30+", label: "Happy Clients" },
-              { value: "100%", label: "Client Satisfaction" },
-            ].map((stat) => (
-              <TiltCard key={stat.label} className="glass-card p-5 md:p-6">
-                <div className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-gradient">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-muted-foreground mt-1.5">{stat.label}</div>
-              </TiltCard>
-            ))}
-          </div>
-
-          <a href="#about" className="mt-16 text-muted-foreground/40 animate-bounce" aria-label="Scroll to about">
-            <ArrowDown className="w-5 h-5" />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ---------- About ---------- */
-const AboutSection = () => (
-  <section id="about" className="relative py-24 lg:py-32">
-    <div className="container mx-auto px-6">
-      <SectionHeading eyebrow="about me" title="About" accent="Me" />
-      <div className="grid lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-        <div className="relative flex justify-center">
-          <div className="relative p-1 rounded-3xl bg-gradient-accent transition-transform duration-500 ease-out hover:scale-[1.02]">
-            <SmartImage
-              src={aboutPhoto}
-              alt="MD Shahed - Portrait"
-              loading="lazy"
-              decoding="async"
-              width={400}
-              height={400}
-              className="w-72 h-72 md:w-80 md:h-80 object-cover rounded-3xl select-none"
-              fallbackMessage="Portrait লোড হয়নি"
-            />
-          </div>
-        </div>
-        <div>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6" data-speakable>
-            I'm <span className="text-foreground font-medium">Md Shahed</span> (MD Shahed), a Bangladeshi web developer and entrepreneur proudly representing Bangladesh. This is my official website — shahed.com.bd. I build websites, e-commerce, and digital brands for businesses in Bangladesh.
-          </p>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6">
-            I specialize in <span className="text-foreground font-medium">React.js</span>,{" "}
-            <span className="text-foreground font-medium">Next.js</span>, SEO optimization,
-            branding, and scalable web applications focused on business growth and modern digital
-            experiences.
-          </p>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
-            My goal is to combine technology, branding, and business strategy to build{" "}
-            <span className="text-gradient font-medium">impactful and performance-driven digital solutions</span>.
-          </p>
-          <div className="space-y-3">
-            {["7+ Years Building IT Solutions", "Bangladesh-Based Client Work", "Startup to Enterprise Experience"].map((item) => (
-              <div key={item} className="flex items-center gap-3 text-sm glass rounded-full px-4 py-2.5">
-                <span className="w-2 h-2 rounded-full bg-gradient-accent" />
-                <span className="text-foreground">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-/* ---------- Skills ---------- */
-const skills = [
-  { name: "Web Development", level: 95 },
-  { name: "UI/UX Design", level: 90 },
-  { name: "E-commerce Development", level: 88 },
-  { name: "WordPress & CMS", level: 92 },
-  { name: "Branding & Identity", level: 85 },
-  { name: "Performance Optimization", level: 87 },
-  { name: "Business Strategy", level: 80 },
-  { name: "Conversion Optimization", level: 82 },
-];
-
-const techStack = [
-  "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Tailwind CSS",
-  "WordPress", "WooCommerce", "Figma", "Photoshop", "Illustrator", "Git",
-];
-
-const SkillsSection = () => (
-  <section id="skills" className="relative py-24 lg:py-32">
-    <div className="container mx-auto px-6">
-      <SectionHeading eyebrow="skills" title="What I" accent="Do" />
-      <div className="max-w-3xl mx-auto mb-20 glass-card p-8 md:p-10">
-        <div className="grid gap-5">
-          {skills.map((skill) => (
-            <div key={skill.name} className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-foreground font-medium">{skill.name}</span>
-                <span className="text-muted-foreground font-mono text-xs">{skill.level}%</span>
-              </div>
-              <div className="h-1.5 bg-white/5 backdrop-blur-md rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-accent animate-aurora"
-                  style={{ width: `${skill.level}%`, backgroundSize: "200% 100%" }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="text-center mb-8">
-        <p className="font-mono text-secondary text-xs tracking-widest mb-3">// tech stack</p>
-        <h3 className="font-heading text-2xl md:text-3xl font-semibold">Tools I Use Daily</h3>
-      </div>
-      <div className="flex flex-wrap justify-center gap-x-3 gap-y-4 max-w-2xl mx-auto">
-        {techStack.map((tech) => (
-          <Magnetic key={tech} strength={0.2}>
-            <span className="px-4 py-2 rounded-full glass text-sm text-muted-foreground hover:text-foreground transition-colors cursor-default">
-              {tech}
-            </span>
-          </Magnetic>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-/* ---------- Experience timeline ---------- */
-const timeline = [
-  { year: "2017", fn: "init()", title: "Started Web Development", desc: "Began my journey building websites and learning modern technologies." },
-  { year: "2019", fn: "launch()", title: "Freelance Career", desc: "Started working with Bangladesh-based clients and building brands for startups." },
-  { year: "2021", fn: "scale()", title: "Founded IT Business", desc: "Launched an IT service company providing digital solutions to businesses." },
-  { year: "2023", fn: "expand()", title: "E-Commerce Expansion", desc: "Expanded into e-commerce development with WooCommerce and custom solutions." },
-  { year: "2024", fn: "milestone()", title: "100+ Projects Milestone", desc: "Crossed 100+ successfully delivered projects for clients in Bangladesh." },
-];
-
-const ExperienceSection = () => (
-  <section className="relative py-24 lg:py-32">
-    <div className="container mx-auto px-6">
-      <SectionHeading eyebrow="experience" title="My" accent="Journey" />
-      <div className="max-w-2xl mx-auto">
-        {timeline.map((item, i) => (
-          <div key={i} className="relative pl-10 pb-10 last:pb-0 border-l border-border">
-            <div className="absolute left-0 top-0 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-accent glow-primary" />
-            <div className="glass-card p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="font-mono text-gradient-primary text-sm font-semibold">{item.year}</span>
-                <span className="font-mono text-secondary text-xs">{item.fn}</span>
-              </div>
-              <h3 className="font-heading text-lg md:text-xl font-semibold text-foreground mb-1">{item.title}</h3>
-              <p className="text-sm text-muted-foreground">{item.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-/* ---------- Projects ---------- */
-const caseStudies = [
-  { 
-    title: "Digital Business Growth Platform", 
-    desc: "A scalable ecosystem built for rapid business expansion. Engineered with dynamic content models and aggressive SEO strategies.", 
-    metrics: [{ label: "Traffic", val: "+310%" }, { label: "Speed", val: "99/100" }],
-    stack: ["React", "Next.js", "TypeScript", "Tailwind"], 
-    img: projectGrowth,
-    arch: "Server-side rendered architecture for zero-latency initial load times, coupled with a headless CMS for content velocity."
+const CAPABILITIES = [
+  {
+    icon: <Globe className="w-4 h-4 text-primary" />,
+    category: "Frontend Engineering",
+    summary: "Fast, accessible, SEO-ready interfaces built for real-world devices and networks.",
+    items: ["Next.js (App Router, SSR/ISR)", "React 18 & TypeScript", "HTML5, CSS3 & Tailwind CSS", "Core Web Vitals & Accessibility"],
   },
-  { 
-    title: "IT Business Venture Platform", 
-    desc: "High-performance digital service delivery portal. Focused on conversion optimization and secure data handling.", 
-    metrics: [{ label: "Conversions", val: "+145%" }, { label: "Uptime", val: "99.9%" }],
-    stack: ["Node.js", "React", "PostgreSQL"], 
-    img: projectIt,
-    arch: "Microservices backend designed for high availability and secure client onboarding workflows."
+  {
+    icon: <Server className="w-4 h-4 text-primary" />,
+    category: "Backend & API Systems",
+    summary: "Clean, maintainable Express services with predictable error handling and security.",
+    items: ["Node.js & Express.js", "RESTful API Architecture", "JWT / Session Auth & RBAC", "Validation, Rate Limiting & Webhooks"],
   },
-  { 
-    title: "E-Commerce Experience Design", 
-    desc: "Headless commerce implementation capable of handling thousands of concurrent transactions with sub-second latency.", 
-    metrics: [{ label: "Sales", val: "+280%" }, { label: "Latency", val: "<50ms" }],
-    stack: ["React", "Shopify Plus", "GraphQL"], 
+  {
+    icon: <Database className="w-4 h-4 text-primary" />,
+    category: "Database & Data Modeling",
+    summary: "Relational schemas engineered for integrity, reporting speed, and safe scaling.",
+    items: ["PostgreSQL & Relational Modeling", "Users, Products, Orders & Reports", "Indexing & Query Optimization", "Migrations & Automated Backups"],
+  },
+  {
+    icon: <ShoppingBag className="w-4 h-4 text-primary" />,
+    category: "Commerce & Business Growth",
+    summary: "Connecting engineering directly to revenue, search visibility, and brand trust.",
+    items: ["Custom E-Commerce & WooCommerce", "bKash, SSLCommerz & Stripe", "Technical SEO & Schema.org", "Brand Systems & Conversion UX"],
+  },
+];
+
+const CASE_STUDIES = [
+  {
+    index: "01",
+    category: "Full-Stack Commerce",
+    title: "Multi-Vendor E-Commerce & Order Engine",
+    summary:
+      "End-to-end commerce platform built on Next.js, Express.js, and PostgreSQL — engineered to handle product catalogs, cart state, local payment gateways, and real-time sales reporting.",
+    architecture:
+      "Next.js SSR storefront talking to a Node.js + Express REST API with transactional PostgreSQL tables for Users, Products, Orders, and Financial Reports.",
+    metrics: [
+      { label: "Sales Lift", value: "+280%" },
+      { label: "API Latency", value: "<60ms" },
+    ],
+    stack: ["Next.js", "Node.js", "Express.js", "PostgreSQL"],
     img: projectEcom,
-    arch: "Edge-cached GraphQL gateway connecting a highly responsive frontend to legacy inventory APIs."
+  },
+  {
+    index: "02",
+    category: "Growth & SEO Platform",
+    title: "Digital Business Growth & Content Platform",
+    summary:
+      "High-velocity corporate platform and content engine designed for organic search dominance, fast first paint, and structured lead capture across Bangladesh.",
+    architecture:
+      "Server-rendered Next.js pages with dynamic Schema.org structured data, edge-cached media, and a custom editorial workflow.",
+    metrics: [
+      { label: "Organic Traffic", value: "+310%" },
+      { label: "Lighthouse", value: "99/100" },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Technical SEO"],
+    img: projectGrowth,
+  },
+  {
+    index: "03",
+    category: "Client Operations Portal",
+    title: "Shahed IT Service & Client Delivery Portal",
+    summary:
+      "Unified operations portal for client onboarding, project milestones, support tickets, and automated reporting built for reliability and clean handoffs.",
+    architecture:
+      "Role-based Express.js authentication layer backed by normalized PostgreSQL schemas and structured audit logging.",
+    metrics: [
+      { label: "Lead Conversion", value: "+145%" },
+      { label: "Uptime", value: "99.9%" },
+    ],
+    stack: ["React", "Node.js", "Express.js", "PostgreSQL"],
+    img: projectIt,
   },
 ];
 
-const ProjectsSection = () => (
-  <section id="projects" className="relative py-24 lg:py-32">
-    <div className="container mx-auto px-6">
-      <SectionHeading eyebrow="projects" title="Featured" accent="Work" />
-      <div className="grid grid-cols-1 gap-12 max-w-5xl mx-auto">
-        {caseStudies.map((study, i) => (
-          <GlowCard key={i} className="p-0 group">
-            <article className="grid md:grid-cols-2 items-center gap-0 h-full">
-              <div className="p-8 md:p-12 flex flex-col justify-center">
-                <p className="font-mono text-secondary text-xs mb-3 tracking-widest uppercase">Case Study 0{i + 1}</p>
-                <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4 group-hover:text-gradient transition-colors">
-                  {study.title}
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground mb-6 leading-relaxed">{study.desc}</p>
-                
-                <div className="mb-6">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground/80 mb-3 flex items-center gap-2">
-                    <Cpu className="w-3.5 h-3.5 text-primary" /> Architecture
-                  </h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{study.arch}</p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 mb-8">
-                  {study.metrics.map(m => (
-                    <div key={m.label} className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{m.label}</p>
-                      <p className="text-xl font-bold text-foreground">{m.val}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {study.stack.map((tech) => (
-                    <span key={tech} className="text-[11px] px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium tracking-wide">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="h-full min-h-[300px] md:min-h-full overflow-hidden relative">
-                <SmartImage
-                  src={study.img}
-                  alt={study.title}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  fallbackMessage="Preview unavailable"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/20 to-transparent opacity-80 md:opacity-100 md:bg-gradient-to-l" />
-              </div>
-            </article>
-          </GlowCard>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-/* ---------- Services ---------- */
-const servicesList = [
-  { icon: <Code className="w-6 h-6" />, title: "Professional Website Development", desc: "Custom-built, fast, SEO-optimized websites" },
-  { icon: <ShoppingCart className="w-6 h-6" />, title: "E-commerce Store Setup", desc: "Complete online store with payment integration" },
-  { icon: <Palette className="w-6 h-6" />, title: "UI/UX Design", desc: "Beautiful, user-centered interface design" },
-  { icon: <PenTool className="w-6 h-6" />, title: "Branding & Identity", desc: "Logo, color palette, visual brand systems" },
-  { icon: <BarChart3 className="w-6 h-6" />, title: "Website Strategy", desc: "Data-driven planning for digital growth" },
-  { icon: <Zap className="w-6 h-6" />, title: "Performance Optimization", desc: "Speed tuning for maximum conversions" },
+const JOURNEY = [
+  {
+    period: "2019 — Present",
+    role: "CEO & Founder · Shahed IT",
+    location: "Rajshahi, Bangladesh",
+    desc: "Founded Shahed IT to deliver full-stack web engineering, e-commerce systems, and brand-led digital products for startups and established businesses across Bangladesh.",
+  },
+  {
+    period: "CSE Education",
+    role: "Computer Science & Engineering",
+    location: "Chapainawabganj Govt. Polytechnic Institute (CNPI)",
+    desc: "Built a strong foundation in Computer Science & Engineering — data structures, relational databases, software architecture, and practical systems programming.",
+  },
+  {
+    period: "2021 — 2023",
+    role: "Full-Stack & E-Commerce Scale",
+    location: "Bangladesh",
+    desc: "Expanded into production full-stack architectures (Next.js, Node.js, Express, PostgreSQL) and custom e-commerce storefronts with local payment integrations.",
+  },
+  {
+    period: "2024 — 2026",
+    role: "100+ Delivered Projects & Verified Presence",
+    location: "shahed.com.bd",
+    desc: "Crossed 100+ client deliveries spanning SaaS dashboards, corporate platforms, and online stores while growing a verified community of 4.6K+ followers.",
+  },
 ];
 
-const ServicesSection = () => (
-  <section id="services" className="relative py-24 lg:py-32">
-    <div className="container mx-auto px-6">
-      <SectionHeading eyebrow="services" title="What I" accent="Offer" />
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        {servicesList.map((service, i) => (
-          <GlowCard key={i}>
-            <div className="group p-7 h-full">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-primary flex items-center justify-center text-primary-foreground mb-5 group-hover:scale-110 transition-transform glow-primary">
-                {service.icon}
-              </div>
-              <h3 className="font-heading text-base md:text-lg font-semibold text-foreground mb-2">{service.title}</h3>
-              <p className="text-sm text-muted-foreground">{service.desc}</p>
-            </div>
-          </GlowCard>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-/* ---------- Testimonials ---------- */
-const testimonials = [
-  { name: "Rahim Uddin", role: "Startup Founder", text: "Shahed transformed our online presence completely. His attention to detail and understanding of business strategy made our website a real growth engine.", rating: 5 },
-  { name: "Sarah Ahmed", role: "Business Owner", text: "Working with Shahed was an excellent experience. He delivered a stunning e-commerce website that increased our sales by 40% in just 3 months.", rating: 5 },
-  { name: "Kamal Hossain", role: "Marketing Director", text: "Professional, creative, and always on time. Shahed built our company website with incredible performance and SEO optimization. Best developer I've worked with.", rating: 5 },
+const SERVICES = [
+  {
+    num: "01",
+    title: "Full-Stack Web Applications",
+    desc: "Production Next.js + Node.js + Express.js + PostgreSQL systems engineered for speed, security, and maintainability.",
+  },
+  {
+    num: "02",
+    title: "E-Commerce Platforms",
+    desc: "Custom online stores and WooCommerce builds with bKash, SSLCommerz, inventory workflows, and conversion-focused checkout.",
+  },
+  {
+    num: "03",
+    title: "API & Database Architecture",
+    desc: "Clean REST APIs, authentication, role-based access, and normalized PostgreSQL schemas for users, orders, and reporting.",
+  },
+  {
+    num: "04",
+    title: "UI/UX & Brand Systems",
+    desc: "Human-crafted visual identities, typography systems, and responsive interfaces that build immediate customer trust.",
+  },
+  {
+    num: "05",
+    title: "Technical SEO & Performance",
+    desc: "Core Web Vitals tuning, structured JSON-LD data, clean URL architecture, and crawlable rendering for Google visibility.",
+  },
+  {
+    num: "06",
+    title: "Advisory & Long-Term Support",
+    desc: "Ongoing maintenance, architecture reviews, and iterative product improvements with a reliable founder-level partner.",
+  },
 ];
 
-const TestimonialsSection = () => {
-  const [current, setCurrent] = useState(0);
-  const prev = useCallback(() => setCurrent((c) => (c === 0 ? testimonials.length - 1 : c - 1)), []);
-  const next = useCallback(() => setCurrent((c) => (c === testimonials.length - 1 ? 0 : c + 1)), []);
-
-  return (
-    <section className="relative py-24 lg:py-32">
-      <div className="container mx-auto px-6">
-        <SectionHeading eyebrow="testimonials" title="Client" accent="Reviews" />
-        <div className="max-w-2xl mx-auto">
-          <TiltCard max={4}>
-            <div className="glass-card p-8 md:p-12 text-center relative overflow-hidden">
-              <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-accent/15 blur-3xl" />
-              <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-primary/15 blur-3xl" />
-              <div className="relative">
-                <div className="flex justify-center gap-1 mb-6">
-                  {Array.from({ length: testimonials[current].rating }).map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />
-                  ))}
-                </div>
-                <p className="text-foreground text-base md:text-lg leading-relaxed mb-8 italic">
-                  "{testimonials[current].text}"
-                </p>
-                <p className="font-heading font-semibold text-foreground">{testimonials[current].name}</p>
-                <p className="text-sm text-muted-foreground">{testimonials[current].role}</p>
-
-                <div className="flex justify-center items-center gap-4 mt-8">
-                  <Magnetic strength={0.3}>
-                    <button
-                      onClick={prev}
-                      className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                      aria-label="Previous testimonial"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                  </Magnetic>
-                  <div className="flex items-center gap-2">
-                    {testimonials.map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setCurrent(i)}
-                        className={`h-1.5 rounded-full transition-all ${i === current ? "w-8 bg-gradient-accent" : "w-1.5 bg-muted-foreground/30"}`}
-                        aria-label={`Go to testimonial ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-                  <Magnetic strength={0.3}>
-                    <button
-                      onClick={next}
-                      className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                      aria-label="Next testimonial"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </Magnetic>
-                </div>
-              </div>
-            </div>
-          </TiltCard>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ---------- Blog ---------- */
-const blogPosts = [
-  { title: "How to Build a High-Converting Business Website in 2024", category: "Web Development", date: "Dec 15, 2024", readTime: "5 min read", desc: "Learn the key principles of building websites that actually drive revenue and business growth.", img: blogWebDev },
-  { title: "Why Branding is the Foundation of Every Online Business", category: "Branding", date: "Nov 28, 2024", readTime: "4 min read", desc: "Strong visual identity can make or break your digital presence. Here's how to get it right.", img: blogBranding },
-  { title: "E-Commerce Trends Every Entrepreneur Should Know", category: "E-Commerce", date: "Oct 10, 2024", readTime: "6 min read", desc: "Stay ahead of the competition with these latest trends in online store development.", img: blogEcom },
+const TESTIMONIALS = [
+  {
+    quote:
+      "Shahed transformed our online presence completely. His attention to architecture and understanding of business strategy turned our website into a dependable growth channel.",
+    name: "Rahim Uddin",
+    role: "Startup Founder",
+  },
+  {
+    quote:
+      "Working with Shahed IT was straightforward from day one. He delivered a fast e-commerce system that lifted our online sales by 40% within the first quarter.",
+    name: "Sarah Ahmed",
+    role: "E-Commerce Founder",
+  },
+  {
+    quote:
+      "Clear communication, clean code, and zero shortcuts. Our site loads instantly and ranks for our core terms — easily the most reliable developer we've partnered with.",
+    name: "Kamal Hossain",
+    role: "Marketing Director",
+  },
 ];
 
-const BlogSection = () => (
-  <section id="blog" className="relative py-24 lg:py-32">
-    <div className="container mx-auto px-6">
-      <SectionHeading eyebrow="blog" title="Latest" accent="Articles" />
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        {blogPosts.map((post, i) => (
-          <TiltCard key={i} max={8}>
-            <article className="group glass-card overflow-hidden h-full">
-              <div className="aspect-video overflow-hidden">
-                <SmartImage
-                  src={post.img}
-                  alt={`${post.title} — MD Shahed blog article`}
-                  loading="lazy"
-                  decoding="async"
-                  width={400}
-                  height={225}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  fallbackMessage="Cover image unavailable"
-                />
-              </div>
-              <div className="p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-gradient-primary text-primary-foreground font-medium">
-                    {post.category}
-                  </span>
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <BookOpen className="w-3 h-3" /> {post.readTime}
-                  </span>
-                </div>
-                <h3 className="font-heading text-base md:text-lg font-semibold text-foreground mb-2 group-hover:text-gradient transition-colors">
-                  {post.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mb-3">{post.desc}</p>
-                <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <Calendar className="w-3 h-3" /> {post.date}
-                </div>
-              </div>
-            </article>
-          </TiltCard>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-/* ---------- FAQ ---------- */
-const faqItems = [
-  { q: "Who is Md Shahed?", a: "Md Shahed (also written MD Shahed or Mohammad Shahed) is a web developer and entrepreneur proudly representing Bangladesh. His official website is shahed.com.bd. Contact: ceo@shahed.com.bd · +880 1823-378888." },
-  { q: "Is shahed.com.bd the official website of Md Shahed?", a: "Yes. shahed.com.bd is the official personal website of Md Shahed, the Bangladesh-based web developer. It is not affiliated with other public figures who share the same name." },
-  { q: "What types of projects do you work on?", a: "I work on a wide range of projects including business websites, e-commerce stores, portfolio sites, SaaS dashboards, and brand identity design. Every project is tailored to meet the client's specific needs." },
-  { q: "How long does a typical project take?", a: "A typical website project takes 2-4 weeks depending on complexity. E-commerce stores may take 4-6 weeks. I always provide a detailed timeline before starting any project." },
-  { q: "Do you provide ongoing support after project delivery?", a: "Yes! I offer ongoing maintenance and support packages. I believe in long-term partnerships and ensure your website stays updated and performs optimally." },
-  { q: "What is your pricing structure?", a: "Pricing varies based on project scope and requirements. I offer competitive rates and flexible payment options. Contact me for a free consultation and custom quote." },
-  { q: "Can you redesign my existing website?", a: "Absolutely! I specialize in website redesigns that improve both aesthetics and performance. I'll analyze your current site and create a modern, optimized version." },
+const FEATURED_ARTICLES = [
+  {
+    title: "Architecting High-Converting Business Websites with Next.js",
+    category: "Engineering",
+    date: "Dec 15, 2024",
+    readTime: "5 min read",
+    excerpt: "Practical principles for building fast, search-ready websites that convert visitors into qualified leads.",
+    img: blogWebDev,
+  },
+  {
+    title: "Why Clear Brand Positioning Beats Generic Templates",
+    category: "Brand Strategy",
+    date: "Nov 28, 2024",
+    readTime: "4 min read",
+    excerpt: "How deliberate typography, structure, and messaging separate credible businesses from forgettable sites.",
+    img: blogBranding,
+  },
+  {
+    title: "Scaling E-Commerce Systems in Bangladesh with PostgreSQL",
+    category: "E-Commerce",
+    date: "Oct 10, 2024",
+    readTime: "6 min read",
+    excerpt: "Designing reliable order, inventory, and reporting pipelines for growing online stores.",
+    img: blogEcom,
+  },
 ];
 
-const FAQSection = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+const FAQ_ITEMS = [
+  {
+    q: "Who is Md Shahed?",
+    a: "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. He is the CEO & Founder of Shahed IT (established in 2019) and studied Computer Science & Engineering at Chapainawabganj Govt. Polytechnic Institute (CNPI). His official website is shahed.com.bd.",
+  },
+  {
+    q: "What technology stack do you build with?",
+    a: "My primary production stack is Next.js (TypeScript, React, Tailwind CSS) on the frontend, Node.js + Express.js for authentication, APIs, and business logic, and PostgreSQL for relational data (users, products, orders, and reports). I also deliver WordPress/WooCommerce solutions when a CMS fits the business better.",
+  },
+  {
+    q: "How long does a typical project take?",
+    a: "A focused business website usually takes 2–3 weeks. Full-stack web applications or custom e-commerce platforms typically take 4–6 weeks depending on integrations and reporting scope. Every engagement starts with a clear milestone schedule.",
+  },
+  {
+    q: "Do you work with clients outside Rajshahi or internationally?",
+    a: "Yes. While based in Rajshahi, I work with founders and teams across Dhaka, all of Bangladesh, and internationally through structured remote sprints and regular progress demos.",
+  },
+  {
+    q: "Do you provide post-launch support and maintenance?",
+    a: "Yes. Software needs ongoing care — I offer maintenance, performance monitoring, database backups, and iterative feature development after launch.",
+  },
+];
 
-  return (
-    <section className="relative py-24 lg:py-32">
-      <div className="container mx-auto px-6">
-        <SectionHeading eyebrow="faq" title="Frequently Asked" accent="Questions" />
-        <div className="max-w-2xl mx-auto space-y-3">
-          {faqItems.map((item, i) => (
-            <div key={i} className="glass-card overflow-hidden transition-all duration-300">
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-center justify-between p-5 text-left"
-              >
-                <span className="font-heading text-sm md:text-base font-medium text-foreground pr-4">{item.q}</span>
-                <span
-                  className={`flex-shrink-0 w-7 h-7 rounded-full bg-gradient-primary flex items-center justify-center text-primary-foreground text-sm transition-transform duration-300 ${openIndex === i ? "rotate-45" : ""}`}
-                >
-                  +
-                </span>
-              </button>
-              <div
-                className={`grid transition-all duration-300 ease-out ${openIndex === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-              >
-                <div className="overflow-hidden">
-                  <p className="text-sm text-muted-foreground leading-relaxed px-5 pb-5">{item.a}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+/* ---------- Components ---------- */
 
-/* ---------- Contact ---------- */
-const ContactSection = () => {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  return (
-    <section id="contact" className="relative py-24 lg:py-32">
-      <div className="container mx-auto px-6">
-        <SectionHeading eyebrow="get in touch" title="Let's Build" accent="Together" />
-        <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
-          {/* Form */}
-          <div className="glass-card p-8 md:p-10 h-full flex flex-col">
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-              <div>
-                <label className="text-xs text-muted-foreground mb-2 block uppercase tracking-wider">Name</label>
-                <input
-                  type="text"
-                  aria-label="Your name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your Name"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-                />
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-2 block uppercase tracking-wider">Email</label>
-                <input
-                  type="email"
-                  aria-label="Your email address"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="your@email.com"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-                />
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-2 block uppercase tracking-wider">Message</label>
-                <textarea
-                  aria-label="Your message"
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell me about your project..."
-                  rows={5}
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors resize-none"
-                />
-              </div>
-              <Magnetic strength={0.2}>
-                <RippleButton variant="accent" size="lg" className="w-full">
-                  <Send className="w-4 h-4" /> Send Message
-                </RippleButton>
-              </Magnetic>
-            </form>
-          </div>
-
-          {/* Contact info */}
-          <div className="grid grid-rows-5 gap-4 h-full">
-            {[
-              { icon: <Mail className="w-5 h-5" />, label: "Email", value: "ceo@shahed.com.bd", href: "mailto:ceo@shahed.com.bd", color: "primary" },
-              { icon: <Github className="w-5 h-5" />, label: "GitHub", value: "shahed-io", href: "https://github.com/shahed-io", color: "primary" },
-              { icon: <Linkedin className="w-5 h-5" />, label: "LinkedIn", value: "shahed-io", href: "https://linkedin.com/in/shahed-io", color: "secondary" },
-              { icon: <Facebook className="w-5 h-5" />, label: "Facebook", value: "shahed.io", href: "https://facebook.com/shahed.io", color: "primary" },
-              { icon: <MessageCircle className="w-5 h-5" />, label: "WhatsApp", value: "+880 1823 378888", href: "https://wa.me/8801823378888", color: "accent" },
-            ].map((c) => (
-              <TiltCard key={c.label} max={6} className="h-full">
-                <a
-                  href={c.href}
-                  target={c.href.startsWith("http") ? "_blank" : undefined}
-                  rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-4 px-5 h-full glass-card hover:bg-white/[0.04] transition-colors"
-                >
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-${c.color === "accent" ? "accent" : "primary"} flex items-center justify-center text-primary-foreground glow-primary shrink-0`}>
-                    {c.icon}
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{c.label}</p>
-                    <p className="text-sm text-foreground font-medium">{c.value}</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                </a>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ---------- Newsletter ---------- */
-const NewsletterSection = () => {
-  const [email, setEmail] = useState("");
-
-  return (
-    <section className="relative py-16">
-      <div className="container mx-auto px-6">
-        <div className="max-w-2xl mx-auto glass-card p-8 md:p-12 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-aurora opacity-10 animate-aurora" />
-          <div className="relative">
-            <p className="font-mono text-secondary text-xs tracking-widest mb-3">// newsletter</p>
-            <h3 className="font-heading text-2xl md:text-3xl font-semibold mb-3">
-              Stay in the <span className="text-gradient">loop</span>
-            </h3>
-            <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
-              Get the latest tips on web development, branding, and digital growth.
-            </p>
-            <form onSubmit={(e) => e.preventDefault()} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                aria-label="Email address for newsletter"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-              />
-              <Magnetic strength={0.2}>
-                <RippleButton variant="primary" size="md" className="whitespace-nowrap">
-                  Subscribe <ArrowUpRight className="w-4 h-4" />
-                </RippleButton>
-              </Magnetic>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-/* ---------- Footer ---------- */
-const OldFooter = () => {
-  const footerMenus = [
-    {
-      title: "Discover",
-      icon: Package,
-      links: [
-        { label: "The Home Studio", href: "/" },
-        { label: "About MD Shahed", href: "/md-shahed" },
-        { label: "Capabilities", href: "#skills" },
-        { label: "Selected Work", href: "#projects" },
-        { label: "Insights & Ideas", href: "#blog" },
-        { label: "Start a Conversation", href: "#contact" },
-      ],
-    },
-    {
-      title: "What I Do",
-      icon: Info,
-      links: [
-        { label: "Web Product Engineering", href: "/bangladesh-web-development" },
-        { label: "E-commerce & Digital Commerce", href: "/bangladesh-web-development" },
-        { label: "Brand & Experience Design", href: "/shahed-business" },
-        { label: "SEO & Growth Strategy", href: "/digital-consulting" },
-        { label: "Digital Transformation", href: "/digital-consulting" },
-      ],
-    },
-    {
-      title: "Inside the Work",
-      icon: FileText,
-      links: [
-        { label: "My Journey", href: "/timeline" },
-        { label: "Founder Profile", href: "/md-shahed" },
-        { label: "Web Development", href: "/md-shahed-web-developer" },
-        { label: "Business & Entrepreneurship", href: "/shahed-business" },
-        { label: "Open-source Work", href: "https://github.com/shahed-io" },
-      ],
-    },
-  ];
-
-  const contacts = [
-    { icon: <Phone className="w-4 h-4" />, label: "+880 1823-378888", href: "tel:+8801823378888", tint: "from-primary/20 to-primary/5 text-primary" },
-    { icon: <Mail className="w-4 h-4" />, label: "ceo@shahed.com.bd", href: "mailto:ceo@shahed.com.bd", tint: "from-secondary/20 to-secondary/5 text-secondary" },
-    { icon: <MapPin className="w-4 h-4" />, label: "Bangladesh", href: "https://maps.google.com/?q=Bangladesh,Bangladesh", tint: "from-accent/20 to-accent/5 text-accent" },
-  ];
-
-  const socials = [
-    { icon: <Facebook className="w-4 h-4" />, href: "https://facebook.com/shahed.io", label: "Facebook" },
-    { icon: <Instagram className="w-4 h-4" />, href: "https://instagram.com/shahed.io", label: "Instagram" },
-    { icon: <Linkedin className="w-4 h-4" />, href: "https://linkedin.com/in/shahed-io", label: "LinkedIn" },
-    { icon: <Github className="w-4 h-4" />, href: "https://github.com/shahed-io", label: "GitHub" },
-    { icon: <MessageCircle className="w-4 h-4" />, href: "https://wa.me/8801823378888", label: "WhatsApp" },
-    { icon: <Send className="w-4 h-4" />, href: "mailto:ceo@shahed.com.bd", label: "Email" },
-  ];
-
-  return (
-    <footer className="pt-12 pb-8 relative">
-      <div className="container mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-        {/* Brand / contact card */}
-        <div className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 text-center overflow-hidden">
-          <a href="/" className="inline-block mb-4 font-heading font-bold text-3xl sm:text-4xl tracking-tight">
-            SHAHED<span className="text-gradient">.</span>
-          </a>
-          <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            I design and engineer <span className="text-gradient font-medium">high-performance web applications</span> that
-            turn ambitious ideas into credible brands, better customer experiences, and measurable business growth.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {contacts.map((c, i) => (
-              <a
-                key={i}
-                href={c.href}
-                className={`inline-flex items-center gap-2 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm bg-gradient-to-br ${c.tint} border border-white/10 backdrop-blur-md hover:border-white/20 transition-colors max-w-full`}
-              >
-                <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 shrink-0">
-                  {c.icon}
-                </span>
-                <span className="text-foreground/90 truncate">{c.label}</span>
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {socials.map((s, i) => (
-              <a
-                key={i}
-                href={s.href}
-                aria-label={s.label}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground hover:scale-110 transition-all shrink-0"
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Menu cards — Glassmorphism */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-          {footerMenus.map((menu, idx) => {
-            const Icon = menu.icon;
-            return (
-              <Reveal key={menu.title} delay={idx * 120} className="sm:[&:last-child]:col-span-2 md:[&:last-child]:col-span-1">
-                <nav
-                  aria-label={menu.title}
-                  className="group/card relative h-full overflow-hidden rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-white/10 bg-white/[0.04] backdrop-blur-2xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.45)]"
-                >
-                  <span aria-hidden className="pointer-events-none absolute -top-24 -left-24 w-56 h-56 rounded-full bg-gradient-to-br from-primary/30 to-transparent blur-3xl opacity-50 group-hover/card:opacity-80 transition-opacity" />
-                  <span aria-hidden className="pointer-events-none absolute -bottom-24 -right-24 w-56 h-56 rounded-full bg-gradient-to-br from-accent/25 to-transparent blur-3xl opacity-40 group-hover/card:opacity-70 transition-opacity" />
-                  <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-
-                  <div className="relative flex items-center gap-3 mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-white/10">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center text-primary border border-white/15 shrink-0 shadow-inner group-hover/card:scale-110 group-hover/card:rotate-3 transition-transform duration-500">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-heading font-bold text-sm sm:text-base uppercase tracking-[0.18em] text-foreground">
-                      {menu.title}
-                    </h3>
-                  </div>
-                  <ul className="relative space-y-2">
-                    {menu.links.map((link) => (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          target={link.href.startsWith("http") ? "_blank" : undefined}
-                          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          onClick={(e) => {
-                            const el = e.currentTarget;
-                            const r = el.getBoundingClientRect();
-                            const ripple = document.createElement("span");
-                            ripple.className = "footer-ripple";
-                            ripple.style.left = `${e.clientX - r.left}px`;
-                            ripple.style.top = `${e.clientY - r.top}px`;
-                            el.appendChild(ripple);
-                            setTimeout(() => ripple.remove(), 650);
-                          }}
-                          className="footer-link group relative inline-flex w-full items-center gap-2.5 overflow-hidden rounded-full px-2 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors break-words"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-br from-primary to-accent shrink-0 group-hover:scale-150 transition-transform" />
-                          <span className="relative z-10">{link.label}</span>
-                          <ArrowUpRight className="ml-auto w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0 transition-all" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} MD Shahed Studio. Independent IT solutions, brands and growth systems from Bangladesh.
-          </p>
-          <div className="flex items-center gap-5 text-xs text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms & Conditions</a>
-            <a href="#" className="hover:text-foreground transition-colors">Sitemap</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
-
-/* ---------- Floating buttons ---------- */
-const FloatingButtons = () => {
-  const [showTop, setShowTop] = useState(false);
+const BackToTop = () => {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 400);
+    const onScroll = () => setVisible(window.scrollY > 500);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (!visible) return null;
+
   return (
-    <>
-      {showTop && (
-        <Magnetic strength={0.3} className="fixed bottom-6 left-6 z-50">
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center text-primary-foreground shadow-elevated animate-fade-in"
-            aria-label="Back to top"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        </Magnetic>
-      )}
-    </>
+    <button
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Back to top"
+      className="fixed bottom-6 left-6 z-40 h-10 w-10 rounded-md border border-border bg-card/95 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 shadow-elevated transition-colors"
+    >
+      <ArrowUp className="w-4 h-4" />
+    </button>
   );
 };
 
 /* ---------- Page ---------- */
+
 const Index = () => {
   const { open, setOpen } = useGlobalSearch();
+  const { toast } = useToast();
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    if (!name || !email || !message) {
+      toast({
+        title: "Missing details",
+        description: "Please enter your name, email, and project message.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setSending(true);
+    const { error } = await supabase.from("support_tickets").insert({
+      name,
+      email,
+      subject: "Home page project inquiry",
+      message,
+      priority: "normal",
+      status: "open",
+    });
+    setSending(false);
+    if (error) {
+      toast({
+        title: "Could not send message",
+        description: "Please try again or email ceo@shahed.com.bd directly.",
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Message received",
+        description: "Thanks for reaching out — I'll respond shortly.",
+      });
+      setForm({ name: "", email: "", message: "" });
+    }
+  };
+
   const jsonLd = [
     personJsonLd,
     profilePageJsonLd,
@@ -1372,40 +336,709 @@ const Index = () => {
       "@type": "WebSite",
       "@id": "https://shahed.com.bd/#website",
       name: "Md Shahed | Official Website",
-      alternateName: ["MD Shahed", "shahed.com.bd"],
+      alternateName: ["MD Shahed", "Shahed IT", "shahed.com.bd"],
       url: "https://shahed.com.bd/",
       about: { "@id": "https://shahed.com.bd/#person" },
     },
   ];
+
   return (
-    <main className="relative">
+    <div className="min-h-screen bg-background text-foreground">
       <SEO
         title={HOME_TITLE}
         description={HOME_DESCRIPTION}
         canonical="https://shahed.com.bd/"
         image="https://shahed.com.bd/og-image.jpg"
-        imageAlt="Md Shahed — Official Website, Web Developer and Entrepreneur in Bangladesh"
+        imageAlt="Md Shahed — CEO & Founder of Shahed IT, Senior Full-Stack Web Developer from Rajshahi, Bangladesh"
         type="profile"
-        keywords="Md Shahed, MD Shahed, Md. Shahed, Mohammad Shahed, Shahed, শাহেদ, Md Shahed official website, Md Shahed web developer, MD Shahed Bangladesh, shahed.com.bd, React developer Bangladesh, Next.js developer Bangladesh"
+        keywords="Md Shahed, MD Shahed, Shahed IT, Md Shahed Rajshahi, Next.js developer Bangladesh, Node.js Express PostgreSQL developer, shahed.com.bd"
         author="Md Shahed"
         jsonLd={jsonLd}
       />
+
       <Navbar onOpenSearch={() => setOpen(true)} />
-      <HeroSection onOpenSearch={() => setOpen(true)} />
-      <Reveal><AboutSection /></Reveal>
-      <Reveal><SkillsSection /></Reveal>
-      <Reveal><ExperienceSection /></Reveal>
-      <Reveal><ProjectsSection /></Reveal>
-      <Reveal><ServicesSection /></Reveal>
-      <Reveal><TestimonialsSection /></Reveal>
-      <Reveal><BlogSection /></Reveal>
-      <Reveal><FAQSection /></Reveal>
-      <Reveal><ContactSection /></Reveal>
-      <Reveal><NewsletterSection /></Reveal>
+
+      <main>
+        {/* ==================== HERO ==================== */}
+        <section className="pt-28 pb-20 lg:pt-36 lg:pb-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+              {/* Left Column — Editorial Copy */}
+              <div className="lg:col-span-7 space-y-7">
+                <div className="inline-flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card text-foreground">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inset-0 rounded-full bg-secondary animate-ping opacity-50" />
+                      <span className="relative rounded-full h-2 w-2 bg-secondary" />
+                    </span>
+                    Available for projects
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-primary" />
+                    Rajshahi, Bangladesh
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.08] text-foreground">
+                    Full-stack web systems built for{" "}
+                    <span className="font-editorial text-primary font-normal">real business growth.</span>
+                  </h1>
+                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl" data-speakable>
+                    I'm <strong className="text-foreground font-semibold">Md Shahed</strong> — CEO &amp; Founder of{" "}
+                    <strong className="text-foreground font-semibold">Shahed IT</strong> (est. 2019) and a Senior Full-Stack
+                    Web Developer. I architect production applications with{" "}
+                    <span className="text-foreground">Next.js, Node.js, Express.js, and PostgreSQL</span> — grounded in
+                    Computer Science fundamentals and business clarity.
+                  </p>
+                </div>
+
+                {/* CTAs */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 h-11 px-5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+                  >
+                    Start a Conversation
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="#architecture"
+                    className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-foreground/30 transition-colors"
+                  >
+                    View Architecture
+                  </a>
+                  <button
+                    onClick={() => setOpen(true)}
+                    className="inline-flex items-center gap-2 h-11 px-4 rounded-md border border-border/70 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-foreground/25 transition-colors"
+                    aria-label="Open quick search"
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                    <span>Quick Find</span>
+                    <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px]">Ctrl K</kbd>
+                  </button>
+                </div>
+
+                {/* Key Metrics Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-border">
+                  {[
+                    { value: "2019", label: "Founded Shahed IT" },
+                    { value: "100+", label: "Projects Delivered" },
+                    { value: "4.6K+", label: "Verified Followers" },
+                    { value: "7+ yrs", label: "Engineering Craft" },
+                  ].map((stat) => (
+                    <div key={stat.label}>
+                      <div className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+                        {stat.value}
+                      </div>
+                      <div className="font-mono text-[11px] text-muted-foreground mt-1">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Column — Editorial Portrait Card */}
+              <div className="lg:col-span-5">
+                <div className="rounded-xl border border-border bg-card overflow-hidden shadow-elevated max-w-md mx-auto lg:ml-auto">
+                  <div className="aspect-[4/4.3] overflow-hidden bg-muted relative">
+                    <SmartImage
+                      src={profilePhoto}
+                      alt="Md Shahed — CEO & Founder of Shahed IT, Rajshahi, Bangladesh"
+                      width={480}
+                      height={516}
+                      fetchPriority="high"
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top"
+                      fallbackMessage="Portrait unavailable"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-card via-card/60 to-transparent" />
+                  </div>
+                  <div className="p-5 space-y-3 border-t border-border">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-heading text-base font-semibold text-foreground">
+                            Md Shahed
+                          </span>
+                          <BadgeCheck
+                            className="w-4 h-4 text-sky-400 shrink-0"
+                            aria-label="Verified Entrepreneur"
+                          />
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          CEO &amp; Founder · Shahed IT
+                        </p>
+                      </div>
+                      <a
+                        href={SOCIAL_LINKS.facebook}
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        className="font-mono text-[11px] px-2.5 py-1 rounded border border-border bg-background text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        fb/shahed.io
+                      </a>
+                    </div>
+                    <div className="pt-3 border-t border-border flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+                      <span>Learning. Building. Growing.</span>
+                      <span className="text-primary">EN · বাংলা</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================== 01. SYSTEM ARCHITECTURE ==================== */}
+        <section id="architecture" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="01"
+                eyebrow="System Architecture"
+                title="How I engineer"
+                accent="production systems."
+                subtitle="A clean three-tier architecture built for predictability, security, and long-term scale — from server-rendered Next.js interfaces down to normalized PostgreSQL schemas."
+              />
+              <SystemArchitecture />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 02. ABOUT & STORY ==================== */}
+        <section id="about" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="02"
+                eyebrow="About Md Shahed"
+                title="Engineering discipline meets"
+                accent="entrepreneurial execution."
+              />
+              <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <div className="lg:col-span-7 space-y-5 text-base text-muted-foreground leading-relaxed">
+                  <p data-speakable>
+                    My journey started with a deep curiosity for Computer Science &amp; Engineering during my studies
+                    at <span className="text-foreground font-medium">Chapainawabganj Govt. Polytechnic Institute (CNPI)</span>.
+                    In <span className="text-foreground font-medium">2019</span>, I founded{" "}
+                    <span className="text-foreground font-medium">Shahed IT</span> in Rajshahi with a simple conviction:
+                    businesses in Bangladesh deserve web software engineered with the same rigor, speed, and clarity as
+                    global products.
+                  </p>
+                  <p>
+                    Over the last seven years, I've worked directly with founders, startups, and growing SMEs — moving
+                    far beyond surface-level templates to design complete digital systems: Next.js storefronts, Node.js
+                    &amp; Express APIs, PostgreSQL data models, local payment integrations, and technical SEO foundations.
+                  </p>
+                  <p>
+                    Outside of engineering and business strategy, I spend time traveling across northern Bangladesh —
+                    from the heritage sites of Bogura to the tea gardens and hills of Rangpur and Tetulia — documenting
+                    history, architecture, and nature through photography. That same appreciation for craft, proportion,
+                    and storytelling carries directly into how I design software.
+                  </p>
+
+                  <div className="pt-3 flex flex-wrap gap-3">
+                    <Link
+                      to="/md-shahed"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                    >
+                      Read Official Founder Profile <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                    <span className="text-border">·</span>
+                    <Link
+                      to="/timeline"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      Explore Personal Timeline <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Technical Profile Ledger */}
+                <div className="lg:col-span-5 rounded-xl border border-border bg-card divide-y divide-border text-sm">
+                  {[
+                    { label: "Full Name", value: "Md Shahed" },
+                    { label: "Current Role", value: "CEO & Founder, Shahed IT (2019–Present)" },
+                    { label: "Education", value: "Chapainawabganj Govt. Polytechnic Institute (CNPI)" },
+                    { label: "Location", value: "Rajshahi, Bangladesh" },
+                    { label: "Primary Stack", value: "Next.js · Node.js · Express.js · PostgreSQL" },
+                    { label: "Languages", value: "English & Bangla" },
+                    { label: "Ethos", value: "Learning. Building. Growing." },
+                  ].map((row) => (
+                    <div key={row.label} className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                      <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                        {row.label}
+                      </span>
+                      <span className="text-foreground font-medium sm:text-right">{row.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 03. CAPABILITIES & STACK ==================== */}
+        <section id="skills" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="03"
+                eyebrow="Capabilities"
+                title="Core engineering"
+                accent="disciplines."
+                subtitle="No arbitrary skill percentages — just the production tools, patterns, and systems I ship with every day."
+              />
+              <div className="grid md:grid-cols-2 gap-6">
+                {CAPABILITIES.map((cap) => (
+                  <div
+                    key={cap.category}
+                    className="rounded-xl border border-border bg-card p-6 sm:p-7 hover:border-foreground/20 transition-colors"
+                  >
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="h-9 w-9 rounded-md border border-border bg-background flex items-center justify-center">
+                        {cap.icon}
+                      </div>
+                      <h3 className="font-heading text-lg font-semibold text-foreground">
+                        {cap.category}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                      {cap.summary}
+                    </p>
+                    <ul className="grid sm:grid-cols-2 gap-2.5 pt-4 border-t border-border">
+                      {cap.items.map((item) => (
+                        <li key={item} className="flex items-center gap-2 text-xs sm:text-sm text-foreground/90">
+                          <Terminal className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 04. SELECTED WORK ==================== */}
+        <section id="projects" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+                <SectionHeading
+                  index="04"
+                  eyebrow="Selected Work"
+                  title="Featured"
+                  accent="case studies."
+                  subtitle="Systems designed for measurable business outcomes — fast load times, reliable data layers, and clean user journeys."
+                />
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-2 shrink-0"
+                >
+                  All Case Studies <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div className="space-y-8">
+                {CASE_STUDIES.map((study) => (
+                  <article
+                    key={study.index}
+                    className="group rounded-xl border border-border bg-card overflow-hidden hover:border-foreground/20 transition-colors"
+                  >
+                    <div className="grid lg:grid-cols-12">
+                      <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+                            <span className="text-primary">{study.index}</span>
+                            <span>/</span>
+                            <span className="uppercase tracking-wider">{study.category}</span>
+                          </div>
+                          <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-foreground">
+                            {study.title}
+                          </h3>
+                          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                            {study.summary}
+                          </p>
+                          <div className="rounded-lg border border-border bg-background/70 p-4">
+                            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
+                              Architecture Note
+                            </p>
+                            <p className="text-xs sm:text-sm text-foreground/85 leading-relaxed">
+                              {study.architecture}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-5 pt-2">
+                          <div className="grid grid-cols-2 gap-4 max-w-sm">
+                            {study.metrics.map((m) => (
+                              <div key={m.label} className="border-l-2 border-primary pl-3.5">
+                                <div className="font-heading text-xl sm:text-2xl font-bold text-foreground">
+                                  {m.value}
+                                </div>
+                                <div className="font-mono text-[11px] text-muted-foreground uppercase">
+                                  {m.label}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="flex flex-wrap gap-2">
+                            {study.stack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="font-mono text-[11px] px-2.5 py-1 rounded border border-border bg-background text-muted-foreground"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="lg:col-span-5 min-h-[260px] lg:min-h-full relative overflow-hidden border-t lg:border-t-0 lg:border-l border-border bg-muted">
+                        <SmartImage
+                          src={study.img}
+                          alt={study.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                          fallbackMessage="Preview unavailable"
+                        />
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 05. EXPERIENCE & MILESTONES ==================== */}
+        <section id="experience" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="05"
+                eyebrow="Experience & Education"
+                title="Track record"
+                accent="since 2019."
+              />
+              <div className="divide-y divide-border border-y border-border">
+                {JOURNEY.map((item) => (
+                  <div
+                    key={item.role}
+                    className="py-7 grid md:grid-cols-12 gap-4 md:gap-8 items-start"
+                  >
+                    <div className="md:col-span-3 font-mono text-xs text-primary uppercase tracking-wider pt-1">
+                      {item.period}
+                    </div>
+                    <div className="md:col-span-4">
+                      <h3 className="font-heading text-lg font-semibold text-foreground">
+                        {item.role}
+                      </h3>
+                      <p className="text-xs font-mono text-muted-foreground mt-1">
+                        {item.location}
+                      </p>
+                    </div>
+                    <div className="md:col-span-5 text-sm text-muted-foreground leading-relaxed">
+                      {item.desc}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 06. SERVICES ==================== */}
+        <section id="services" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="06"
+                eyebrow="Services"
+                title="How we can"
+                accent="work together."
+                subtitle="Focused engagements for founders, SMEs, and teams who value clean engineering and dependable delivery."
+              />
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {SERVICES.map((service) => (
+                  <div
+                    key={service.num}
+                    className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between hover:border-foreground/20 transition-colors"
+                  >
+                    <div>
+                      <span className="font-mono text-xs text-primary">{service.num}</span>
+                      <h3 className="font-heading text-lg font-semibold text-foreground mt-3 mb-2">
+                        {service.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {service.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 07. TESTIMONIALS ==================== */}
+        <section className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="07"
+                eyebrow="Client Perspectives"
+                title="Words from"
+                accent="partners."
+              />
+              <div className="grid md:grid-cols-3 gap-6">
+                {TESTIMONIALS.map((t) => (
+                  <blockquote
+                    key={t.name}
+                    className="rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between space-y-6"
+                  >
+                    <p className="text-sm sm:text-[15px] text-foreground/90 leading-relaxed">
+                      “{t.quote}”
+                    </p>
+                    <footer className="pt-4 border-t border-border">
+                      <div className="font-heading text-sm font-semibold text-foreground">
+                        {t.name}
+                      </div>
+                      <div className="font-mono text-xs text-muted-foreground mt-0.5">
+                        {t.role}
+                      </div>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 08. WRITING / BLOG ==================== */}
+        <section id="blog" className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+                <SectionHeading
+                  index="08"
+                  eyebrow="Writing"
+                  title="Notes on engineering"
+                  accent="& growth."
+                />
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-2 shrink-0"
+                >
+                  Browse All Articles <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6">
+                {FEATURED_ARTICLES.map((post) => (
+                  <Link
+                    key={post.title}
+                    to="/blog"
+                    className="group rounded-xl border border-border bg-card overflow-hidden hover:border-foreground/25 transition-colors flex flex-col"
+                  >
+                    <div className="aspect-[16/10] overflow-hidden bg-muted border-b border-border">
+                      <SmartImage
+                        src={post.img}
+                        alt={post.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        fallbackMessage="Cover unavailable"
+                      />
+                    </div>
+                    <div className="p-6 flex flex-col flex-1">
+                      <div className="flex items-center gap-3 font-mono text-[11px] text-muted-foreground mb-3">
+                        <span className="text-primary uppercase">{post.category}</span>
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <BookOpen className="w-3 h-3" /> {post.readTime}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-base sm:text-lg font-semibold text-foreground group-hover:text-primary transition-colors mb-2 leading-snug">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground pt-3 border-t border-border">
+                        <Calendar className="w-3 h-3" /> {post.date}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 09. FAQ ==================== */}
+        <section className="py-20 lg:py-28 border-b border-border">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <div className="grid lg:grid-cols-12 gap-10">
+                <div className="lg:col-span-4">
+                  <SectionHeading
+                    index="09"
+                    eyebrow="FAQ"
+                    title="Common"
+                    accent="questions."
+                    subtitle="Direct answers about working together, timelines, and my engineering process."
+                  />
+                </div>
+                <div className="lg:col-span-8 divide-y divide-border border-y border-border">
+                  {FAQ_ITEMS.map((item, i) => {
+                    const isOpen = openFaq === i;
+                    return (
+                      <div key={item.q}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(isOpen ? null : i)}
+                          className="w-full py-5 flex items-center justify-between gap-4 text-left"
+                          aria-expanded={isOpen}
+                        >
+                          <span className="font-heading text-base font-medium text-foreground">
+                            {item.q}
+                          </span>
+                          <span className="h-7 w-7 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground shrink-0">
+                            {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <p className="pb-5 text-sm text-muted-foreground leading-relaxed pr-10">
+                            {item.a}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ==================== 10. CONTACT ==================== */}
+        <section id="contact" className="py-20 lg:py-28">
+          <div className="container mx-auto px-6">
+            <Reveal>
+              <SectionHeading
+                index="10"
+                eyebrow="Contact"
+                title="Let's build something"
+                accent="worth shipping."
+                subtitle="Have a project, product idea, or redesign in mind? Send a note directly or reach out on any verified channel below."
+              />
+
+              <div className="grid lg:grid-cols-12 gap-8 items-start">
+                {/* Working Contact Form */}
+                <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-8">
+                  <form onSubmit={handleContactSubmit} className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="home-name" className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
+                          Name
+                        </label>
+                        <input
+                          id="home-name"
+                          type="text"
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your name"
+                          className="w-full h-11 px-3.5 rounded-md bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="home-email" className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
+                          Email
+                        </label>
+                        <input
+                          id="home-email"
+                          type="email"
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          placeholder="you@company.com"
+                          className="w-full h-11 px-3.5 rounded-md bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label htmlFor="home-message" className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
+                        Project Details
+                      </label>
+                      <textarea
+                        id="home-message"
+                        rows={5}
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        placeholder="Share your goals, timeline, and what you're looking to build…"
+                        className="w-full p-3.5 rounded-md bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors resize-none"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity w-full sm:w-auto"
+                    >
+                      <Send className="w-4 h-4" />
+                      {sending ? "Sending…" : "Send Inquiry"}
+                    </button>
+                  </form>
+                </div>
+
+                {/* Direct Channels */}
+                <div className="lg:col-span-5 space-y-3">
+                  {[
+                    { icon: <Mail className="w-4 h-4 text-primary" />, label: "Email", value: SOCIAL_LINKS.emailRaw, href: SOCIAL_LINKS.email },
+                    { icon: <MessageCircle className="w-4 h-4 text-primary" />, label: "WhatsApp", value: SOCIAL_LINKS.phoneDisplay, href: SOCIAL_LINKS.whatsapp },
+                    { icon: <Facebook className="w-4 h-4 text-primary" />, label: "Facebook (Verified)", value: "facebook.com/shahed.io", href: SOCIAL_LINKS.facebook },
+                    { icon: <Linkedin className="w-4 h-4 text-primary" />, label: "LinkedIn", value: "linkedin.com/in/info-shahedit", href: SOCIAL_LINKS.linkedin },
+                    { icon: <Instagram className="w-4 h-4 text-primary" />, label: "Instagram", value: "@shahed.com.bd", href: SOCIAL_LINKS.instagram },
+                    { icon: <Github className="w-4 h-4 text-primary" />, label: "GitHub", value: "github.com/shahed-io", href: SOCIAL_LINKS.github },
+                  ].map((channel) => (
+                    <a
+                      key={channel.label}
+                      href={channel.href}
+                      target={channel.href.startsWith("http") ? "_blank" : undefined}
+                      rel={channel.href.startsWith("http") ? "me noopener noreferrer" : undefined}
+                      className="group flex items-center justify-between gap-4 px-5 py-3.5 rounded-lg border border-border bg-card hover:border-foreground/25 transition-colors"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="h-9 w-9 rounded-md border border-border bg-background flex items-center justify-center shrink-0">
+                          {channel.icon}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                            {channel.label}
+                          </div>
+                          <div className="text-sm font-medium text-foreground truncate">
+                            {channel.value}
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+
       <Footer />
-      <FloatingButtons />
+      <BackToTop />
       <GlobalSearch open={open} onOpenChange={setOpen} />
-    </main>
+    </div>
   );
 };
 

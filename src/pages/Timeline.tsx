@@ -245,25 +245,20 @@ const Timeline = () => {
         type="website"
         jsonLd={jsonLd}
       />
-      <main className="min-h-screen pt-24 pb-20 px-4 relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-0 -left-32 w-[500px] h-[500px] rounded-full bg-primary/20 blur-[120px] animate-float" />
-        <div className="absolute bottom-0 -right-32 w-[500px] h-[500px] rounded-full bg-accent/20 blur-[120px] animate-float" style={{ animationDelay: "2s" }} />
-      </div>
-
+      <main className="min-h-screen pt-20 pb-20 px-4 relative bg-background">
       <div className="max-w-2xl mx-auto">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to home
         </Link>
 
-        <header className="text-center mb-10">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium text-muted-foreground tracking-wide mb-4">
-            <Sparkles className="w-3 h-3" /> lifestyle timeline
+        <header className="mb-10 pb-6 border-b border-border">
+          <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-primary mb-3">
+            <Sparkles className="w-3.5 h-3.5" /> Personal Journal
           </span>
-          <h1 className="font-heading text-4xl md:text-5xl font-semibold tracking-tight">
-            My <span className="text-gradient">Timeline</span>
+          <h1 className="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
+            Md Shahed's <span className="font-editorial text-primary font-normal">Timeline.</span>
           </h1>
-          <p className="text-muted-foreground text-sm mt-3">A peek into my journey, moments and updates</p>
+          <p className="text-muted-foreground text-sm mt-2">Notes, travel moments, and engineering updates from Rajshahi &amp; beyond.</p>
         </header>
 
         {/* Composer (admin only) */}

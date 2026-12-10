@@ -1,79 +1,99 @@
+import { Terminal, Globe, Server, Database, ShoppingBag } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Magnetic } from "@/components/ui/magnetic";
+import { SystemArchitecture } from "@/components/SystemArchitecture";
 import { useGlobalSearch, GlobalSearch } from "@/components/GlobalSearch";
 
-const skills = [
-  { name: "Web Development", level: 95 },
-  { name: "UI/UX Design", level: 90 },
-  { name: "E-commerce Development", level: 88 },
-  { name: "WordPress & CMS", level: 92 },
-  { name: "Branding & Identity", level: 85 },
-  { name: "Performance Optimization", level: 87 },
-  { name: "Business Strategy", level: 80 },
-  { name: "Conversion Optimization", level: 82 },
-];
-
-const techStack = [
-  "HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Tailwind CSS",
-  "WordPress", "WooCommerce", "Figma", "Photoshop", "Illustrator", "Git",
+const DISCIPLINES = [
+  {
+    icon: <Globe className="w-4 h-4 text-primary" />,
+    title: "Frontend Engineering",
+    desc: "Server-rendered and interactive interfaces tuned for speed, accessibility, and search visibility.",
+    tools: ["Next.js", "React", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "Tailwind CSS"],
+  },
+  {
+    icon: <Server className="w-4 h-4 text-primary" />,
+    title: "Backend & API Development",
+    desc: "Structured Node.js and Express.js servers with clean authentication, validation, and business logic.",
+    tools: ["Node.js", "Express.js", "REST APIs", "JWT & Sessions", "RBAC Auth", "Zod Validation"],
+  },
+  {
+    icon: <Database className="w-4 h-4 text-primary" />,
+    title: "Database & Storage",
+    desc: "Normalized relational design in PostgreSQL for users, products, orders, and business reporting.",
+    tools: ["PostgreSQL", "SQL Optimization", "Relational Modeling", "Prisma / Drizzle", "Indexing", "Backups"],
+  },
+  {
+    icon: <ShoppingBag className="w-4 h-4 text-primary" />,
+    title: "Commerce, CMS & Growth",
+    desc: "Practical business tools connecting web engineering directly to revenue and brand clarity.",
+    tools: ["WooCommerce", "WordPress", "bKash / SSLCommerz", "Technical SEO", "Figma", "Git & Linux"],
+  },
 ];
 
 const Skills = () => {
   const { open, setOpen } = useGlobalSearch();
 
   return (
-    <main className="relative pt-20">
-      <SEO 
-        title="Skills & Tech Stack | MD Shahed" 
-        description="Explore the technical skills, tools, and expertise MD Shahed uses to build high-performance web applications and IT solutions." 
-        canonical="https://shahed.com.bd/skills" 
+    <div className="min-h-screen bg-background text-foreground">
+      <SEO
+        title="Skills & Architecture — Md Shahed | Next.js, Node.js, Express.js & PostgreSQL"
+        description="Full-stack engineering stack and system architecture of Md Shahed: Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and technical SEO."
+        canonical="https://shahed.com.bd/skills"
       />
       <Navbar onOpenSearch={() => setOpen(true)} />
-      
-      <section className="relative py-24 lg:py-32 min-h-[60vh]">
-        <div className="container mx-auto px-6">
-          <SectionHeading eyebrow="skills" title="What I" accent="Do" />
-          <div className="max-w-3xl mx-auto mb-20 glass-card p-8 md:p-10">
-            <div className="grid gap-5">
-              {skills.map((skill) => (
-                <div key={skill.name} className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-foreground font-medium">{skill.name}</span>
-                    <span className="text-muted-foreground font-mono text-xs">{skill.level}%</span>
-                  </div>
-                  <div className="h-1.5 bg-white/5 backdrop-blur-md rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-accent animate-aurora"
-                      style={{ width: `${skill.level}%`, backgroundSize: "200% 100%" }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
 
-          <div className="text-center mb-8">
-            <p className="font-mono text-secondary text-xs tracking-widest mb-3">// tech stack</p>
-            <h3 className="font-heading text-2xl md:text-3xl font-semibold">Tools I Use Daily</h3>
-          </div>
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-4 max-w-2xl mx-auto">
-            {techStack.map((tech) => (
-              <Magnetic key={tech} strength={0.2}>
-                <span className="px-4 py-2 rounded-full glass text-sm text-muted-foreground hover:text-foreground transition-colors cursor-default">
-                  {tech}
-                </span>
-              </Magnetic>
+      <main className="pt-28 pb-20 space-y-24">
+        <section className="container mx-auto px-6">
+          <SectionHeading
+            index="STACK"
+            eyebrow="System Architecture"
+            title="Production"
+            accent="stack & architecture."
+            subtitle="My standard full-stack blueprint — Next.js on the frontend, Node.js & Express.js on the API layer, and PostgreSQL for structured relational data."
+          />
+          <SystemArchitecture />
+        </section>
+
+        <section className="container mx-auto px-6">
+          <SectionHeading
+            index="DISCIPLINES"
+            eyebrow="Technical Capabilities"
+            title="Tools I ship with"
+            accent="daily."
+          />
+          <div className="grid md:grid-cols-2 gap-6">
+            {DISCIPLINES.map((d) => (
+              <div key={d.title} className="rounded-xl border border-border bg-card p-6 sm:p-7">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="h-9 w-9 rounded-md border border-border bg-background flex items-center justify-center">
+                    {d.icon}
+                  </div>
+                  <h3 className="font-heading text-lg font-semibold text-foreground">{d.title}</h3>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5">{d.desc}</p>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-border">
+                  {d.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded border border-border bg-background text-foreground/90"
+                    >
+                      <Terminal className="w-3 h-3 text-primary" />
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
       <GlobalSearch open={open} onOpenChange={setOpen} />
-    </main>
+    </div>
   );
 };
 

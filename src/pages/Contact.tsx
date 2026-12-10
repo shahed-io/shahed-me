@@ -5,18 +5,38 @@ import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
-import { TiltCard } from "@/components/ui/tilt-card";
-import { RippleButton } from "@/components/ui/ripple-button";
-import { Magnetic } from "@/components/ui/magnetic";
 import { useGlobalSearch, GlobalSearch } from "@/components/GlobalSearch";
-import { Mail, MapPin, ExternalLink, Facebook, Linkedin, Github, MessageCircle, Send, Phone } from "lucide-react";
+import { SOCIAL_LINKS } from "@/lib/identity";
+import {
+  Mail,
+  ArrowUpRight,
+  Facebook,
+  Linkedin,
+  Github,
+  MessageCircle,
+  Instagram,
+  Send,
+  Plus,
+  Minus,
+} from "lucide-react";
 
-const faqItems = [
-  { q: "What types of projects do you work on?", a: "I work on a wide range of projects including business websites, e-commerce stores, portfolio sites, SaaS dashboards, and brand identity design. Every project is tailored to meet the client's specific needs." },
-  { q: "How long does a typical project take?", a: "A typical website project takes 2-4 weeks depending on complexity. E-commerce stores may take 4-6 weeks. I always provide a detailed timeline before starting any project." },
-  { q: "Do you provide ongoing support after project delivery?", a: "Yes! I offer ongoing maintenance and support packages. I believe in long-term partnerships and ensure your website stays updated and performs optimally." },
-  { q: "What is your pricing structure?", a: "Pricing varies based on project scope and requirements. I offer competitive rates and flexible payment options. Contact me for a free consultation and custom quote." },
-  { q: "Can you redesign my existing website?", a: "Absolutely! I specialize in website redesigns that improve both aesthetics and performance. I'll analyze your current site and create a modern, optimized version." },
+const FAQ_ITEMS = [
+  {
+    q: "What types of projects do you work on?",
+    a: "Full-stack web applications (Next.js + Node.js + Express.js + PostgreSQL), business websites, e-commerce stores, SaaS dashboards, and complete brand/UI redesigns.",
+  },
+  {
+    q: "How long does a typical project take?",
+    a: "A focused business site takes 2–3 weeks. Full-stack applications or e-commerce systems typically take 4–6 weeks depending on integrations and reporting scope.",
+  },
+  {
+    q: "Do you provide ongoing support after delivery?",
+    a: "Yes. I provide maintenance, performance monitoring, backups, and iterative feature updates after launch.",
+  },
+  {
+    q: "Where are you based and how do we collaborate?",
+    a: "I am based in Rajshahi, Bangladesh (CEO & Founder of Shahed IT) and work remotely with clients across Dhaka, Bangladesh, and internationally.",
+  },
 ];
 
 const Contact = () => {
@@ -32,7 +52,11 @@ const Contact = () => {
     const email = form.email.trim();
     const message = form.message.trim();
     if (!name || !email || !message) {
-      toast({ title: "Missing details", description: "Please fill in your name, email and message.", variant: "destructive" });
+      toast({
+        title: "Missing details",
+        description: "Please fill in your name, email, and message.",
+        variant: "destructive",
+      });
       return;
     }
     setSending(true);
@@ -46,135 +70,166 @@ const Contact = () => {
     });
     setSending(false);
     if (error) {
-      toast({ title: "Could not send", description: "Something went wrong. Please try again or email ceo@shahed.com.bd directly.", variant: "destructive" });
+      toast({
+        title: "Could not send",
+        description: "Something went wrong. Please email ceo@shahed.com.bd directly.",
+        variant: "destructive",
+      });
     } else {
-      toast({ title: "Message sent!", description: "Thanks for reaching out — I'll get back to you soon." });
+      toast({
+        title: "Message sent",
+        description: "Thanks for reaching out — I'll get back to you soon.",
+      });
       setForm({ name: "", email: "", message: "" });
     }
   };
 
   return (
-    <main className="relative pt-20">
-      <SEO 
-        title="Contact & FAQ | MD Shahed" 
-        description="Get in touch with MD Shahed for web development and digital branding projects. View frequently asked questions." 
-        canonical="https://shahed.com.bd/contact" 
+    <div className="min-h-screen bg-background text-foreground">
+      <SEO
+        title="Contact — Md Shahed | Shahed IT, Rajshahi, Bangladesh"
+        description="Get in touch with Md Shahed (CEO & Founder of Shahed IT) for full-stack web development, Next.js, Node.js, Express.js, PostgreSQL, and e-commerce projects."
+        canonical="https://shahed.com.bd/contact"
       />
       <Navbar onOpenSearch={() => setOpen(true)} />
-      
-      <section className="relative py-24 lg:py-32">
-        <div className="container mx-auto px-6">
-          <SectionHeading eyebrow="get in touch" title="Let's Build" accent="Together" />
-          <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
-            {/* Form */}
-            <div className="glass-card p-8 md:p-10 h-full flex flex-col">
+
+      <main className="pt-28 pb-20 space-y-24">
+        <section className="container mx-auto px-6">
+          <SectionHeading
+            index="CONTACT"
+            eyebrow="Get in Touch"
+            title="Start a"
+            accent="conversation."
+            subtitle="Tell me about what you're building. I respond directly to every project inquiry."
+          />
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="text-xs text-muted-foreground mb-2 block uppercase tracking-wider">Name</label>
-                  <input
-                    type="text"
-                    aria-label="Your name"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your Name"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-                  />
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="contact-name" className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      placeholder="Your Name"
+                      className="w-full h-11 px-3.5 rounded-md bg-background border border-border text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-email" className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="you@company.com"
+                      className="w-full h-11 px-3.5 rounded-md bg-background border border-border text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
                 </div>
                 <div>
-                  <label className="text-xs text-muted-foreground mb-2 block uppercase tracking-wider">Email</label>
-                  <input
-                    type="email"
-                    aria-label="Your email address"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="your@email.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-muted-foreground mb-2 block uppercase tracking-wider">Message</label>
+                  <label htmlFor="contact-message" className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-2 block">
+                    Message
+                  </label>
                   <textarea
-                    aria-label="Your message"
+                    id="contact-message"
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Tell me about your project..."
+                    placeholder="Tell me about your project, goals, and timeline…"
                     rows={5}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors resize-none"
+                    className="w-full p-3.5 rounded-md bg-background border border-border text-foreground text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors resize-none"
                   />
                 </div>
-                <Magnetic strength={0.2}>
-                  <RippleButton variant="accent" size="lg" className="w-full" disabled={sending}>
-                    <Send className="w-4 h-4" /> {sending ? "Sending…" : "Send Message"}
-                  </RippleButton>
-                </Magnetic>
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity w-full sm:w-auto"
+                >
+                  <Send className="w-4 h-4" />
+                  {sending ? "Sending…" : "Send Message"}
+                </button>
               </form>
             </div>
 
-            {/* Contact info */}
-            <div className="grid grid-rows-5 gap-4 h-full">
+            <div className="lg:col-span-5 space-y-3">
               {[
-                { icon: <Mail className="w-5 h-5" />, label: "Email", value: "ceo@shahed.com.bd", href: "mailto:ceo@shahed.com.bd", color: "primary" },
-                { icon: <Github className="w-5 h-5" />, label: "GitHub", value: "shahed-io", href: "https://github.com/shahed-io", color: "primary" },
-                { icon: <Linkedin className="w-5 h-5" />, label: "LinkedIn", value: "shahed-io", href: "https://linkedin.com/in/shahed-io", color: "secondary" },
-                { icon: <Facebook className="w-5 h-5" />, label: "Facebook", value: "shahed.io", href: "https://facebook.com/shahed.io", color: "primary" },
-                { icon: <MessageCircle className="w-5 h-5" />, label: "WhatsApp", value: "+880 1823 378888", href: "https://wa.me/8801823378888", color: "accent" },
+                { icon: <Mail className="w-4 h-4 text-primary" />, label: "Email", value: SOCIAL_LINKS.emailRaw, href: SOCIAL_LINKS.email },
+                { icon: <MessageCircle className="w-4 h-4 text-primary" />, label: "WhatsApp", value: SOCIAL_LINKS.phoneDisplay, href: SOCIAL_LINKS.whatsapp },
+                { icon: <Facebook className="w-4 h-4 text-primary" />, label: "Facebook (Verified)", value: "facebook.com/shahed.io", href: SOCIAL_LINKS.facebook },
+                { icon: <Linkedin className="w-4 h-4 text-primary" />, label: "LinkedIn", value: "linkedin.com/in/info-shahedit", href: SOCIAL_LINKS.linkedin },
+                { icon: <Instagram className="w-4 h-4 text-primary" />, label: "Instagram", value: "@shahed.com.bd", href: SOCIAL_LINKS.instagram },
+                { icon: <Github className="w-4 h-4 text-primary" />, label: "GitHub", value: "github.com/shahed-io", href: SOCIAL_LINKS.github },
               ].map((c) => (
-                <TiltCard key={c.label} max={6} className="h-full">
-                  <a
-                    href={c.href}
-                    target={c.href.startsWith("http") ? "_blank" : undefined}
-                    rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group flex items-center gap-4 px-5 h-full glass-card hover:bg-white/[0.04] transition-colors"
-                  >
-                    <div className={`w-11 h-11 rounded-xl bg-gradient-${c.color === "accent" ? "accent" : "primary"} flex items-center justify-center text-primary-foreground glow-primary shrink-0`}>
+                <a
+                  key={c.label}
+                  href={c.href}
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel={c.href.startsWith("http") ? "me noopener noreferrer" : undefined}
+                  className="group flex items-center justify-between gap-4 px-5 py-3.5 rounded-lg border border-border bg-card hover:border-foreground/25 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="h-9 w-9 rounded-md border border-border bg-background flex items-center justify-center shrink-0">
                       {c.icon}
                     </div>
-                    <div className="flex-1">
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">{c.label}</p>
-                      <p className="text-sm text-foreground font-medium">{c.value}</p>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">{c.label}</p>
+                      <p className="text-sm text-foreground font-medium truncate">{c.value}</p>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                  </a>
-                </TiltCard>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
+                </a>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="relative py-12 lg:py-20 bg-black/10">
-        <div className="container mx-auto px-6">
-          <SectionHeading eyebrow="faq" title="Frequently Asked" accent="Questions" />
-          <div className="max-w-2xl mx-auto space-y-3">
-            {faqItems.map((item, i) => (
-              <div key={i} className="glass-card overflow-hidden transition-all duration-300">
-                <button
-                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                  className="w-full flex items-center justify-between p-5 text-left"
-                >
-                  <span className="font-heading text-sm md:text-base font-medium text-foreground pr-4">{item.q}</span>
-                  <span
-                    className={`flex-shrink-0 w-7 h-7 rounded-full bg-gradient-primary flex items-center justify-center text-primary-foreground text-sm transition-transform duration-300 ${openIndex === i ? "rotate-45" : ""}`}
-                  >
-                    +
-                  </span>
-                </button>
-                <div
-                  className={`grid transition-all duration-300 ease-out ${openIndex === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="text-sm text-muted-foreground leading-relaxed px-5 pb-5">{item.a}</p>
+        <section className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4">
+              <SectionHeading
+                index="FAQ"
+                eyebrow="Common Questions"
+                title="Before we"
+                accent="start."
+              />
+            </div>
+            <div className="lg:col-span-8 divide-y divide-border border-y border-border">
+              {FAQ_ITEMS.map((item, i) => {
+                const isOpen = openIndex === i;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : i)}
+                      className="w-full py-5 flex items-center justify-between gap-4 text-left"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="font-heading text-base font-medium text-foreground">{item.q}</span>
+                      <span className="h-7 w-7 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground shrink-0">
+                        {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <p className="pb-5 text-sm text-muted-foreground leading-relaxed pr-10">{item.a}</p>
+                    )}
                   </div>
-                </div>
-              </div>
-            ))}
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
       <GlobalSearch open={open} onOpenChange={setOpen} />
-    </main>
+    </div>
   );
 };
 

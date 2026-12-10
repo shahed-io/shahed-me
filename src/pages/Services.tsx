@@ -1,54 +1,107 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
-import { TiltCard } from "@/components/ui/tilt-card";
 import { useGlobalSearch, GlobalSearch } from "@/components/GlobalSearch";
-import { Code, ShoppingCart, Palette, PenTool, BarChart3, Zap } from "lucide-react";
 
-const servicesList = [
-  { icon: <Code className="w-6 h-6" />, title: "Custom Web Development", desc: "Fast, scalable React & Next.js applications" },
-  { icon: <ShoppingCart className="w-6 h-6" />, title: "E-commerce Store Setup", desc: "Complete online store with payment integration" },
-  { icon: <Palette className="w-6 h-6" />, title: "UI/UX Design", desc: "Beautiful, user-centered interface design" },
-  { icon: <PenTool className="w-6 h-6" />, title: "Branding & Identity", desc: "Logo, color palette, visual brand systems" },
-  { icon: <BarChart3 className="w-6 h-6" />, title: "Website Strategy", desc: "Data-driven planning for digital growth" },
-  { icon: <Zap className="w-6 h-6" />, title: "Performance Optimization", desc: "Speed tuning for maximum conversions" },
+const SERVICES = [
+  {
+    num: "01",
+    title: "Full-Stack Web Applications",
+    desc: "Production Next.js, Node.js, Express.js, and PostgreSQL applications architected for speed, clean code, and reliable scaling.",
+  },
+  {
+    num: "02",
+    title: "E-Commerce Platforms",
+    desc: "Custom storefronts and WooCommerce builds integrated with bKash, SSLCommerz, Stripe, inventory management, and reporting.",
+  },
+  {
+    num: "03",
+    title: "Backend APIs & Databases",
+    desc: "Secure RESTful Express APIs, JWT/RBAC authentication, and normalized PostgreSQL schemas for users, products, orders, and analytics.",
+  },
+  {
+    num: "04",
+    title: "UI/UX & Brand Systems",
+    desc: "Editorial, human-crafted interfaces and visual brand systems designed to earn immediate customer trust.",
+  },
+  {
+    num: "05",
+    title: "Technical SEO & Performance",
+    desc: "Core Web Vitals optimization, Schema.org structured data, semantic architecture, and Google Search Console readiness.",
+  },
+  {
+    num: "06",
+    title: "Long-Term Maintenance & Advisory",
+    desc: "Ongoing support, database backups, security updates, and technical leadership for growing teams.",
+  },
 ];
 
 const Services = () => {
   const { open, setOpen } = useGlobalSearch();
 
   return (
-    <main className="relative pt-20">
-      <SEO 
-        title="Services — Shahed Web Developer & Graphic Designer" 
-        description="Digital services by Shahed: custom web development, e-commerce, UI/UX, graphic design, and branding strategy." 
-        canonical="https://shahed.com.bd/services" 
+    <div className="min-h-screen bg-background text-foreground">
+      <SEO
+        title="Services — Md Shahed | Shahed IT Web Engineering"
+        description="Full-stack web development, Next.js, Node.js, Express.js, PostgreSQL, e-commerce, UI/UX, and technical SEO services by Md Shahed (Shahed IT)."
+        canonical="https://shahed.com.bd/services"
       />
       <Navbar onOpenSearch={() => setOpen(true)} />
-      
-      <section className="relative py-24 lg:py-32 min-h-[60vh]">
-        <div className="container mx-auto px-6">
-          <SectionHeading eyebrow="services" title="What I" accent="Offer" />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {servicesList.map((service, i) => (
-              <TiltCard key={i} max={10}>
-                <div className="group glass-card p-7 h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-primary flex items-center justify-center text-primary-foreground mb-5 group-hover:scale-110 transition-transform glow-primary">
-                    {service.icon}
-                  </div>
-                  <h3 className="font-heading text-base md:text-lg font-semibold text-foreground mb-2">{service.title}</h3>
-                  <p className="text-sm text-muted-foreground">{service.desc}</p>
+
+      <main className="pt-28 pb-20">
+        <section className="container mx-auto px-6">
+          <SectionHeading
+            index="SERVICES"
+            eyebrow="What I Offer"
+            title="Engineering & product"
+            accent="capabilities."
+            subtitle="Clear scope, senior-level execution, and transparent communication from discovery through launch."
+          />
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICES.map((service) => (
+              <div
+                key={service.num}
+                className="rounded-xl border border-border bg-card p-6 sm:p-7 hover:border-foreground/20 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-mono text-xs text-primary">{service.num}</span>
+                  <h2 className="font-heading text-lg font-semibold text-foreground mt-3 mb-2.5">
+                    {service.title}
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {service.desc}
+                  </p>
                 </div>
-              </TiltCard>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+
+          <div className="mt-14 rounded-xl border border-border bg-card p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-heading text-xl sm:text-2xl font-semibold text-foreground">
+                Have a project in mind?
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Share your goals and timeline — I'll respond with a practical architecture and next steps.
+              </p>
+            </div>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity shrink-0"
+            >
+              Start a Conversation <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
+      </main>
 
       <Footer />
       <GlobalSearch open={open} onOpenChange={setOpen} />
-    </main>
+    </div>
   );
 };
 

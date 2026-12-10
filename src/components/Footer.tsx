@@ -1,166 +1,188 @@
-import { Package, Info, FileText, Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Github, MessageCircle, Send, ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/hooks/use-scroll-reveal";
+import { Link } from "react-router-dom";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Github,
+  MessageCircle,
+  ArrowUpRight,
+} from "lucide-react";
+import { SOCIAL_LINKS } from "@/lib/identity";
 
 export const Footer = () => {
-  const footerMenus = [
+  const columns = [
     {
-      title: "Discover",
-      icon: Package,
+      title: "Navigation",
       links: [
-        { label: "The Home Studio", href: "/" },
-        { label: "About MD Shahed", href: "/md-shahed" },
-        { label: "Capabilities", href: "/skills" },
+        { label: "Home", href: "/" },
+        { label: "About Md Shahed", href: "/about" },
+        { label: "Skills & Stack", href: "/skills" },
         { label: "Selected Work", href: "/projects" },
-        { label: "Insights & Ideas", href: "/blog" },
-        { label: "Start a Conversation", href: "/contact" },
+        { label: "Timeline", href: "/timeline" },
+        { label: "Blog", href: "/blog" },
       ],
     },
     {
-      title: "What I Do",
-      icon: Info,
+      title: "Engineering",
       links: [
-        { label: "Web Product Engineering", href: "/bangladesh-web-development" },
-        { label: "E-commerce & Digital Commerce", href: "/bangladesh-web-development" },
-        { label: "Brand & Experience Design", href: "/shahed-business" },
-        { label: "SEO & Growth Strategy", href: "/digital-consulting" },
-        { label: "Digital Transformation", href: "/digital-consulting" },
+        { label: "Next.js & React Apps", href: "/bangladesh-web-development" },
+        { label: "Node.js & Express APIs", href: "/services" },
+        { label: "PostgreSQL Systems", href: "/services" },
+        { label: "E-Commerce Platforms", href: "/shahed-business" },
+        { label: "Technical SEO & Growth", href: "/digital-consulting" },
       ],
     },
     {
-      title: "Inside the Work",
-      icon: FileText,
+      title: "Official Profiles",
       links: [
-        { label: "My Journey", href: "/timeline" },
         { label: "Founder Profile", href: "/md-shahed" },
-        { label: "Web Development", href: "/md-shahed-web-developer" },
-        { label: "Business & Entrepreneurship", href: "/shahed-business" },
-        { label: "Open-source Work", href: "https://github.com/shahed-io" },
+        { label: "Shahed Business", href: "/shahed-business" },
+        { label: "Web Developer BD", href: "/md-shahed-web-developer" },
+        { label: "GitHub (shahed-io)", href: SOCIAL_LINKS.github, external: true },
+        { label: "Contact", href: "/contact" },
       ],
     },
-  ];
-
-  const contacts = [
-    { icon: <Phone className="w-4 h-4" />, label: "+880 1823-378888", href: "tel:+8801823378888", tint: "from-primary/20 to-primary/5 text-primary" },
-    { icon: <Mail className="w-4 h-4" />, label: "ceo@shahed.com.bd", href: "mailto:ceo@shahed.com.bd", tint: "from-secondary/20 to-secondary/5 text-secondary" },
-    { icon: <MapPin className="w-4 h-4" />, label: "Representing Bangladesh", href: "https://maps.google.com/?q=Bangladesh", tint: "from-accent/20 to-accent/5 text-accent" },
   ];
 
   const socials = [
-    { icon: <Facebook className="w-4 h-4" />, href: "https://facebook.com/shahed.io", label: "Facebook", rel: "me noopener noreferrer" },
-    { icon: <Instagram className="w-4 h-4" />, href: "https://instagram.com/shahed.io", label: "Instagram", rel: "me noopener noreferrer" },
-    { icon: <Linkedin className="w-4 h-4" />, href: "https://linkedin.com/in/shahed-io", label: "LinkedIn", rel: "me noopener noreferrer" },
-    { icon: <Github className="w-4 h-4" />, href: "https://github.com/shahed-io", label: "GitHub", rel: "me noopener noreferrer" },
-    { icon: <MessageCircle className="w-4 h-4" />, href: "https://wa.me/8801823378888", label: "WhatsApp", rel: "noopener noreferrer" },
-    { icon: <Send className="w-4 h-4" />, href: "mailto:ceo@shahed.com.bd", label: "Email" },
+    { icon: <Facebook className="w-4 h-4" />, href: SOCIAL_LINKS.facebook, label: "Facebook (Verified)" },
+    { icon: <Linkedin className="w-4 h-4" />, href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
+    { icon: <Instagram className="w-4 h-4" />, href: SOCIAL_LINKS.instagram, label: "Instagram" },
+    { icon: <Github className="w-4 h-4" />, href: SOCIAL_LINKS.github, label: "GitHub" },
+    { icon: <MessageCircle className="w-4 h-4" />, href: SOCIAL_LINKS.whatsapp, label: "WhatsApp" },
   ];
 
   return (
-    <footer className="pt-12 pb-8 relative">
-      <div className="container mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-        {/* Brand / contact card */}
-        <div className="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 text-center overflow-hidden">
-          <a href="/" className="inline-block mb-4 font-heading font-bold text-3xl sm:text-4xl tracking-tight">
-            SHAHED<span className="text-gradient">.</span>
-          </a>
-          <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            I design and engineer <span className="text-gradient font-medium">high-performance web applications</span> that
-            turn ambitious ideas into credible brands, better customer experiences, and measurable business growth.
-          </p>
+    <footer className="border-t border-border bg-card/30 mt-20">
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Brand & Direct Contact */}
+          <div className="lg:col-span-5 space-y-5">
+            <Link to="/" className="inline-flex items-baseline gap-2.5">
+              <span className="font-heading text-2xl font-bold tracking-tight text-foreground">
+                Md Shahed<span className="text-primary">.</span>
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">shahed.com.bd</span>
+            </Link>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {contacts.map((c, i) => (
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
+              CEO &amp; Founder of <span className="text-foreground font-medium">Shahed IT</span> (est. 2019).
+              Full-stack web developer based in Rajshahi, Bangladesh — architecting reliable web applications
+              with Next.js, Node.js, Express.js, and PostgreSQL.
+            </p>
+
+            <div className="space-y-2 text-sm text-muted-foreground">
               <a
-                key={i}
-                href={c.href}
-                className={`inline-flex items-center gap-2 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm bg-gradient-to-br ${c.tint} border border-white/10 backdrop-blur-md hover:border-white/20 transition-colors max-w-full`}
+                href={SOCIAL_LINKS.email}
+                className="flex items-center gap-2.5 hover:text-foreground transition-colors w-fit"
               >
-                <span className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 shrink-0">
-                  {c.icon}
-                </span>
-                <span className="text-foreground/90 truncate">{c.label}</span>
+                <Mail className="w-4 h-4 text-primary" />
+                <span>{SOCIAL_LINKS.emailRaw}</span>
               </a>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {socials.map((s, i) => (
               <a
-                key={i}
-                href={s.href}
-                aria-label={s.label}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel={s.rel ?? (s.href.startsWith("http") ? "noopener noreferrer" : undefined)}
-                className="w-10 h-10 rounded-full glass flex items-center justify-center text-muted-foreground hover:text-foreground hover:scale-110 transition-all shrink-0"
+                href={SOCIAL_LINKS.phone}
+                className="flex items-center gap-2.5 hover:text-foreground transition-colors w-fit"
               >
-                {s.icon}
+                <Phone className="w-4 h-4 text-primary" />
+                <span>{SOCIAL_LINKS.phoneDisplay}</span>
               </a>
-            ))}
-          </div>
-        </div>
+              <div className="flex items-center gap-2.5">
+                <MapPin className="w-4 h-4 text-primary" />
+                <span>Rajshahi, Bangladesh</span>
+              </div>
+            </div>
 
-        {/* Menu cards — Glassmorphism */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-          {footerMenus.map((menu, idx) => {
-            const Icon = menu.icon;
-            return (
-              <Reveal key={menu.title} delay={idx * 120} className="sm:[&:last-child]:col-span-2 md:[&:last-child]:col-span-1">
-                <nav
-                  aria-label={menu.title}
-                  className="group/card relative h-full overflow-hidden rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-white/10 bg-white/[0.04] backdrop-blur-2xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.45)]"
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  aria-label={s.label}
+                  title={s.label}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="h-9 w-9 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
                 >
-                  <span aria-hidden className="pointer-events-none absolute -top-24 -left-24 w-56 h-56 rounded-full bg-gradient-to-br from-primary/30 to-transparent blur-3xl opacity-50 group-hover/card:opacity-80 transition-opacity" />
-                  <span aria-hidden className="pointer-events-none absolute -bottom-24 -right-24 w-56 h-56 rounded-full bg-gradient-to-br from-accent/25 to-transparent blur-3xl opacity-40 group-hover/card:opacity-70 transition-opacity" />
-                  <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                  {s.icon}
+                </a>
+              ))}
+              <a
+                href={SOCIAL_LINKS.x}
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="X (Twitter)"
+                title="X (@Info_Shahed)"
+                className="h-9 px-3 rounded-md border border-border bg-card inline-flex items-center justify-center font-mono text-xs text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+              >
+                𝕏
+              </a>
+              <a
+                href={SOCIAL_LINKS.threads}
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="Threads"
+                title="Threads (@shahed.com.bd)"
+                className="h-9 px-3 rounded-md border border-border bg-card inline-flex items-center justify-center font-mono text-xs text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+              >
+                @
+              </a>
+            </div>
+          </div>
 
-                  <div className="relative flex items-center gap-3 mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-white/10">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-primary/30 to-accent/20 flex items-center justify-center text-primary border border-white/15 shrink-0 shadow-inner group-hover/card:scale-110 group-hover/card:rotate-3 transition-transform duration-500">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-heading font-bold text-sm sm:text-base uppercase tracking-[0.18em] text-foreground">
-                      {menu.title}
-                    </h3>
-                  </div>
-                  <ul className="relative space-y-2">
-                    {menu.links.map((link) => (
-                      <li key={link.label}>
+          {/* Link Columns */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {columns.map((col) => (
+              <nav key={col.title} aria-label={col.title} className="space-y-3.5">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  {col.title}
+                </h3>
+                <ul className="space-y-2.5">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      {link.external ? (
                         <a
                           href={link.href}
-                          target={link.href.startsWith("http") ? "_blank" : undefined}
-                          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          onClick={(e) => {
-                            const el = e.currentTarget;
-                            const r = el.getBoundingClientRect();
-                            const ripple = document.createElement("span");
-                            ripple.className = "footer-ripple";
-                            ripple.style.left = `${e.clientX - r.left}px`;
-                            ripple.style.top = `${e.clientY - r.top}px`;
-                            el.appendChild(ripple);
-                            setTimeout(() => ripple.remove(), 650);
-                          }}
-                          className="footer-link group relative inline-flex w-full items-center gap-2.5 overflow-hidden rounded-full px-2 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors break-words"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-br from-primary to-accent shrink-0 group-hover:scale-150 transition-transform" />
-                          <span className="relative z-10">{link.label}</span>
-                          <ArrowUpRight className="ml-auto w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0 transition-all" />
+                          <span>{link.label}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" />
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </Reveal>
-            );
-          })}
+                      ) : (
+                        <Link
+                          to={link.href}
+                          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Md Shahed | Official Website (shahed.com.bd). Bangladesh-focused IT solutions from Bangladesh.
+        <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>
+            © {new Date().getFullYear()} Md Shahed · Shahed IT (shahed.com.bd). Crafted in Rajshahi, Bangladesh.
           </p>
-          <div className="flex items-center gap-5 text-xs text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms & Conditions</a>
-            <a href="/sitemap.xml" className="hover:text-foreground transition-colors">Sitemap</a>
+          <div className="flex items-center gap-5">
+            <a href="/sitemap.xml" className="hover:text-foreground transition-colors">
+              Sitemap
+            </a>
+            <Link to="/md-shahed" className="hover:text-foreground transition-colors">
+              Official Profile
+            </Link>
+            <Link to="/contact" className="hover:text-foreground transition-colors">
+              Contact
+            </Link>
           </div>
         </div>
       </div>

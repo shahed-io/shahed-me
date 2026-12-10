@@ -7,11 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { PageTransition } from "@/components/ui/page-transition";
 import { SiteSettingsLoader } from "@/components/SiteSettingsLoader";
 import { PageSeoLoader } from "@/components/PageSeoLoader";
-import { CustomCursor } from "@/components/CustomCursor";
-// Splash handled by inline loader in index.html for instant paint
 import Index from "./pages/Index.tsx";
 
-// Lazy-load secondary routes to keep the initial bundle small.
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const LazySupportWidget = lazy(() =>
   import("@/components/SupportWidget").then(({ SupportWidget }) => ({ default: SupportWidget }))
@@ -57,30 +54,15 @@ const RouteFallback = () => (
   <div
     role="status"
     aria-label="Loading page"
-    className="min-h-screen bg-background text-foreground relative overflow-hidden px-6"
-    style={{ backgroundImage: "var(--gradient-mesh)" }}
+    className="min-h-screen bg-background text-foreground flex items-center justify-center px-6"
   >
-    <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center gap-8">
-      <div className="flex items-center justify-between gap-4">
-        <div className="font-heading text-2xl font-bold tracking-normal text-gradient-primary">SHAHED.</div>
-        <div className="h-2 w-24 overflow-hidden rounded-pill bg-muted/50">
-          <div className="h-full w-1/2 rounded-pill bg-gradient-primary animate-[pulse_1.2s_ease-in-out_infinite]" />
-        </div>
+    <div className="flex flex-col items-center gap-3">
+      <span className="font-heading text-lg font-semibold tracking-tight text-foreground">
+        Md Shahed<span className="text-primary">.</span>
+      </span>
+      <div className="h-0.5 w-28 overflow-hidden rounded-full bg-border">
+        <div className="h-full w-1/2 rounded-full bg-primary animate-pulse" />
       </div>
-
-      <div className="space-y-5">
-        <div className="h-16 w-full max-w-2xl rounded-pill glass-strong shimmer-soft" />
-        <div className="h-4 w-full max-w-xl rounded-pill bg-muted/60 shimmer-soft" />
-        <div className="h-4 w-4/5 max-w-lg rounded-pill bg-muted/40 shimmer-soft" />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[0, 1, 2].map((item) => (
-          <div key={item} className="h-28 rounded-lg glass shimmer-soft" />
-        ))}
-      </div>
-
-      <p className="text-sm text-muted-foreground">Preparing your experience…</p>
     </div>
   </div>
 );
@@ -89,58 +71,53 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/ceo");
   return (
-    <>
-      <PageTransition>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes location={location}>
-            <Route path="/" element={<Index />} />
-            <Route path="/login" element={<Auth />} />
-            <Route path="/signup" element={<Auth />} />
-            <Route path="/timeline" element={<Timeline />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/md-shahed" element={<MdShahed />} />
-            <Route path="/shahed-business" element={<ShahedBusiness />} />
-            <Route path="/ceo" element={<CeoLayout />}>
-              <Route index element={<CeoDashboard />} />
-              <Route path="blog" element={<CeoBlog />} />
-              <Route path="semrush" element={<SemrushSuite />} />
-              <Route path="seo" element={<SeoManager />} />
-              <Route path="page-seo" element={<PageSeo />} />
-              <Route path="rankings" element={<CeoRankings />} />
-              <Route path="tickets" element={<CeoTickets />} />
-              <Route path="backup" element={<CeoBackup />} />
-              <Route path="settings" element={<CeoSettings />} />
-            </Route>
-            <Route path="/md-shahed-web-developer" element={<MdShahedWebDeveloper />} />
-            <Route path="/bangladesh-web-development" element={<BangladeshWebDevelopment />} />
-            <Route path="/digital-consulting" element={<DigitalConsulting />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/category/:tag" element={<BlogCategory />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/skills" element={<Skills />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/contact" element={<Contact />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          {/* Hide the public chat widget inside the admin panel and while routes are loading */}
-          {!isAdminRoute && (
-            <Suspense fallback={null}>
-              <LazySupportWidget />
-            </Suspense>
-          )}
-        </Suspense>
-      </PageTransition>
-    </>
+    <PageTransition>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes location={location}>
+          <Route path="/" element={<Index />} />
+          <Route path="/login" element={<Auth />} />
+          <Route path="/signup" element={<Auth />} />
+          <Route path="/timeline" element={<Timeline />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/md-shahed" element={<MdShahed />} />
+          <Route path="/shahed-business" element={<ShahedBusiness />} />
+          <Route path="/ceo" element={<CeoLayout />}>
+            <Route index element={<CeoDashboard />} />
+            <Route path="blog" element={<CeoBlog />} />
+            <Route path="semrush" element={<SemrushSuite />} />
+            <Route path="seo" element={<SeoManager />} />
+            <Route path="page-seo" element={<PageSeo />} />
+            <Route path="rankings" element={<CeoRankings />} />
+            <Route path="tickets" element={<CeoTickets />} />
+            <Route path="backup" element={<CeoBackup />} />
+            <Route path="settings" element={<CeoSettings />} />
+          </Route>
+          <Route path="/md-shahed-web-developer" element={<MdShahedWebDeveloper />} />
+          <Route path="/bangladesh-web-development" element={<BangladeshWebDevelopment />} />
+          <Route path="/digital-consulting" element={<DigitalConsulting />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/category/:tag" element={<BlogCategory />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        {!isAdminRoute && (
+          <Suspense fallback={null}>
+            <LazySupportWidget />
+          </Suspense>
+        )}
+      </Suspense>
+    </PageTransition>
   );
 };
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <CustomCursor />
       <Toaster />
       <Sonner />
       <BrowserRouter>

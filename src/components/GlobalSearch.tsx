@@ -92,9 +92,10 @@ export function GlobalSearch({
       { id: "timeline", title: "Timeline", group: "Pages", icon: <Calendar className="w-4 h-4" />, action: () => go("/timeline") },
 
       // Sections
-      { id: "about", title: "About", subtitle: "Get to know me", group: "Sections", icon: <User className="w-4 h-4" />, action: () => scrollTo("about") },
-      { id: "skills", title: "Skills", subtitle: "What I do", group: "Sections", icon: <Sparkles className="w-4 h-4" />, action: () => scrollTo("skills") },
-      { id: "projects", title: "Projects", subtitle: "Featured work", group: "Sections", icon: <Briefcase className="w-4 h-4" />, action: () => scrollTo("projects") },
+      { id: "architecture", title: "System Architecture", subtitle: "Next.js · Node.js · Express · PostgreSQL", group: "Sections", icon: <Code className="w-4 h-4" />, keywords: "nextjs nodejs express postgresql stack", action: () => scrollTo("architecture") },
+      { id: "about", title: "About", subtitle: "Founder of Shahed IT · Rajshahi", group: "Sections", icon: <User className="w-4 h-4" />, action: () => scrollTo("about") },
+      { id: "skills", title: "Skills", subtitle: "Engineering disciplines", group: "Sections", icon: <Sparkles className="w-4 h-4" />, action: () => scrollTo("skills") },
+      { id: "projects", title: "Projects", subtitle: "Featured case studies", group: "Sections", icon: <Briefcase className="w-4 h-4" />, action: () => scrollTo("projects") },
       { id: "services", title: "Services", subtitle: "What I offer", group: "Sections", icon: <Code className="w-4 h-4" />, action: () => scrollTo("services") },
       { id: "blog", title: "Blog", subtitle: "Latest articles", group: "Sections", icon: <BookOpen className="w-4 h-4" />, action: () => scrollTo("blog") },
       { id: "contact", title: "Contact", subtitle: "Get in touch", group: "Sections", icon: <Mail className="w-4 h-4" />, action: () => scrollTo("contact") },
@@ -120,10 +121,12 @@ export function GlobalSearch({
       { id: "c-email", title: "Email — ceo@shahed.com.bd", group: "Contact", icon: <Mail className="w-4 h-4" />, keywords: "mail contact", action: () => go("mailto:ceo@shahed.com.bd") },
       { id: "c-phone", title: "Call — +880 1823-378888", group: "Contact", icon: <Phone className="w-4 h-4" />, keywords: "call mobile", action: () => go("tel:+8801823378888") },
       { id: "c-wa", title: "WhatsApp Chat", group: "Contact", icon: <MessageCircle className="w-4 h-4" />, action: () => go("https://wa.me/8801823378888") },
-      { id: "c-fb", title: "Facebook", group: "Social", icon: <Facebook className="w-4 h-4" />, action: () => go("https://facebook.com/shahed.io") },
-      { id: "c-ig", title: "Instagram", group: "Social", icon: <Instagram className="w-4 h-4" />, action: () => go("https://instagram.com/shahed.io") },
-      { id: "c-li", title: "LinkedIn", group: "Social", icon: <Linkedin className="w-4 h-4" />, action: () => go("https://linkedin.com/in/shahed-io") },
-      { id: "c-gh", title: "GitHub", group: "Social", icon: <Github className="w-4 h-4" />, action: () => go("https://github.com/shahed-io") },
+      { id: "c-fb", title: "Facebook (Verified)", group: "Social", icon: <Facebook className="w-4 h-4" />, action: () => go("https://www.facebook.com/shahed.io") },
+      { id: "c-li", title: "LinkedIn (info-shahedit)", group: "Social", icon: <Linkedin className="w-4 h-4" />, action: () => go("https://linkedin.com/in/info-shahedit") },
+      { id: "c-x", title: "X / Twitter (@Info_Shahed)", group: "Social", icon: <Globe className="w-4 h-4" />, action: () => go("https://x.com/Info_Shahed") },
+      { id: "c-ig", title: "Instagram (@shahed.com.bd)", group: "Social", icon: <Instagram className="w-4 h-4" />, action: () => go("https://www.instagram.com/shahed.com.bd") },
+      { id: "c-th", title: "Threads (@shahed.com.bd)", group: "Social", icon: <Globe className="w-4 h-4" />, action: () => go("https://www.threads.com/@shahed.com.bd") },
+      { id: "c-gh", title: "GitHub (shahed-io)", group: "Social", icon: <Github className="w-4 h-4" />, action: () => go("https://github.com/shahed-io") },
     ];
 
     if (isAdmin) {
