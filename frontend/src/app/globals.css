@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 225 15% 5%;       /* #0B0C0F */
+  --foreground: 40 20% 95%;       /* #F3F1EC */
+  --card: 225 13% 8.5%;           /* #13151A */
+  --card-foreground: 40 20% 95%;
+  --primary: 24 68% 53%;          /* #D97736 warm copper-amber */
+  --primary-foreground: 225 15% 5%;
+  --secondary: 158 38% 46%;       /* #48A280 sage emerald */
+  --muted: 225 11% 13%;
+  --muted-foreground: 220 9% 63%;
+  --border: 225 10% 16%;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    hsl(24 68% 53% / 0.08),
+    transparent 65%
+  );
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: hsl(24 68% 53% / 0.28);
+  color: hsl(40 20% 95%);
+}

@@ -1,0 +1,87 @@
+import { FALLBACK_POSTS, FALLBACK_PRODUCTS, FALLBACK_PROJECTS } from "./identity";
+
+export const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  summary: string;
+  description?: string;
+  price_bdt: number | string;
+  price_usd: number | string;
+  billing_cycle: string;
+  delivery_days: number;
+  features: string[];
+  image_url?: string;
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  client_or_ventures: string;
+  year: string;
+  role: string;
+  summary: string;
+  impact_metric?: string;
+  tech_stack: string[];
+  image_url?: string;
+  live_url?: string;
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content?: string;
+  category: string;
+  cover_image?: string;
+  read_time_minutes: number;
+  published_at: string;
+}
+
+async function safeFetchJson<T>(path: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      next: { revalidate: 30 },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+export async function getProjects(): Promise<{ projects: Project[]; live: boolean }> {
+  const data = await safeFetchJson<{ projects: Project[] }>("/projects");
+  if (data?.projects?.length) {
+    return { projects: data.projects, live: true };
+  }
+  return { projects: FALLBACK_PROJECTS, live: false };
+}
+
+export async function getProducts(): Promise<{ products: Product[]; live: boolean }> {
+  const data = await safeFetchJson<{ products: Product[] }>("/products");
+  if (data?.products?.length) {
+    return { products: data.products, live: true };
+  }
+  return { products: FALLBACK_PRODUCTS, live: false };
+}
+
+export async function getBlogPosts(): Promise<{ posts: BlogPost[]; live: boolean }> {
+  const data = await safeFetchJson<{ posts: BlogPost[] }>("/blog");
+  if (data?.posts?.length) {
+    return { posts: data.posts, live: true };
+  }
+  return { posts: FALLBACK_POSTS, live: false };
+}
+
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  const data = await safeFetchJson<{ post: BlogPost }>(`/blog/${slug}`);
+  if (data?.post) return data.post;
+  return FALLBACK_POSTS.find((p) => p.slug === slug) || null;
+}
