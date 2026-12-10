@@ -3,33 +3,32 @@ import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SystemArchitecture } from "@/components/SystemArchitecture";
 import { useGlobalSearch, GlobalSearch } from "@/components/GlobalSearch";
 
 const DISCIPLINES = [
   {
     icon: <Globe className="w-4 h-4 text-primary" />,
-    title: "Frontend Engineering",
-    desc: "Server-rendered and interactive interfaces tuned for speed, accessibility, and search visibility.",
-    tools: ["Next.js", "React", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "Tailwind CSS"],
+    title: "Frontend & UI Engineering",
+    desc: "Fast, accessible, responsive web interfaces built for business websites, dashboards, and web applications.",
+    tools: ["Next.js", "React", "Vue", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "Tailwind CSS"],
   },
   {
     icon: <Server className="w-4 h-4 text-primary" />,
     title: "Backend & API Development",
-    desc: "Structured Node.js and Express.js servers with clean authentication, validation, and business logic.",
-    tools: ["Node.js", "Express.js", "REST APIs", "JWT & Sessions", "RBAC Auth", "Zod Validation"],
+    desc: "Secure server-side engineering, authentication, payment webhooks, and custom business logic across modern stacks.",
+    tools: ["Node.js", "Express.js", "PHP / Laravel", "REST & GraphQL APIs", "JWT & RBAC Auth", "Webhooks"],
   },
   {
     icon: <Database className="w-4 h-4 text-primary" />,
-    title: "Database & Storage",
-    desc: "Normalized relational design in PostgreSQL for users, products, orders, and business reporting.",
-    tools: ["PostgreSQL", "SQL Optimization", "Relational Modeling", "Prisma / Drizzle", "Indexing", "Backups"],
+    title: "Databases & Cloud Deployment",
+    desc: "Clean data modeling, query optimization, backups, and reliable VPS / cloud hosting for growing platforms.",
+    tools: ["PostgreSQL", "MySQL", "MongoDB", "Supabase / Firebase", "Docker", "Linux & Nginx"],
   },
   {
     icon: <ShoppingBag className="w-4 h-4 text-primary" />,
-    title: "Commerce, CMS & Growth",
-    desc: "Practical business tools connecting web engineering directly to revenue and brand clarity.",
-    tools: ["WooCommerce", "WordPress", "bKash / SSLCommerz", "Technical SEO", "Figma", "Git & Linux"],
+    title: "E-Commerce, CMS & Growth",
+    desc: "Complete online stores, WordPress/Shopify builds, payment gateways, and technical SEO that drive revenue.",
+    tools: ["WordPress", "WooCommerce", "Shopify", "bKash / SSLCommerz / Stripe", "Technical SEO", "Figma"],
   },
 ];
 
@@ -39,8 +38,8 @@ const Skills = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO
-        title="Skills & Architecture — Md Shahed | Next.js, Node.js, Express.js & PostgreSQL"
-        description="Full-stack engineering stack and system architecture of Md Shahed: Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and technical SEO."
+        title="Skills & Capabilities — Md Shahed | Full-Spectrum Web Developer"
+        description="Complete web development capabilities of Md Shahed: custom web apps, SaaS, e-commerce, WordPress, Shopify, backend APIs, databases, UI/UX, and technical SEO."
         canonical="https://shahed.com.bd/skills"
       />
       <Navbar onOpenSearch={() => setOpen(true)} />
@@ -48,21 +47,11 @@ const Skills = () => {
       <main className="pt-28 pb-20 space-y-24">
         <section className="container mx-auto px-6">
           <SectionHeading
-            index="STACK"
-            eyebrow="System Architecture"
-            title="Production"
-            accent="stack & architecture."
-            subtitle="My standard full-stack blueprint — Next.js on the frontend, Node.js & Express.js on the API layer, and PostgreSQL for structured relational data."
-          />
-          <SystemArchitecture />
-        </section>
-
-        <section className="container mx-auto px-6">
-          <SectionHeading
-            index="DISCIPLINES"
-            eyebrow="Technical Capabilities"
-            title="Tools I ship with"
-            accent="daily."
+            index="CAPABILITIES"
+            eyebrow="All-In-One Web Development"
+            title="Full-spectrum web"
+            accent="engineering skills."
+            subtitle="From custom web apps and SaaS platforms to WordPress, WooCommerce, Shopify, corporate sites, APIs, and technical SEO."
           />
           <div className="grid md:grid-cols-2 gap-6">
             {DISCIPLINES.map((d) => (

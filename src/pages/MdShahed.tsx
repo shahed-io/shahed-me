@@ -4,7 +4,7 @@ const MdShahed = () => (
   <LandingPage
     slug="/md-shahed"
     title="Md Shahed — CEO & Founder of Shahed IT | Official Profile"
-    description="Official profile of Md Shahed — CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Next.js, Node.js, Express.js & PostgreSQL."
+    description="Official profile of Md Shahed — CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Custom web apps, e-commerce, WordPress, APIs & SEO."
     h1="Md Shahed | Official Profile"
     tagline="CEO & Founder of Shahed IT · Full-Stack Developer"
     intro="আমি Md Shahed — একজন বাংলাদেশি উদ্যোক্তা ও Senior Full-Stack Web Developer, রাজশাহী থেকে কাজ করছি। আমি ২০১৯ সালে Shahed IT প্রতিষ্ঠা করি এবং আধুনিক ওয়েব সিস্টেম, ই-কমার্স ও টেকনিক্যাল SEO নিয়ে কাজ করছি। shahed.com.bd হলো আমার অফিশিয়াল ওয়েবসাইট।"
@@ -15,8 +15,8 @@ const MdShahed = () => (
     ]}
     highlights={[
       {
-        title: "Full-Stack Architecture",
-        body: "Next.js, Node.js, Express.js ও PostgreSQL ব্যবহার করে fast, maintainable এবং scalable web applications তৈরি করি।",
+        title: "All-In-One Web Development",
+        body: "Custom Web Apps, SaaS, E-Commerce (Custom/WooCommerce/Shopify), WordPress, Corporate Sites, Backend APIs ও Database — ওয়েব ডেভেলপমেন্টের সকল কাজ করি।",
       },
       {
         title: "Business-Led Thinking",
@@ -27,14 +27,14 @@ const MdShahed = () => (
         body: "২০১৯ সাল থেকে Shahed IT-এর মাধ্যমে বাংলাদেশের startups ও SMEs-এর জন্য নির্ভরযোগ্য digital products তৈরি করছি।",
       },
     ]}
-    about={`রাজশাহী থেকে আমি বাংলাদেশের ও আন্তর্জাতিক clients-এর জন্য full-stack web applications, e-commerce platforms এবং digital growth systems তৈরি করি। আমার কাজের কেন্দ্রে থাকে clear positioning, thoughtful UX, reliable backend engineering এবং measurable business outcomes।\n\nNext.js (Frontend), Node.js + Express.js (Authentication, API & Business Logic) এবং PostgreSQL (Users, Products, Orders & Reports) — এই পরিচ্ছন্ন production architecture ব্যবহার করে প্রতিটি product-কে স্কেল করার উপযোগী করে গড়ে তুলি।`}
+    about={`রাজশাহী থেকে আমি বাংলাদেশের ও আন্তর্জাতিক clients-এর জন্য সকল ধরনের ওয়েব ডেভেলপমেন্ট — custom web applications, SaaS platforms, e-commerce stores, WordPress ও corporate websites, backend APIs এবং technical SEO করে থাকি। আমার কাজের কেন্দ্রে থাকে clear positioning, thoughtful UX, reliable engineering এবং measurable business outcomes।\n\nপ্রতিটি প্রজেক্টের প্রয়োজন অনুযায়ী আধুনিক frontend, নিরাপদ backend API ও scalable database ব্যবহার করে দ্রুত ও নির্ভরযোগ্য ওয়েব প্রোডাক্ট গড়ে তুলি।`}
     services={[
-      "Full-stack web apps with Next.js, Node.js & Express.js",
-      "PostgreSQL relational database & reporting systems",
-      "E-commerce platforms with bKash & SSLCommerz",
-      "Technical SEO, Schema.org & Core Web Vitals",
-      "UI/UX & editorial brand identity systems",
-      "Post-launch maintenance & engineering advisory",
+      "Custom Web Applications & SaaS Platforms",
+      "E-Commerce Stores (Custom, WooCommerce, Shopify + bKash/SSLCommerz/Stripe)",
+      "WordPress, Corporate, Portfolio & Business Websites",
+      "Backend REST/GraphQL APIs & Database Engineering",
+      "UI/UX Design, Speed Optimization & Technical SEO",
+      "Post-launch Maintenance, Security & Technical Advisory",
     ]}
     faqs={[
       {

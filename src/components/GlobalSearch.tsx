@@ -92,7 +92,6 @@ export function GlobalSearch({
       { id: "timeline", title: "Timeline", group: "Pages", icon: <Calendar className="w-4 h-4" />, action: () => go("/timeline") },
 
       // Sections
-      { id: "architecture", title: "System Architecture", subtitle: "Next.js · Node.js · Express · PostgreSQL", group: "Sections", icon: <Code className="w-4 h-4" />, keywords: "nextjs nodejs express postgresql stack", action: () => scrollTo("architecture") },
       { id: "about", title: "About", subtitle: "Founder of Shahed IT · Rajshahi", group: "Sections", icon: <User className="w-4 h-4" />, action: () => scrollTo("about") },
       { id: "skills", title: "Skills", subtitle: "Engineering disciplines", group: "Sections", icon: <Sparkles className="w-4 h-4" />, action: () => scrollTo("skills") },
       { id: "projects", title: "Projects", subtitle: "Featured case studies", group: "Sections", icon: <Briefcase className="w-4 h-4" />, action: () => scrollTo("projects") },

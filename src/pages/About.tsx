@@ -16,7 +16,7 @@ const About = () => {
     <div className="min-h-screen bg-background text-foreground">
       <SEO
         title="About Md Shahed — CEO & Founder of Shahed IT | Rajshahi, Bangladesh"
-        description="About Md Shahed: CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. Next.js, Node.js, Express.js & PostgreSQL."
+        description="About Md Shahed: CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. Custom web apps, e-commerce, WordPress, corporate sites, APIs & SEO."
         canonical="https://shahed.com.bd/about"
         type="profile"
         keywords="About Md Shahed, Shahed IT, Md Shahed Rajshahi, Next.js developer Bangladesh"
@@ -74,9 +74,8 @@ const About = () => {
               <p>
                 In <strong className="text-foreground font-medium">2019</strong>, I founded{" "}
                 <strong className="text-foreground font-medium">Shahed IT</strong>. Since then, I've partnered with
-                founders, startups, and SMEs across Bangladesh to build production web applications using{" "}
-                <span className="text-foreground">Next.js, Node.js, Express.js, and PostgreSQL</span> — from custom
-                e-commerce platforms to corporate systems and SEO-driven growth engines.
+                founders, startups, and SMEs across Bangladesh and abroad to deliver every kind of web project —{" "}
+                <span className="text-foreground">custom web applications, SaaS platforms, e-commerce stores (custom, WooCommerce &amp; Shopify), WordPress/corporate sites, backend APIs, and technical SEO</span>.
               </p>
               <p>
                 My guiding principle is simple: <strong className="text-foreground font-medium">Learning. Building. Growing.</strong>{" "}

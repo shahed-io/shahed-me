@@ -26,12 +26,12 @@ export const Footer = () => {
       ],
     },
     {
-      title: "Engineering",
+      title: "Services",
       links: [
-        { label: "Next.js & React Apps", href: "/bangladesh-web-development" },
-        { label: "Node.js & Express APIs", href: "/services" },
-        { label: "PostgreSQL Systems", href: "/services" },
-        { label: "E-Commerce Platforms", href: "/shahed-business" },
+        { label: "Custom Web Apps & SaaS", href: "/bangladesh-web-development" },
+        { label: "E-Commerce Stores", href: "/shahed-business" },
+        { label: "WordPress & Corporate Sites", href: "/services" },
+        { label: "Backend APIs & Databases", href: "/services" },
         { label: "Technical SEO & Growth", href: "/digital-consulting" },
       ],
     },
@@ -70,8 +70,8 @@ export const Footer = () => {
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-md">
               CEO &amp; Founder of <span className="text-foreground font-medium">Shahed IT</span> (est. 2019).
-              Full-stack web developer based in Rajshahi, Bangladesh — architecting reliable web applications
-              with Next.js, Node.js, Express.js, and PostgreSQL.
+              Full-stack web developer based in Rajshahi, Bangladesh — delivering custom web applications,
+              e-commerce stores, WordPress/corporate sites, backend APIs, and technical SEO.
             </p>
 
             <div className="space-y-2 text-sm text-muted-foreground">

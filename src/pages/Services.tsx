@@ -9,18 +9,18 @@ import { useGlobalSearch, GlobalSearch } from "@/components/GlobalSearch";
 const SERVICES = [
   {
     num: "01",
-    title: "Full-Stack Web Applications",
-    desc: "Production Next.js, Node.js, Express.js, and PostgreSQL applications architected for speed, clean code, and reliable scaling.",
+    title: "Custom Web Applications & SaaS",
+    desc: "Tailor-made web apps, dashboards, booking systems, and client portals built with modern frontend & backend frameworks.",
   },
   {
     num: "02",
-    title: "E-Commerce Platforms",
-    desc: "Custom storefronts and WooCommerce builds integrated with bKash, SSLCommerz, Stripe, inventory management, and reporting.",
+    title: "E-Commerce & Online Stores",
+    desc: "Custom storefronts, WooCommerce, and Shopify builds integrated with bKash, SSLCommerz, Stripe, inventory, and reporting.",
   },
   {
     num: "03",
-    title: "Backend APIs & Databases",
-    desc: "Secure RESTful Express APIs, JWT/RBAC authentication, and normalized PostgreSQL schemas for users, products, orders, and analytics.",
+    title: "WordPress, Corporate & Business Sites",
+    desc: "Fast, credible company websites, agency portals, news/blog platforms, and high-converting landing pages.",
   },
   {
     num: "04",
@@ -46,7 +46,7 @@ const Services = () => {
     <div className="min-h-screen bg-background text-foreground">
       <SEO
         title="Services — Md Shahed | Shahed IT Web Engineering"
-        description="Full-stack web development, Next.js, Node.js, Express.js, PostgreSQL, e-commerce, UI/UX, and technical SEO services by Md Shahed (Shahed IT)."
+        description="Complete web development services by Md Shahed (Shahed IT): custom web apps, SaaS, e-commerce, WordPress, corporate sites, APIs, UI/UX, and technical SEO."
         canonical="https://shahed.com.bd/services"
       />
       <Navbar onOpenSearch={() => setOpen(true)} />

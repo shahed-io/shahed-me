@@ -28,12 +28,12 @@ export const DISAMBIGUATING_DESCRIPTION =
   "Official website of Md Shahed, CEO & Founder of Shahed IT and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Contact: ceo@shahed.com.bd · +880 1823-378888. This site is the personal brand of this developer and entrepreneur — not other public figures who share the same name.";
 
 export const PERSON_DESCRIPTION =
-  "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. CEO & Founder of Shahed IT (est. 2019), specializing in Next.js, Node.js, Express.js, PostgreSQL, TypeScript, e-commerce systems, and technical SEO.";
+  "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. CEO & Founder of Shahed IT (est. 2019), specializing in all types of web development — custom web apps, SaaS, e-commerce, WordPress, corporate sites, APIs, databases, and technical SEO.";
 
 export const HOME_TITLE = "Md Shahed — CEO & Founder of Shahed IT | Full-Stack Web Developer";
 
 export const HOME_DESCRIPTION =
-  "Official website of Md Shahed — CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Building production systems with Next.js, Node.js, Express.js & PostgreSQL. ceo@shahed.com.bd · +880 1823-378888";
+  "Official website of Md Shahed — CEO & Founder of Shahed IT (est. 2019) and Senior Full-Stack Web Developer from Rajshahi, Bangladesh. Custom web apps, e-commerce, WordPress, corporate websites, APIs & SEO. ceo@shahed.com.bd · +880 1823-378888";
 
 export const SOCIAL_LINKS = {
   website: "https://shahed.com.bd",

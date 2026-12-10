@@ -33,7 +33,6 @@ import { SEO } from "@/components/SEO";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SystemArchitecture } from "@/components/SystemArchitecture";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,
@@ -234,8 +233,8 @@ const FAQ_ITEMS = [
     a: "Md Shahed is a Bangladeshi entrepreneur and Senior Full-Stack Web Developer based in Rajshahi, Bangladesh. He is the CEO & Founder of Shahed IT (established in 2019). His official website is shahed.com.bd.",
   },
   {
-    q: "What technology stack do you build with?",
-    a: "My primary production stack is Next.js (TypeScript, React, Tailwind CSS) on the frontend, Node.js + Express.js for authentication, APIs, and business logic, and PostgreSQL for relational data (users, products, orders, and reports). I also deliver WordPress/WooCommerce solutions when a CMS fits the business better.",
+    q: "What types of web development do you do?",
+    a: "I handle all types of web development — custom web applications and SaaS platforms (React, Next.js, Node.js, Express, Laravel/PHP), e-commerce stores (custom, WooCommerce, Shopify with bKash/SSLCommerz/Stripe), corporate and WordPress websites, REST/GraphQL APIs, databases (PostgreSQL, MySQL, MongoDB), UI/UX, and technical SEO.",
   },
   {
     q: "How long does a typical project take?",
@@ -381,9 +380,8 @@ const Index = () => {
                   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl" data-speakable>
                     I'm <strong className="text-foreground font-semibold">Md Shahed</strong> — CEO &amp; Founder of{" "}
                     <strong className="text-foreground font-semibold">Shahed IT</strong> (est. 2019) and a Senior Full-Stack
-                    Web Developer. I architect production applications with{" "}
-                    <span className="text-foreground">Next.js, Node.js, Express.js, and PostgreSQL</span> — grounded in
-                    Computer Science fundamentals and business clarity.
+                    Web Developer. I build every type of web solution —{" "}
+                    <span className="text-foreground">custom web apps, SaaS platforms, e-commerce stores, WordPress &amp; corporate websites, backend APIs, and technical SEO</span>.
                   </p>
                 </div>
 
@@ -397,10 +395,10 @@ const Index = () => {
                     <ArrowRight className="w-4 h-4" />
                   </a>
                   <a
-                    href="#architecture"
+                    href="#services"
                     className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-foreground/30 transition-colors"
                   >
-                    View Architecture
+                    Explore Services
                   </a>
                   <button
                     onClick={() => setOpen(true)}
@@ -486,28 +484,12 @@ const Index = () => {
           </div>
         </section>
 
-        {/* ==================== 01. SYSTEM ARCHITECTURE ==================== */}
-        <section id="architecture" className="py-20 lg:py-28 border-b border-border">
-          <div className="container mx-auto px-6">
-            <Reveal>
-              <SectionHeading
-                index="01"
-                eyebrow="System Architecture"
-                title="How I engineer"
-                accent="production systems."
-                subtitle="A clean three-tier architecture built for predictability, security, and long-term scale — from server-rendered Next.js interfaces down to normalized PostgreSQL schemas."
-              />
-              <SystemArchitecture />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ==================== 02. ABOUT & STORY ==================== */}
+        {/* ==================== 01. ABOUT & STORY ==================== */}
         <section id="about" className="py-20 lg:py-28 border-b border-border">
           <div className="container mx-auto px-6">
             <Reveal>
               <SectionHeading
-                index="02"
+                index="01"
                 eyebrow="About Md Shahed"
                 title="Engineering discipline meets"
                 accent="entrepreneurial execution."
@@ -555,7 +537,7 @@ const Index = () => {
                     { label: "Full Name", value: "Md Shahed" },
                     { label: "Current Role", value: "CEO & Founder, Shahed IT (2019–Present)" },
                     { label: "Location", value: "Rajshahi, Bangladesh" },
-                    { label: "Primary Stack", value: "Next.js · Node.js · Express.js · PostgreSQL" },
+                    { label: "Capabilities", value: "All Web Development · Custom Apps · E-Commerce · WordPress · SEO" },
                     { label: "Languages", value: "English & Bangla" },
                     { label: "Ethos", value: "Learning. Building. Growing." },
                   ].map((row) => (
