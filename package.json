@@ -2,6 +2,7 @@
   "name": "shahed-me",
   "version": "2.0.0",
   "private": true,
+  "main": "server.js",
   "description": "Md Shahed (shahed.com.bd) — Unified Next.js + Node.js/Express.js + PostgreSQL full-stack platform",
   "scripts": {
     "postinstall": "npm --prefix backend install --include=dev && npm --prefix frontend install --include=dev",
@@ -12,7 +13,7 @@
     "build:frontend": "npm --prefix frontend run build",
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
-    "start": "node start.mjs",
+    "start": "node server.js",
     "start:frontend": "npm --prefix frontend run start",
     "start:backend": "npm --prefix backend run start",
     "db:init": "npm --prefix backend run db:init"

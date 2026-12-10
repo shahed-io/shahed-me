@@ -162,15 +162,26 @@ docker compose up --build
 
 ## 🚀 Deployment
 
+### Hostinger Deployment Settings (Node.js Web App)
+
+| Setting | Value |
+| :--- | :--- |
+| **Framework / Preset** | `Express` (or `Other` / Node.js — **not** `Vite`) |
+| **Node version** | `20` |
+| **Build command** | `npm run build` |
+| **Entry file** | `server.js` |
+| **Output directory** | *(leave empty / blank)* |
+| **Start command** | `npm start` (runs `node server.js`) |
+
 ### Environment Variables
 
 | Variable | Service | Example / Description |
 | :--- | :--- | :--- |
-| `PORT` | Backend | `5000` |
+| `PORT` | Unified Server | `3000` (injected automatically by Hostinger) |
 | `DATABASE_URL` | Backend | `postgresql://user:password@host:5432/shahed_db` |
 | `JWT_SECRET` | Backend | Strong random secret (minimum 32 characters) |
 | `CORS_ORIGIN` | Backend | `https://shahed.com.bd` |
-| `NEXT_PUBLIC_API_URL` | Frontend | `https://api.shahed.com.bd/api` |
+| `NEXT_PUBLIC_API_URL` | Frontend | Optional (defaults to `/api` on same domain) |
 
 ### Production Build & Start
 
@@ -179,9 +190,8 @@ docker compose up --build
 npm run typecheck
 npm run build
 
-# Start in production
-npm run start:backend
-npm run start
+# Start unified Express + Next.js production server
+npm start
 ```
 
 ---
