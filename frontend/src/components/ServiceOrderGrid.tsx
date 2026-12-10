@@ -4,21 +4,30 @@ import { FormEvent, useState } from "react";
 import { Check, ShoppingBag, X } from "lucide-react";
 import { API_BASE, Product } from "@/lib/api";
 
-const CARD_ACCENTS = [
+const CARD_THEMES = [
   {
     badge: "bg-blue-50 text-blue-700 border-blue-200",
-    price: "text-blue-700",
-    btn: "bg-blue-600 hover:bg-blue-700 text-white",
+    accentBar: "from-blue-600 to-indigo-600",
+    priceColor: "text-blue-700",
+    checkColor: "text-blue-600",
+    button:
+      "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600",
   },
   {
     badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    price: "text-emerald-700",
-    btn: "bg-emerald-600 hover:bg-emerald-700 text-white",
+    accentBar: "from-emerald-500 to-teal-600",
+    priceColor: "text-emerald-700",
+    checkColor: "text-emerald-600",
+    button:
+      "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white hover:border-emerald-600",
   },
   {
-    badge: "bg-violet-50 text-violet-700 border-violet-200",
-    price: "text-violet-700",
-    btn: "bg-slate-900 hover:bg-violet-700 text-white",
+    badge: "bg-amber-50 text-amber-800 border-amber-200",
+    accentBar: "from-amber-500 to-orange-500",
+    priceColor: "text-amber-700",
+    checkColor: "text-amber-600",
+    button:
+      "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-600 hover:text-white hover:border-amber-600",
   },
 ];
 
@@ -69,7 +78,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
     } catch (err) {
       setFeedback({
         ok: false,
-        message: err instanceof Error ? err.message : "Could not submit order right now",
+        message: err instanceof Error ? err.message : "Could not submit request right now.",
       });
     } finally {
       setSubmitting(false);
@@ -80,15 +89,16 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
     <>
       <div className="grid gap-6 md:grid-cols-3">
         {products.map((product, idx) => {
-          const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
+          const theme = CARD_THEMES[idx % CARD_THEMES.length];
           return (
             <div
               key={product.id}
-              className="card-elevated flex flex-col justify-between rounded-2xl p-6"
+              className="relative overflow-hidden flex flex-col justify-between rounded-2xl card-elevated p-6 transition-all"
             >
+              <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.accentBar}`} />
               <div>
                 <span
-                  className={`inline-block rounded-full border px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${accent.badge}`}
+                  className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${theme.badge}`}
                 >
                   {product.category}
                 </span>
@@ -100,7 +110,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 </p>
 
                 <div className="mt-5 flex items-baseline gap-2 border-y border-slate-100 py-3.5">
-                  <span className={`font-heading text-2xl font-bold ${accent.price}`}>
+                  <span className={`font-heading text-2xl font-bold ${theme.priceColor}`}>
                     ৳{Number(product.price_bdt).toLocaleString()}
                   </span>
                   <span className="font-mono text-xs text-slate-500">
@@ -111,7 +121,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 <ul className="mt-4 space-y-2.5 text-sm text-slate-700">
                   {(product.features || []).map((feat) => (
                     <li key={feat} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <Check className={`h-4 w-4 shrink-0 mt-0.5 ${theme.checkColor}`} />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -124,7 +134,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                   setSelected(product);
                   setFeedback(null);
                 }}
-                className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition-colors ${accent.btn}`}
+                className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${theme.button}`}
               >
                 <ShoppingBag className="h-4 w-4" />
                 Order Package
@@ -145,14 +155,14 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 <h3 className="mt-1 font-heading text-lg font-bold text-slate-900">
                   {selected.name}
                 </h3>
-                <p className="font-mono text-xs text-emerald-700 font-medium">
+                <p className="font-mono text-xs font-medium text-emerald-700">
                   ৳{Number(selected.price_bdt).toLocaleString()} BDT (${Number(selected.price_usd)} USD)
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-800"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -164,7 +174,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Your Full Name *"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
               <input
                 required
@@ -172,28 +182,28 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 value={customerEmail}
                 onChange={(e) => setCustomerEmail(e.target.value)}
                 placeholder="Email Address *"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
               <input
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="Phone / WhatsApp"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
               <textarea
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Brief requirements or domain name..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
 
               {feedback && (
                 <div
-                  className={`rounded-xl border p-3 text-xs ${
+                  className={`rounded-xl border p-3 text-xs font-medium ${
                     feedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                      : "border-rose-200 bg-rose-50 text-rose-800"
+                      : "border-rose-200 bg-rose-50 text-rose-700"
                   }`}
                 >
                   {feedback.message}
@@ -205,7 +215,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 disabled={submitting}
                 className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
               >
-                {submitting ? "Creating Order..." : "Confirm Order Request"}
+                {submitting ? "Submitting Request..." : "Confirm Order Request"}
               </button>
             </form>
           </div>

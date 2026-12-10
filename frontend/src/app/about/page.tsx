@@ -32,10 +32,10 @@ const MILESTONES = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-16 bg-white">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-16">
       <div className="grid gap-10 md:grid-cols-12 items-center">
         <div className="md:col-span-5">
-          <div className="card-elevated rounded-3xl p-2.5">
+          <div className="rounded-3xl border border-slate-200 bg-white p-2.5 shadow-xl shadow-slate-900/5">
             <img
               src="/images/profile-portrait.jpg"
               alt={PERSON.name}
@@ -44,25 +44,22 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="md:col-span-7 space-y-5">
-          <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-amber-700">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
             Founder Biography · {PERSON.tagline}
           </span>
-          <h1 className="font-heading text-4xl font-bold tracking-tight text-slate-900">
+          <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
             {PERSON.name}
             <span className="text-blue-600">.</span>
           </h1>
-          <p className="text-base leading-relaxed text-slate-600">
-            {PERSON.bioShort}
-          </p>
-          <p className="text-base leading-relaxed text-slate-600">
-            {PERSON.humanStory}
-          </p>
+          <p className="text-base leading-relaxed text-slate-600">{PERSON.bioShort}</p>
+          <p className="text-base leading-relaxed text-slate-600">{PERSON.humanStory}</p>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={SOCIAL_LINKS.facebook}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-2 text-xs font-mono font-semibold text-blue-700 hover:bg-blue-100 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-mono font-semibold text-blue-700 hover:bg-blue-100"
             >
               Facebook ({PERSON.followers}) <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -70,7 +67,7 @@ export default function AboutPage() {
               href={SOCIAL_LINKS.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-xs font-mono font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-mono font-semibold text-indigo-700 hover:bg-indigo-100"
             >
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -78,7 +75,7 @@ export default function AboutPage() {
               href={SOCIAL_LINKS.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-mono font-semibold text-slate-800 hover:bg-slate-100 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-mono font-semibold text-slate-800 hover:bg-slate-100"
             >
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -87,16 +84,23 @@ export default function AboutPage() {
       </div>
 
       <section className="space-y-6 border-t border-slate-200 pt-12">
-        <h2 className="font-heading text-2xl font-bold text-slate-900">
-          Journey &amp; <span className="font-serif italic font-normal text-blue-600">Milestones</span>
-        </h2>
+        <div>
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
+            Milestones
+          </span>
+          <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+            Journey Since 2019
+          </h2>
+        </div>
         <div className="space-y-4">
           {MILESTONES.map((m) => (
-            <div key={m.year} className="card-elevated rounded-2xl p-6">
-              <span className={`inline-block rounded-full border px-3 py-0.5 font-mono text-xs font-semibold ${m.badge}`}>
+            <div key={m.year} className="rounded-2xl card-elevated p-6">
+              <span
+                className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${m.badge}`}
+              >
                 {m.year}
               </span>
-              <h3 className="mt-2.5 font-heading text-lg font-bold text-slate-900">{m.title}</h3>
+              <h3 className="mt-3 font-heading text-lg font-bold text-slate-900">{m.title}</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{m.detail}</p>
             </div>
           ))}

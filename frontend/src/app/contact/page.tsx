@@ -3,19 +3,21 @@ import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
 
 export const metadata = {
   title: "Contact",
-  description: "Reach Md Shahed for full-spectrum web development, e-commerce stores, and consulting.",
+  description:
+    "Reach Md Shahed for full-stack web engineering, e-commerce systems, WordPress, and consulting.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10 bg-white">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
       <div>
-        <span className="inline-flex items-center rounded-full bg-blue-50 border border-blue-200 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-700">
+        <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
           Direct Inquiry
         </span>
-        <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900">
           Start a Project with{" "}
-          <span className="font-serif italic font-normal text-blue-600">{PERSON.name}</span>
+          <span className="font-serif italic font-normal text-blue-600">{PERSON.name}.</span>
         </h1>
         <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
           Tell me about your website, e-commerce store, or custom web application idea — I reply
@@ -24,35 +26,38 @@ export default function ContactPage() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-4 space-y-5 card-elevated rounded-2xl p-6 h-fit">
+        <div className="lg:col-span-4 space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 h-fit">
           <h2 className="font-heading text-lg font-bold text-slate-900">Direct Channels</h2>
           <div className="space-y-4 font-mono text-xs">
             <div>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-700">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-600">
                 Email
               </span>
-              <a href={SOCIAL_LINKS.email} className="mt-0.5 inline-block text-slate-800 hover:text-blue-700 hover:underline">
+              <a
+                href={SOCIAL_LINKS.email}
+                className="mt-0.5 block font-semibold text-slate-900 hover:text-blue-600"
+              >
                 {SOCIAL_LINKS.emailRaw}
               </a>
             </div>
             <div>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
                 Phone / WhatsApp
               </span>
               <a
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-0.5 inline-block text-slate-800 hover:text-emerald-700 hover:underline"
+                className="mt-0.5 block font-semibold text-slate-900 hover:text-emerald-700"
               >
                 {SOCIAL_LINKS.phoneDisplay}
               </a>
             </div>
             <div>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-700">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-600">
                 Location
               </span>
-              <span className="mt-0.5 inline-block text-slate-800">{PERSON.location}</span>
+              <span className="mt-0.5 block font-semibold text-slate-900">{PERSON.location}</span>
             </div>
           </div>
         </div>

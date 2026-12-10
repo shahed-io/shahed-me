@@ -2,36 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Senior Editorial Light UI/UX Design System
- * Crisp white canvas (#FFFFFF), slate-tinted surfaces (#F8FAFC),
- * high-contrast midnight ink (#0F172A), royal indigo primary (#2563EB),
- * emerald secondary (#059669), warm amber & violet editorial accents.
- */
 :root {
-  --background: 0 0% 100%;          /* #FFFFFF */
-  --foreground: 222 47% 11%;        /* #0F172A */
+  --background: 0 0% 100%;          /* #FFFFFF Pure White */
+  --foreground: 222 47% 11%;        /* #0F172A Deep Midnight Slate */
   --card: 0 0% 100%;                /* #FFFFFF */
   --card-foreground: 222 47% 11%;   /* #0F172A */
   --primary: 221 83% 53%;           /* #2563EB Royal Indigo-Blue */
   --primary-foreground: 0 0% 100%;  /* #FFFFFF */
-  --secondary: 160 84% 39%;         /* #059669 Deep Emerald */
-  --muted: 210 40% 96.5%;           /* #F1F5F9 Soft Cool Slate */
-  --muted-foreground: 215 16% 42%;  /* #5B677B Readable Slate */
-  --border: 214 32% 90%;            /* #E2E8F0 Crisp Hairline */
+  --secondary: 160 84% 39%;         /* #10B981 Emerald Teal */
+  --muted: 210 40% 96.5%;           /* #F1F5F9 Soft Porcelain */
+  --muted-foreground: 215 16% 42%;  /* #5B677A Crisp Graphite */
+  --border: 214 32% 91%;            /* #E2E8F0 Hairline Slate */
 }
 
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  background-color: #ffffff;
 }
 
 body {
   background-color: #ffffff;
-  color: hsl(var(--foreground));
+  color: #0f172a;
   background-image:
-    radial-gradient(ellipse 70% 35% at 15% 0%, rgba(37, 99, 235, 0.055), transparent 60%),
-    radial-gradient(ellipse 60% 30% at 85% 0%, rgba(13, 148, 136, 0.045), transparent 55%);
+    radial-gradient(ellipse 65% 40% at 15% -5%, rgba(37, 99, 235, 0.06), transparent 60%),
+    radial-gradient(ellipse 55% 35% at 88% 0%, rgba(217, 119, 6, 0.05), transparent 58%);
   background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -42,25 +37,17 @@ body {
   color: #0f172a;
 }
 
-/* Subtle editorial card elevation */
 .card-elevated {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   box-shadow:
     0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -16px rgba(15, 23, 42, 0.08);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    0 8px 24px -16px rgba(15, 23, 42, 0.12);
 }
 
 .card-elevated:hover {
   border-color: #cbd5e1;
   box-shadow:
     0 2px 6px rgba(15, 23, 42, 0.05),
-    0 14px 32px -14px rgba(37, 99, 235, 0.12);
-}
-
-/* Subtle dot-grid surface helper for editorial highlights */
-.bg-editorial-dots {
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-  background-size: 22px 22px;
+    0 16px 32px -16px rgba(37, 99, 235, 0.14);
 }

@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="md:col-span-2 space-y-3.5">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-800 font-medium">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-800">
               {PERSON.location} · {PERSON.languages}
             </span>
           </div>
@@ -18,16 +18,13 @@ export default function Footer() {
           </h3>
           <p className="max-w-md text-sm leading-relaxed text-slate-600">
             <span className="font-semibold text-slate-800">{PERSON.role}</span>. Custom Web
-            Applications, E-Commerce Stores, WordPress, Corporate Websites, Backend APIs &amp;
-            Technical SEO.
-          </p>
-          <p className="font-mono text-xs text-amber-700 font-medium">
-            {PERSON.tagline}
+            Applications, E-Commerce, WordPress, Corporate Websites, Backend APIs &amp; Technical
+            SEO.
           </p>
         </div>
 
         <div className="space-y-3 text-sm">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-700">
+          <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
             Navigation
           </h4>
           <ul className="space-y-2.5 text-slate-600">
@@ -35,12 +32,12 @@ export default function Footer() {
             <li><Link href="/projects" className="hover:text-blue-600 transition-colors">Selected Work</Link></li>
             <li><Link href="/services" className="hover:text-blue-600 transition-colors">Services &amp; Packages</Link></li>
             <li><Link href="/blog" className="hover:text-blue-600 transition-colors">Journal</Link></li>
-            <li><Link href="/dashboard" className="hover:text-emerald-700 transition-colors">Client &amp; CEO Portal</Link></li>
+            <li><Link href="/dashboard" className="hover:text-emerald-700 font-medium transition-colors">Client &amp; CEO Portal</Link></li>
           </ul>
         </div>
 
         <div className="space-y-3 text-sm">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-violet-700">
+          <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
             Verified Profiles
           </h4>
           <ul className="space-y-2.5 text-slate-600">
@@ -49,14 +46,14 @@ export default function Footer() {
             <li><a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" className="hover:text-slate-900 transition-colors">GitHub (shahed-io)</a></li>
             <li><a href={SOCIAL_LINKS.x} target="_blank" rel="noreferrer" className="hover:text-slate-900 transition-colors">X (@Info_Shahed)</a></li>
             <li><a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer" className="hover:text-rose-600 transition-colors">Instagram (@shahed.com.bd)</a></li>
-            <li><a href={SOCIAL_LINKS.email} className="font-medium text-blue-700 hover:underline">{SOCIAL_LINKS.emailRaw}</a></li>
+            <li><a href={SOCIAL_LINKS.email} className="font-medium text-indigo-600 hover:underline">{SOCIAL_LINKS.emailRaw}</a></li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-slate-200/80 bg-white py-5 text-center font-mono text-xs text-slate-500">
+      <div className="border-t border-slate-200/90 bg-white py-5 text-center font-mono text-xs text-slate-500">
         © {new Date().getFullYear()} <span className="font-semibold text-slate-800">{PERSON.name}</span> ·{" "}
-        <span className="text-blue-700">{PERSON.company}</span>. All rights reserved.
+        <span className="text-blue-600 font-medium">{PERSON.company}</span>. All rights reserved.
       </div>
     </footer>
   );

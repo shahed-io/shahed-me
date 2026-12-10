@@ -118,17 +118,17 @@ export default function DashboardPage() {
 
   if (!token || !user) {
     return (
-      <div className="mx-auto max-w-md px-4 py-20 bg-white">
-        <div className="card-elevated rounded-2xl p-6 sm:p-8 space-y-6">
+      <div className="mx-auto max-w-md px-4 py-20">
+        <div className="rounded-2xl card-elevated p-6 sm:p-8 space-y-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
               <ShieldCheck className="h-3.5 w-3.5" /> Secure Portal
             </span>
             <h1 className="mt-3 font-heading text-2xl font-bold text-slate-900">
-              {mode === "login" ? "CEO & Client Portal" : "Create Founder Account"}
+              {mode === "login" ? "CEO & Client Portal" : "Create Account"}
             </h1>
             <p className="mt-1 text-xs text-slate-600">
-              Sign in to view orders, inquiries, and business reports.
+              Sign in to manage projects, orders, reports, and client inquiries.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export default function DashboardPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name (e.g. Md Shahed)"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
             )}
             <input
@@ -148,7 +148,7 @@ export default function DashboardPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
             <input
               required
@@ -157,11 +157,11 @@ export default function DashboardPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password (min 8 chars)"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
 
             {error && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700">
                 {error}
               </div>
             )}
@@ -181,10 +181,10 @@ export default function DashboardPage() {
               setMode((m) => (m === "login" ? "register" : "login"));
               setError(null);
             }}
-            className="w-full text-center font-mono text-xs font-medium text-blue-700 hover:underline"
+            className="w-full text-center font-mono text-xs font-medium text-blue-600 hover:underline"
           >
             {mode === "login"
-              ? "Need to create an account? Register →"
+              ? "Need a new account? Register →"
               : "Already registered? Sign in →"}
           </button>
         </div>
@@ -193,10 +193,10 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 space-y-10 bg-white">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
             <Database className="h-3.5 w-3.5" /> Executive Control Center
           </span>
           <h1 className="mt-1 font-heading text-3xl font-bold text-slate-900">
@@ -209,7 +209,7 @@ export default function DashboardPage() {
         <button
           type="button"
           onClick={logout}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-mono font-semibold text-slate-700 hover:border-rose-300 hover:text-rose-700 transition-colors"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-mono font-semibold text-slate-700 hover:bg-slate-50"
         >
           <LogOut className="h-3.5 w-3.5" /> Sign Out
         </button>
@@ -217,33 +217,33 @@ export default function DashboardPage() {
 
       {summary && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="card-elevated rounded-2xl p-5">
+          <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-5">
             <Users className="h-5 w-5 text-blue-600" />
             <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{summary.totalUsers}</p>
-            <p className="font-mono text-xs text-slate-500">Registered Users</p>
+            <p className="font-mono text-xs font-medium text-blue-700">Registered Users</p>
           </div>
-          <div className="card-elevated rounded-2xl p-5">
+          <div className="rounded-2xl border border-violet-100 bg-violet-50/40 p-5">
             <ShoppingBag className="h-5 w-5 text-violet-600" />
             <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{summary.totalOrders}</p>
-            <p className="font-mono text-xs text-slate-500">Total Orders</p>
+            <p className="font-mono text-xs font-medium text-violet-700">Total Orders</p>
           </div>
-          <div className="card-elevated rounded-2xl p-5">
+          <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5">
             <BarChart3 className="h-5 w-5 text-emerald-600" />
-            <p className="mt-3 font-heading text-2xl font-bold text-emerald-700">
+            <p className="mt-3 font-heading text-2xl font-bold text-slate-900">
               ৳{summary.revenueBdt.toLocaleString()}
             </p>
-            <p className="font-mono text-xs text-slate-500">Booked Revenue (BDT)</p>
+            <p className="font-mono text-xs font-medium text-emerald-700">Booked Revenue (BDT)</p>
           </div>
-          <div className="card-elevated rounded-2xl p-5">
+          <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-5">
             <MessageSquare className="h-5 w-5 text-amber-600" />
             <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{summary.openTickets}</p>
-            <p className="font-mono text-xs text-slate-500">Open Inquiries</p>
+            <p className="font-mono text-xs font-medium text-amber-800">Open Inquiries</p>
           </div>
         </div>
       )}
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="card-elevated rounded-2xl p-6 space-y-4">
+        <div className="rounded-2xl card-elevated p-6 space-y-4">
           <h2 className="font-heading text-lg font-bold text-slate-900">Recent Orders</h2>
           {orders.length === 0 ? (
             <p className="text-sm text-slate-500">No orders recorded yet.</p>
@@ -265,7 +265,7 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="card-elevated rounded-2xl p-6 space-y-4">
+        <div className="rounded-2xl card-elevated p-6 space-y-4">
           <h2 className="font-heading text-lg font-bold text-slate-900">Recent Project Inquiries</h2>
           {tickets.length === 0 ? (
             <p className="text-sm text-slate-500">No inquiries submitted yet.</p>
