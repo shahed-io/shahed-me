@@ -100,7 +100,7 @@ export default function DashboardPage() {
       setToken(data.token);
       setUser(data.user);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not reach Express API");
+      setError(err instanceof Error ? err.message : "Could not reach backend server");
     } finally {
       setLoading(false);
     }
@@ -118,17 +118,17 @@ export default function DashboardPage() {
 
   if (!token || !user) {
     return (
-      <div className="mx-auto max-w-md px-4 py-20">
-        <div className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-6">
+      <div className="mx-auto max-w-md px-4 py-20 bg-white">
+        <div className="card-elevated rounded-2xl p-6 sm:p-8 space-y-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-secondary">
-              <ShieldCheck className="h-3.5 w-3.5" /> Express JWT Auth
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-700">
+              <ShieldCheck className="h-3.5 w-3.5" /> Secure Portal
             </span>
-            <h1 className="mt-2 font-heading text-2xl font-semibold">
+            <h1 className="mt-3 font-heading text-2xl font-bold text-slate-900">
               {mode === "login" ? "CEO & Client Portal" : "Create Founder Account"}
             </h1>
-            <p className="mt-1 text-xs text-muted-foreground">
-              The very first registered account automatically receives the CEO/Admin role in PostgreSQL.
+            <p className="mt-1 text-xs text-slate-600">
+              Sign in to view orders, inquiries, and business reports.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export default function DashboardPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name (e.g. Md Shahed)"
-                className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
               />
             )}
             <input
@@ -148,7 +148,7 @@ export default function DashboardPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address"
-              className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
             <input
               required
@@ -157,11 +157,11 @@ export default function DashboardPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password (min 8 chars)"
-              className="w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
 
             {error && (
-              <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
                 {error}
               </div>
             )}
@@ -169,9 +169,9 @@ export default function DashboardPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60"
+              className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
             >
-              {loading ? "Authenticating..." : mode === "login" ? "Sign In" : "Register Account"}
+              {loading ? "Signing in..." : mode === "login" ? "Sign In" : "Create Account"}
             </button>
           </form>
 
@@ -181,10 +181,10 @@ export default function DashboardPage() {
               setMode((m) => (m === "login" ? "register" : "login"));
               setError(null);
             }}
-            className="w-full text-center font-mono text-xs text-muted-foreground hover:text-foreground"
+            className="w-full text-center font-mono text-xs font-medium text-blue-700 hover:underline"
           >
             {mode === "login"
-              ? "Need to bootstrap your CEO account? Register →"
+              ? "Need to create an account? Register →"
               : "Already registered? Sign in →"}
           </button>
         </div>
@@ -193,23 +193,23 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 space-y-10 bg-white">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-secondary">
-            <Database className="h-3.5 w-3.5" /> PostgreSQL Live Control Center
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700">
+            <Database className="h-3.5 w-3.5" /> Executive Control Center
           </span>
-          <h1 className="mt-1 font-heading text-3xl font-semibold">
+          <h1 className="mt-1 font-heading text-3xl font-bold text-slate-900">
             Welcome, {user.fullName}
           </h1>
-          <p className="font-mono text-xs text-muted-foreground">
-            {user.email} · Role: {user.role.toUpperCase()}
+          <p className="font-mono text-xs text-slate-500">
+            {user.email} · Role: <span className="font-semibold text-blue-700">{user.role.toUpperCase()}</span>
           </p>
         </div>
         <button
           type="button"
           onClick={logout}
-          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-mono text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-mono font-semibold text-slate-700 hover:border-rose-300 hover:text-rose-700 transition-colors"
         >
           <LogOut className="h-3.5 w-3.5" /> Sign Out
         </button>
@@ -217,46 +217,46 @@ export default function DashboardPage() {
 
       {summary && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-border bg-card p-5">
-            <Users className="h-4 w-4 text-primary" />
-            <p className="mt-3 font-heading text-2xl font-semibold">{summary.totalUsers}</p>
-            <p className="font-mono text-xs text-muted-foreground">Users in PostgreSQL</p>
+          <div className="card-elevated rounded-2xl p-5">
+            <Users className="h-5 w-5 text-blue-600" />
+            <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{summary.totalUsers}</p>
+            <p className="font-mono text-xs text-slate-500">Registered Users</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-5">
-            <ShoppingBag className="h-4 w-4 text-primary" />
-            <p className="mt-3 font-heading text-2xl font-semibold">{summary.totalOrders}</p>
-            <p className="font-mono text-xs text-muted-foreground">Total Orders</p>
+          <div className="card-elevated rounded-2xl p-5">
+            <ShoppingBag className="h-5 w-5 text-violet-600" />
+            <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{summary.totalOrders}</p>
+            <p className="font-mono text-xs text-slate-500">Total Orders</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-5">
-            <BarChart3 className="h-4 w-4 text-secondary" />
-            <p className="mt-3 font-heading text-2xl font-semibold">
+          <div className="card-elevated rounded-2xl p-5">
+            <BarChart3 className="h-5 w-5 text-emerald-600" />
+            <p className="mt-3 font-heading text-2xl font-bold text-emerald-700">
               ৳{summary.revenueBdt.toLocaleString()}
             </p>
-            <p className="font-mono text-xs text-muted-foreground">Booked Revenue (BDT)</p>
+            <p className="font-mono text-xs text-slate-500">Booked Revenue (BDT)</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-5">
-            <MessageSquare className="h-4 w-4 text-primary" />
-            <p className="mt-3 font-heading text-2xl font-semibold">{summary.openTickets}</p>
-            <p className="font-mono text-xs text-muted-foreground">Open Support Tickets</p>
+          <div className="card-elevated rounded-2xl p-5">
+            <MessageSquare className="h-5 w-5 text-amber-600" />
+            <p className="mt-3 font-heading text-2xl font-bold text-slate-900">{summary.openTickets}</p>
+            <p className="font-mono text-xs text-slate-500">Open Inquiries</p>
           </div>
         </div>
       )}
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-6 space-y-4">
-          <h2 className="font-heading text-lg font-semibold">Recent Orders</h2>
+        <div className="card-elevated rounded-2xl p-6 space-y-4">
+          <h2 className="font-heading text-lg font-bold text-slate-900">Recent Orders</h2>
           {orders.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No orders recorded yet.</p>
+            <p className="text-sm text-slate-500">No orders recorded yet.</p>
           ) : (
             <div className="space-y-3">
               {orders.map((o) => (
-                <div key={o.id} className="rounded-lg border border-border/70 bg-background p-3.5 text-sm">
+                <div key={o.id} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-sm">
                   <div className="flex justify-between font-mono text-xs">
-                    <span className="text-primary">{o.order_number}</span>
-                    <span className="uppercase text-secondary">{o.status}</span>
+                    <span className="font-semibold text-blue-700">{o.order_number}</span>
+                    <span className="uppercase font-semibold text-emerald-700">{o.status}</span>
                   </div>
-                  <p className="mt-1 font-medium">{o.customer_name}</p>
-                  <p className="font-mono text-xs text-muted-foreground">
+                  <p className="mt-1 font-semibold text-slate-900">{o.customer_name}</p>
+                  <p className="font-mono text-xs text-slate-600">
                     {o.customer_email} · {o.currency} {Number(o.total_amount).toLocaleString()}
                   </p>
                 </div>
@@ -265,20 +265,20 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-6 space-y-4">
-          <h2 className="font-heading text-lg font-semibold">Recent Project Inquiries</h2>
+        <div className="card-elevated rounded-2xl p-6 space-y-4">
+          <h2 className="font-heading text-lg font-bold text-slate-900">Recent Project Inquiries</h2>
           {tickets.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No inquiries submitted yet.</p>
+            <p className="text-sm text-slate-500">No inquiries submitted yet.</p>
           ) : (
             <div className="space-y-3">
               {tickets.map((t) => (
-                <div key={t.id} className="rounded-lg border border-border/70 bg-background p-3.5 text-sm">
+                <div key={t.id} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-sm">
                   <div className="flex justify-between font-mono text-xs">
-                    <span className="text-foreground font-medium">{t.name}</span>
-                    <span className="uppercase text-primary">{t.status}</span>
+                    <span className="text-slate-900 font-semibold">{t.name}</span>
+                    <span className="uppercase font-semibold text-amber-700">{t.status}</span>
                   </div>
-                  <p className="mt-1 text-foreground/90">{t.subject}</p>
-                  <p className="font-mono text-xs text-muted-foreground">{t.email}</p>
+                  <p className="mt-1 text-slate-800">{t.subject}</p>
+                  <p className="font-mono text-xs text-slate-500">{t.email}</p>
                 </div>
               ))}
             </div>

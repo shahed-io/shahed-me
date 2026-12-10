@@ -57,7 +57,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col font-sans">
+      <body className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
