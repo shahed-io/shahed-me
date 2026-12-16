@@ -1,9 +1,27 @@
+import type { Metadata } from "next";
 import { getProjects } from "@/lib/api";
 import Tilt3DCard from "@/components/Tilt3DCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
-export const metadata = {
-  title: "Projects",
-  description: "Production systems and web development case studies built by Md Shahed.",
+export const metadata: Metadata = {
+  title: "Portfolio & Case Studies",
+  description:
+    "Production web applications, e-commerce platforms, and enterprise portals engineered by Md Shahed and Shahed IT in Bangladesh.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Portfolio & Case Studies | Md Shahed",
+    description:
+      "Production web applications, e-commerce platforms, and enterprise portals engineered by Md Shahed.",
+    url: "/projects",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Portfolio & Case Studies | Md Shahed",
+    description:
+      "Production web applications, e-commerce platforms, and enterprise portals engineered by Md Shahed.",
+  },
 };
 
 export default async function ProjectsPage() {
@@ -11,6 +29,12 @@ export default async function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ]}
+      />
       <div>
         <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />

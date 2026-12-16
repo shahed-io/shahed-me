@@ -1,11 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin, Briefcase, Users, Layers } from "lucide-react";
-import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
+import { PERSON, SITE_ORIGIN, SOCIAL_LINKS } from "@/lib/identity";
 import { getBlogPosts, getProducts, getProjects } from "@/lib/api";
+import { getProfilePageJsonLd } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import ContactForm from "@/components/ContactForm";
 import Tilt3DCard from "@/components/Tilt3DCard";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Md Shahed | Web Developer in Bangladesh – CEO, Shahed IT",
+  },
+  description:
+    "Md Shahed is a Senior Full-Stack Web Developer in Rajshahi, Bangladesh and CEO of Shahed IT. 100+ projects delivered since 2019: custom web apps, e-commerce, WordPress & SEO.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const POST_BADGES = [
   "bg-indigo-50 text-indigo-700 border-indigo-200",
@@ -22,6 +36,7 @@ export default async function HomePage() {
 
   return (
     <div className="bg-white">
+      <JsonLd data={getProfilePageJsonLd(SITE_ORIGIN)} />
       {/* HERO */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -31,14 +46,14 @@ export default async function HomePage() {
               <span>Available for New Web Projects &amp; Technical Consulting</span>
             </div>
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.08] text-slate-900">
-              Engineering{" "}
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight leading-[1.1] text-slate-900">
+              {PERSON.name}{" "}
               <span className="font-serif italic font-normal text-blue-600">
-                resilient
+                — Full-Stack
               </span>{" "}
-              web platforms that{" "}
+              Web Developer in{" "}
               <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600 bg-clip-text text-transparent">
-                scale businesses.
+                Bangladesh.
               </span>
             </h1>
 
@@ -322,6 +337,16 @@ export default async function HomePage() {
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 line-clamp-3 leading-relaxed">
                   {post.excerpt}
+                </p>
+                <p className="mt-4 font-mono text-[11px] text-slate-500">
+                  By <span className="font-semibold text-slate-700">{PERSON.name}</span>
+                  {post.published_at
+                    ? ` · ${new Date(post.published_at).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}`
+                    : ""}
                 </p>
               </Link>
             ))}

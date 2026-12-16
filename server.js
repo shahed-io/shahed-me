@@ -26,8 +26,36 @@ const nextApp = next({
 });
 const handle = nextApp.getRequestHandler();
 
+const GONE_BLOG_SLUGS = new Set([
+  "/blog/reactjs-developer-in-dhaka-hire-md-shahed",
+  "/blog/best-web-developer-in-bangladesh-2026-md-shahed",
+  "/blog/best-web-developer-in-bangladesh",
+  "/blog/seo-services-in-bangladesh-md-shahed",
+  "/blog/nextjs-developer-bangladesh-md-shahed",
+  "/blog/e-commerce-website-development-bangladesh",
+  "/blog/digital-marketing-consultant-bangladesh-md-shahed",
+  "/blog/freelance-web-developer-bangladesh-md-shahed",
+  "/blog/how-to-rank-on-google-in-bangladesh-2026-guide",
+]);
+
 async function main() {
   await nextApp.prepare();
+
+  // Explicitly return 410 Gone for dead legacy .php/.rss URLs and removed old blog slugs
+  // so search engines de-index them immediately instead of seeing soft 404s.
+  app.use((req, res, nextMiddleware) => {
+    const cleanPath = (req.path || "/").replace(/\/+$/, "") || "/";
+    if (
+      cleanPath.endsWith(".php") ||
+      cleanPath.endsWith(".rss") ||
+      GONE_BLOG_SLUGS.has(cleanPath)
+    ) {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      res.status(410).type("text/plain").send("410 Gone");
+      return;
+    }
+    nextMiddleware();
+  });
 
   // Handle all non-/api routes with Next.js
   app.use((req, res) => handle(req, res));

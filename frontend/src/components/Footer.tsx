@@ -105,11 +105,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-slate-600">
               <li><Link href="/" className="hover:text-blue-600 transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-blue-600 transition-colors">About &amp; Story</Link></li>
+              <li><Link href="/about" className="hover:text-blue-600 transition-colors">Md Shahed — About</Link></li>
               <li><Link href="/projects" className="hover:text-blue-600 transition-colors">Selected Work</Link></li>
               <li><Link href="/services" className="hover:text-blue-600 transition-colors">Services &amp; Pricing</Link></li>
               <li><Link href="/blog" className="hover:text-blue-600 transition-colors">Journal</Link></li>
-              <li><Link href="/dashboard" className="font-semibold text-emerald-700 hover:text-emerald-800 transition-colors">CEO Portal</Link></li>
+              <li><Link href="/contact" className="hover:text-blue-600 transition-colors">Contact</Link></li>
             </ul>
           </div>
 
@@ -119,11 +119,11 @@ export default function Footer() {
               Capabilities
             </h4>
             <ul className="space-y-2.5 text-slate-600">
-              <li><Link href="/services" className="hover:text-violet-700 transition-colors">Custom Web Apps &amp; SaaS</Link></li>
-              <li><Link href="/services" className="hover:text-emerald-700 transition-colors">E-Commerce &amp; Gateways</Link></li>
-              <li><Link href="/services" className="hover:text-amber-700 transition-colors">WordPress &amp; Corporate Sites</Link></li>
-              <li><Link href="/services" className="hover:text-blue-700 transition-colors">Backend APIs &amp; Databases</Link></li>
-              <li><Link href="/services" className="hover:text-rose-700 transition-colors">UI/UX &amp; Technical SEO</Link></li>
+              <li><Link href="/services#custom-web-apps" className="hover:text-violet-700 transition-colors">Custom Web Apps &amp; SaaS</Link></li>
+              <li><Link href="/services#ecommerce" className="hover:text-emerald-700 transition-colors">E-Commerce &amp; Gateways</Link></li>
+              <li><Link href="/services#business-websites" className="hover:text-amber-700 transition-colors">WordPress &amp; Corporate Sites</Link></li>
+              <li><Link href="/services#backend-apis" className="hover:text-blue-700 transition-colors">Backend APIs &amp; Databases</Link></li>
+              <li><Link href="/services#ui-ux-seo" className="hover:text-rose-700 transition-colors">UI/UX &amp; Technical SEO</Link></li>
             </ul>
           </div>
 

@@ -1,15 +1,38 @@
+import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
 
-export const metadata = {
-  title: "Contact",
+export const metadata: Metadata = {
+  title: "Contact Md Shahed — Hire a Web Developer in Bangladesh",
   description:
-    "Reach Md Shahed for full-stack web engineering, e-commerce systems, WordPress, and consulting.",
+    "Contact Md Shahed (CEO, Shahed IT in Rajshahi, Bangladesh) for custom web applications, e-commerce stores, WordPress websites, and technical SEO consulting.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Md Shahed — Hire a Web Developer in Bangladesh",
+    description:
+      "Reach Md Shahed for custom web applications, e-commerce stores, WordPress, and technical SEO consulting.",
+    url: "/contact",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Md Shahed — Hire a Web Developer in Bangladesh",
+    description:
+      "Reach Md Shahed for custom web applications, e-commerce stores, WordPress, and technical SEO consulting.",
+  },
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
       <div>
         <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
           <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />

@@ -1,0 +1,61 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ArrowLeft, Home, Search } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Page Not Found (404)",
+  description: "The requested page could not be found on shahed.com.bd.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-24 text-center space-y-6">
+      <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1 font-mono text-xs font-semibold text-rose-700">
+        <Search className="h-3.5 w-3.5" />
+        404 · Page Not Found
+      </div>
+
+      <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
+        This page does not exist.
+      </h1>
+
+      <p className="mx-auto max-w-lg text-base text-slate-600 leading-relaxed">
+        The URL you requested may have been moved, removed, or mistyped. Explore Md Shahed&apos;s
+        portfolio, web development services, or recent journal articles below.
+      </p>
+
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
+        >
+          <Home className="h-4 w-4" />
+          Back to Home
+        </Link>
+        <Link
+          href="/about"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
+        >
+          About Md Shahed
+        </Link>
+        <Link
+          href="/services"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
+        >
+          Services
+        </Link>
+        <Link
+          href="/blog"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Journal
+        </Link>
+      </div>
+    </div>
+  );
+}

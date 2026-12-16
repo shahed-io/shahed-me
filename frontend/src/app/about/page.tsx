@@ -1,9 +1,30 @@
-import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
+import type { Metadata } from "next";
+import { PERSON, SITE_ORIGIN, SOCIAL_LINKS } from "@/lib/identity";
 import { ArrowUpRight } from "lucide-react";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { getProfilePageJsonLd } from "@/lib/schema";
 
-export const metadata = {
-  title: "About",
-  description: PERSON.bioShort,
+export const metadata: Metadata = {
+  title: "About Md Shahed — Founder & Web Developer in Rajshahi, Bangladesh",
+  description:
+    "Biography and journey of Md Shahed, CEO & Founder of Shahed IT in Rajshahi, Bangladesh. Delivering 100+ custom web apps, e-commerce stores, and technical SEO since 2019.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About Md Shahed — Founder & Web Developer in Rajshahi, Bangladesh",
+    description:
+      "Biography and journey of Md Shahed, CEO & Founder of Shahed IT in Rajshahi, Bangladesh.",
+    url: "/about",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Md Shahed — Founder & Web Developer in Rajshahi, Bangladesh",
+    description:
+      "Biography and journey of Md Shahed, CEO & Founder of Shahed IT in Rajshahi, Bangladesh.",
+  },
 };
 
 const MILESTONES = [
@@ -32,13 +53,23 @@ const MILESTONES = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-16">
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-12">
+      <JsonLd data={getProfilePageJsonLd(`${SITE_ORIGIN}/about`)} />
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About Md Shahed", path: "/about" },
+        ]}
+      />
       <div className="grid gap-10 md:grid-cols-12 items-center">
         <div className="md:col-span-5">
           <div className="rounded-3xl border border-slate-200 bg-white p-2.5 shadow-xl shadow-slate-900/5">
             <img
               src="/images/profile-portrait.jpg"
-              alt={PERSON.name}
+              alt="Md Shahed — Web Developer in Rajshahi, Bangladesh"
+              width={800}
+              height={1000}
+              decoding="async"
               className="aspect-[4/5] w-full rounded-2xl object-cover"
             />
           </div>

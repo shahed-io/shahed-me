@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
   },
   ...(!isStaticExport
     ? {
+        async redirects() {
+          return [
+            { source: "/md-shahed", destination: "/about", permanent: true },
+            { source: "/md-shahed-web-developer", destination: "/about", permanent: true },
+            { source: "/timeline", destination: "/about", permanent: true },
+            { source: "/bangladesh-web-development", destination: "/services", permanent: true },
+            { source: "/shahed-business", destination: "/services", permanent: true },
+            { source: "/digital-consulting", destination: "/services", permanent: true },
+            { source: "/skills", destination: "/services", permanent: true },
+          ];
+        },
         async rewrites() {
           return [
             {

@@ -1,10 +1,29 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/api";
+import { PERSON } from "@/lib/identity";
 
-export const metadata = {
-  title: "Journal",
+import Breadcrumbs from "@/components/Breadcrumbs";
+
+export const metadata: Metadata = {
+  title: "Journal — Web Engineering & SEO Notes",
   description:
-    "Articles on web development, e-commerce, UI/UX, technical SEO, and entrepreneurship by Md Shahed.",
+    "Articles on full-stack web development, e-commerce performance, technical SEO, and entrepreneurship in Bangladesh by Md Shahed.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    title: "Journal — Web Engineering & SEO Notes | Md Shahed",
+    description:
+      "Articles on full-stack web development, e-commerce performance, technical SEO, and entrepreneurship by Md Shahed.",
+    url: "/blog",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Journal — Web Engineering & SEO Notes | Md Shahed",
+    description:
+      "Articles on full-stack web development, e-commerce performance, technical SEO, and entrepreneurship by Md Shahed.",
+  },
 };
 
 const CATEGORY_STYLES = [
@@ -18,6 +37,12 @@ export default async function BlogPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Journal", path: "/blog" },
+        ]}
+      />
       <div>
         <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-violet-600">
           <span className="h-1.5 w-1.5 rounded-full bg-violet-600" />
@@ -45,6 +70,16 @@ export default async function BlogPage() {
                 {post.category}
               </span>
               <span className="text-slate-500">{post.read_time_minutes} min read</span>
+              <span className="text-slate-500">
+                By <span className="font-semibold text-slate-700">{PERSON.name}</span>
+                {post.published_at
+                  ? ` · ${new Date(post.published_at).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}`
+                  : ""}
+              </span>
             </div>
             <h2 className="mt-3 font-heading text-2xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
               {post.title}

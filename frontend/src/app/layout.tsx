@@ -3,7 +3,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
+import JsonLd from "@/components/JsonLd";
 import { PERSON, SITE_ORIGIN } from "@/lib/identity";
+import { getGlobalJsonLd } from "@/lib/schema";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -11,20 +13,42 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const DEFAULT_TITLE = "Md Shahed | Web Developer in Bangladesh – CEO, Shahed IT";
+const DEFAULT_DESCRIPTION =
+  "Md Shahed is a Senior Full-Stack Web Developer in Rajshahi, Bangladesh and CEO of Shahed IT. 100+ projects delivered since 2019: custom web apps, e-commerce, WordPress & SEO.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: `${PERSON.name} — ${PERSON.role}`,
+    default: DEFAULT_TITLE,
     template: `%s | ${PERSON.name}`,
   },
-  description: PERSON.bioShort,
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: `${PERSON.name} — CEO & Founder of Shahed IT`,
-    description: PERSON.bioShort,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     url: SITE_ORIGIN,
     siteName: "Md Shahed",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Md Shahed — Web Developer in Bangladesh & CEO of Shahed IT",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    creator: "@Info_Shahed",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -44,6 +68,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
+        <JsonLd data={getGlobalJsonLd()} />
         <CustomCursor />
         <Navbar />
         <main className="flex-1">{children}</main>
