@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, parseApiResponse } from "@/lib/api";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -24,10 +24,7 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, phone, subject, budgetRange, message }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || "Could not submit inquiry");
-      }
+      const data = await parseApiResponse<{ ticket?: { id?: string } }>(res);
       setStatus({
         type: "ok",
         text: `Inquiry received (#${String(data.ticket?.id || "").slice(0, 8)}). Thank you — I will reply within 24 hours.`,

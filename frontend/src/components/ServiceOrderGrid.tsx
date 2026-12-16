@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Check, ShoppingBag, X } from "lucide-react";
-import { API_BASE, Product } from "@/lib/api";
+import { API_BASE, parseApiResponse, Product } from "@/lib/api";
 
 const CARD_THEMES = [
   {
@@ -65,8 +65,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
           ],
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Failed to place order");
+      const data = await parseApiResponse<{ order: { order_number: string } }>(res);
       setFeedback({
         ok: true,
         message: `Order request ${data.order.order_number} received! Md Shahed will reach out shortly.`,

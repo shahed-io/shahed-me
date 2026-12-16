@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { Database, LogOut, ShieldCheck, Users, ShoppingBag, MessageSquare, BarChart3 } from "lucide-react";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, parseApiResponse } from "@/lib/api";
 
 interface UserInfo {
   id: string;
@@ -59,8 +59,13 @@ export default function DashboardPage() {
     const savedToken = localStorage.getItem("shahed_jwt");
     const savedUser = localStorage.getItem("shahed_user");
     if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+      try {
+        setToken(savedToken);
+        setUser(JSON.parse(savedUser));
+      } catch {
+        localStorage.removeItem("shahed_jwt");
+        localStorage.removeItem("shahed_user");
+      }
     }
   }, []);
 
@@ -69,9 +74,15 @@ export default function DashboardPage() {
     const headers = { Authorization: `Bearer ${token}` };
 
     Promise.all([
-      fetch(`${API_BASE}/reports/summary`, { headers }).then((r) => (r.ok ? r.json() : null)),
-      fetch(`${API_BASE}/orders`, { headers }).then((r) => (r.ok ? r.json() : null)),
-      fetch(`${API_BASE}/tickets`, { headers }).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${API_BASE}/reports/summary`, { headers }).then((r) =>
+        r.ok ? parseApiResponse<{ summary?: SummaryData["summary"] }>(r).catch(() => null) : null
+      ),
+      fetch(`${API_BASE}/orders`, { headers }).then((r) =>
+        r.ok ? parseApiResponse<{ orders?: OrderRow[] }>(r).catch(() => null) : null
+      ),
+      fetch(`${API_BASE}/tickets`, { headers }).then((r) =>
+        r.ok ? parseApiResponse<{ tickets?: TicketRow[] }>(r).catch(() => null) : null
+      ),
     ])
       .then(([rep, ord, tkt]) => {
         if (rep?.summary) setSummary(rep.summary);
@@ -93,8 +104,7 @@ export default function DashboardPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Authentication failed");
+      const data = await parseApiResponse<{ token: string; user: UserInfo }>(res);
       localStorage.setItem("shahed_jwt", data.token);
       localStorage.setItem("shahed_user", JSON.stringify(data.user));
       setToken(data.token);

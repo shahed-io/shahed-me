@@ -9,6 +9,46 @@ export const API_BASE =
     ? process.env.NEXT_PUBLIC_API_URL || "/api"
     : SERVER_API_BASE;
 
+export async function parseApiResponse<T = Record<string, unknown>>(
+  res: Response
+): Promise<T> {
+  const text = await res.text();
+  const contentType = res.headers.get("content-type") || "";
+  const trimmed = text.trim();
+
+  if (
+    !contentType.includes("application/json") &&
+    (trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html") || trimmed.startsWith("<"))
+  ) {
+    throw new Error(
+      "API backend unavailable (received HTML instead of JSON). Ensure the Node.js server (server.js) is running or NEXT_PUBLIC_API_URL is set."
+    );
+  }
+
+  let data: unknown = {};
+  if (trimmed) {
+    try {
+      data = JSON.parse(trimmed);
+    } catch {
+      throw new Error(
+        res.ok
+          ? "Invalid JSON response from server."
+          : `Server error (${res.status}). Please try again.`
+      );
+    }
+  }
+
+  if (!res.ok) {
+    const errMsg =
+      typeof data === "object" && data !== null && "error" in data
+        ? String((data as { error?: unknown }).error)
+        : `Request failed (${res.status})`;
+    throw new Error(errMsg);
+  }
+
+  return data as T;
+}
+
 export interface Product {
   id: string;
   slug: string;
