@@ -84,7 +84,7 @@ export default async function HomePage() {
             </ScrollReveal>
 
             <ScrollReveal delay={140}>
-            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-600">
+            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-600 lg:max-w-2xl">
               I&apos;m <strong className="text-slate-900 font-semibold">{PERSON.name}</strong>{" "}
               (<span className="text-rose-600 font-semibold">মোঃ শাহেদ</span>),{" "}
               <span className="text-blue-700 font-semibold">Senior Web Developer</span> in Bangladesh and{" "}
@@ -141,7 +141,7 @@ export default async function HomePage() {
                   height={1000}
                   fetchPriority="high"
                   decoding="async"
-                  className="aspect-[4/5] w-full rounded-2xl object-cover"
+                  className="aspect-[4/5] w-full rounded-2xl object-cover lg:max-h-[min(68vh,680px)]"
                 />
                 <div className="mt-3 space-y-1.5 px-2.5 py-1">
                   <p className="font-heading text-sm font-bold text-slate-900">{PERSON.name}</p>
@@ -383,14 +383,24 @@ export default async function HomePage() {
                 { text: "Bengal", className: "text-blue-600" },
               ]}
             />
-            <p className="text-base leading-relaxed text-slate-600">{PERSON.humanStory}</p>
+            <p className="text-base leading-relaxed text-slate-600">
+              Outside of <span className="tone-blue">software engineering</span>,{" "}
+              <span className="tone-indigo">product architecture</span>, and leading client builds at{" "}
+              <span className="tone-emerald">Shahed IT</span>, I stay grounded in the heritage, rivers,
+              and quiet landscapes of <span className="tone-amber">North Bengal</span> — from Bogura
+              and Rangpur to the tea gardens of Tetulia, Panchagarh — often documenting the journey
+              through <span className="tone-violet">photography</span>.
+            </p>
             <div className="rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50/80 via-white to-amber-50/70 p-5 shadow-sm">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-rose-600">
+              <p lang="bn" className="font-bangla text-[12px] font-semibold tracking-wide text-rose-700">
                 বাংলা পরিচিতি
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700">{PERSON.bioBn}</p>
-              <p className="mt-3 text-xs leading-relaxed text-slate-500">
-                নামের রূপ: Md Shahed, Md. Shahed, MD Shahed, Shahed, মোঃ শাহেদ, শাহেদ।
+              <p lang="bn" className="font-bangla mt-2 text-[15px] leading-relaxed text-slate-700">
+                {PERSON.bioBn}
+              </p>
+              <p lang="bn" className="font-bangla mt-3 text-sm leading-relaxed text-slate-600">
+                নামের রূপ: <span className="tone-blue">Md Shahed</span>, Md. Shahed, MD Shahed, Shahed,{" "}
+                <span className="tone-rose">মোঃ শাহেদ</span>, শাহেদ।
               </p>
             </div>
             <Link
@@ -488,9 +498,12 @@ export default async function HomePage() {
               ]}
             />
             <p className="text-sm leading-relaxed text-slate-600">
-              Share your project goals, timeline, and ideas — whether you need a custom web app,
-              an e-commerce store, a WordPress/business site, or technical SEO. Prefer direct chat?
-              Reach me on WhatsApp or email.
+              Share your project goals, timeline, and ideas — whether you need a{" "}
+              <span className="tone-blue">custom web app</span>, an{" "}
+              <span className="tone-emerald">e-commerce store</span>, a{" "}
+              <span className="tone-amber">WordPress/business site</span>, or{" "}
+              <span className="tone-violet">technical SEO</span>. Prefer direct chat? Reach me on
+              WhatsApp or email.
             </p>
             <div className="space-y-3 pt-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 font-mono text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -535,7 +548,7 @@ export default async function HomePage() {
 
       {/* IDENTITY & BANGLADESH FAQ */}
       <section className="border-t border-slate-200/80 bg-slate-50/70">
-        <div className="mx-auto w-full max-w-4xl px-4 py-16 space-y-6 sm:px-6">
+        <div className="page-shell py-16 space-y-6">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
@@ -560,7 +573,7 @@ export default async function HomePage() {
                 className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
                 <summary className="cursor-pointer list-none font-heading text-base font-bold text-slate-900 flex items-center justify-between gap-4">
-                  <span>{item.question}</span>
+                  <span className="text-indigo-800">{item.question}</span>
                 </summary>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.answer}</p>
               </details>

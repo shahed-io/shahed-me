@@ -78,7 +78,7 @@ export default function CapabilitiesSection() {
     <section className="bg-slate-50/70 border-y border-slate-200/80">
       <div className="page-shell py-20">
         <ScrollReveal>
-        <div className="mb-12 max-w-2xl">
+        <div className="mb-12 max-w-2xl lg:max-w-4xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
             Full-Spectrum Web Development
@@ -97,8 +97,10 @@ export default function CapabilitiesSection() {
             ]}
           />
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-            From clean business websites and WordPress/Shopify stores to complex custom web
-            applications, SaaS platforms, and backend APIs — I choose the right technology for your
+            From clean <span className="tone-amber">business websites</span> and WordPress/Shopify
+            stores to complex <span className="tone-blue">custom web applications</span>,{" "}
+            <span className="tone-indigo">SaaS platforms</span>, and{" "}
+            <span className="tone-violet">backend APIs</span> — I choose the right technology for your
             goals, budget, and timeline.
           </p>
         </div>

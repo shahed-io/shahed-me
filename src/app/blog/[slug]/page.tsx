@@ -97,7 +97,7 @@ export default async function BlogPostPage({
   };
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-16 space-y-8 sm:px-6">
+    <article className="page-shell py-16 space-y-8">
       <JsonLd data={articleJsonLd} />
       <Breadcrumbs
         items={[
@@ -133,7 +133,7 @@ export default async function BlogPostPage({
         <h1 className="font-heading text-[clamp(1.6rem,4.4vw,2.25rem)] font-bold tracking-tight leading-tight">
           <span className="text-slate-900">{post.title}</span>
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{post.excerpt}</p>
+        <p className="text-base sm:text-lg leading-relaxed text-slate-600">{post.excerpt}</p>
       </header>
       </ScrollReveal>
 
@@ -150,7 +150,7 @@ export default async function BlogPostPage({
         </div>
       )}
 
-      <div className="space-y-4 text-base leading-relaxed text-slate-700 whitespace-pre-line">
+      <div className="max-w-5xl space-y-4 text-base leading-relaxed text-slate-700 whitespace-pre-line">
         {post.content}
       </div>
 

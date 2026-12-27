@@ -103,7 +103,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 >
                   {product.category}
                 </span>
-                <h3 className="mt-3 font-heading text-xl font-bold text-slate-900">
+                <h3 className={`mt-3 font-heading text-xl font-bold ${theme.priceColor}`}>
                   {product.name}
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">

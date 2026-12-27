@@ -41,7 +41,7 @@ export default async function BlogPage() {
   const { posts } = await getBlogPosts();
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16 space-y-10 sm:px-6">
+    <div className="page-shell py-16 space-y-10">
       <JsonLd
         data={getWebPageJsonLd({
           type: "CollectionPage",
@@ -72,12 +72,16 @@ export default async function BlogPage() {
             { text: "Notes.", className: "font-serif italic font-normal text-emerald-600" },
           ]}
         />
-        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
-          Practical web engineering notes by{" "}
+        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 lg:max-w-4xl">
+          Practical <span className="tone-blue">web engineering</span> notes by{" "}
           <Link href="/" className="font-semibold text-blue-600 hover:underline">
             Md Shahed
           </Link>{" "}
-          — Senior Web Developer &amp; CEO, Shahed IT (English ও বাংলা সারসংক্ষেপসহ)।
+          — <span className="tone-indigo">Senior Web Developer</span> &amp; CEO, Shahed IT{" "}
+          <span lang="bn" className="font-bangla text-slate-700">
+            (English ও বাংলা সারসংক্ষেপসহ)
+          </span>
+          ।
         </p>
       </div>
       </ScrollReveal>

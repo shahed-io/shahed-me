@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-24 text-center space-y-6 sm:px-6">
+    <div className="page-shell py-24 text-center space-y-6">
       <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1 font-mono text-xs font-semibold text-rose-700">
         <Search className="h-3.5 w-3.5" />
         404 · Page Not Found
@@ -29,8 +29,10 @@ export default function NotFound() {
       </h1>
 
       <p className="mx-auto max-w-lg text-base text-slate-600 leading-relaxed">
-        The URL you requested may have been moved, removed, or mistyped. Explore Md Shahed&apos;s
-        portfolio, web development services, or recent journal articles below.
+        The URL you requested may have been moved, removed, or mistyped. Explore{" "}
+        <span className="tone-blue">Md Shahed&apos;s</span> portfolio,{" "}
+        <span className="tone-indigo">web development services</span>, or recent journal articles
+        below.
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3 pt-4">

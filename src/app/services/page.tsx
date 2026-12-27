@@ -56,29 +56,35 @@ export default async function ServicesPage() {
             { text: "Solutions.", className: "font-serif italic font-normal text-emerald-600" },
           ]}
         />
-        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
-          From custom web applications and high-converting e-commerce stores to WordPress,
-          corporate websites, and technical SEO — select a package or request a custom scope with{" "}
+        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 lg:max-w-4xl">
+          From <span className="tone-blue">custom web applications</span> and high-converting{" "}
+          <span className="tone-emerald">e-commerce stores</span> to{" "}
+          <span className="tone-amber">WordPress</span>, corporate websites, and{" "}
+          <span className="tone-violet">technical SEO</span> — select a package or request a custom
+          scope with{" "}
           <Link href="/" className="font-semibold text-blue-600 hover:underline">
             Md Shahed
           </Link>{" "}
-          (Senior Web Developer · CEO &amp; Founder of Shahed IT).
+          (<span className="tone-indigo">Senior Web Developer</span> · CEO &amp; Founder of Shahed IT).
         </p>
-        <p className="mt-2 max-w-2xl text-xs sm:text-sm text-slate-500">
-          বাংলায় সার্ভিস: কাস্টম ওয়েব অ্যাপ, ই-কমার্স স্টোর (bKash/SSLCommerz), WordPress ওয়েবসাইট ও টেকনিক্যাল SEO।
+        <p lang="bn" className="font-bangla mt-2 max-w-2xl text-sm text-slate-600 lg:max-w-4xl">
+          বাংলায় সার্ভিস: কাস্টম ওয়েব অ্যাপ, ই-কমার্স স্টোর (bKash/SSLCommerz), WordPress ওয়েবসাইট ও
+          টেকনিক্যাল SEO।
         </p>
       </div>
       </ScrollReveal>
 
       <section className="space-y-6">
         <h2 className="font-heading text-2xl font-bold text-slate-900">
-          Service Packages
+          Service <span className="text-blue-600">Packages</span>
         </h2>
         <ServiceOrderGrid products={products} />
       </section>
 
       <section className="space-y-6 border-t border-slate-200 pt-12">
-        <h2 className="font-heading text-2xl font-bold text-slate-900">All Services</h2>
+        <h2 className="font-heading text-2xl font-bold text-slate-900">
+          All <span className="text-violet-600">Services</span>
+        </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[
           {

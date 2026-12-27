@@ -8,14 +8,27 @@ export default function ClickEffects() {
 
     const onPointerDown = (event: PointerEvent) => {
       const target = (event.target as HTMLElement | null)?.closest(
-        "a, button, [data-press]"
+        "a, button, summary, [data-press]"
       ) as HTMLElement | null;
       if (!target || target.hasAttribute("disabled")) return;
 
       target.classList.add("is-pressed");
       window.setTimeout(() => target.classList.remove("is-pressed"), 180);
 
-      if (target.tagName !== "BUTTON") return;
+      if (target.classList.contains("btn-glow") || target.classList.contains("btn-option")) {
+        target.classList.remove("is-clicked");
+        void target.offsetWidth;
+        target.classList.add("is-clicked");
+        window.setTimeout(() => target.classList.remove("is-clicked"), 420);
+      }
+
+      if (
+        target.tagName !== "BUTTON" &&
+        !target.classList.contains("btn-glow") &&
+        !target.classList.contains("btn-option")
+      ) {
+        return;
+      }
 
       const style = window.getComputedStyle(target);
       if (style.position === "static") {

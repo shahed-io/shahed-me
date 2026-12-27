@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-16 space-y-8 sm:px-6">
+    <div className="page-shell py-16 space-y-8">
       <JsonLd
         data={getWebPageJsonLd({
           type: "WebPage",
@@ -35,15 +35,19 @@ export default function PrivacyPage() {
       />
       <div>
         <h1 className="font-heading text-[clamp(1.75rem,4.8vw,2.5rem)] font-bold tracking-tight text-slate-900">
-          Privacy Policy
+          Privacy <span className="text-blue-600">Policy</span>
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          This page explains how {PERSON.name}, Senior Web Developer in Bangladesh and CEO &amp;
-          Founder of Shahed IT, handles information sent through https://shahed.com.bd/.
+          This page explains how <span className="tone-blue">{PERSON.name}</span>,{" "}
+          <span className="tone-indigo">Senior Web Developer in Bangladesh</span> and{" "}
+          <span className="tone-emerald">CEO &amp; Founder of Shahed IT</span>, handles information
+          sent through https://shahed.com.bd/.
         </p>
       </div>
       <section className="space-y-3">
-        <h2 className="font-heading text-xl font-bold text-slate-900">What is collected</h2>
+        <h2 className="font-heading text-xl font-bold text-slate-900">
+          What is <span className="text-indigo-600">collected</span>
+        </h2>
         <p className="text-sm leading-relaxed text-slate-600">
           The contact form and package order request can collect your name, email, phone or WhatsApp
           number, project subject, budget range, and message. Direct email or WhatsApp messages you
@@ -51,7 +55,9 @@ export default function PrivacyPage() {
         </p>
       </section>
       <section className="space-y-3">
-        <h2 className="font-heading text-xl font-bold text-slate-900">How it is used</h2>
+        <h2 className="font-heading text-xl font-bold text-slate-900">
+          How it is <span className="text-emerald-700">used</span>
+        </h2>
         <p className="text-sm leading-relaxed text-slate-600">
           Inquiry details are used to reply to your project request, prepare a scope or estimate, and
           continue the conversation about web development work. They are not sold.

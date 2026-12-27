@@ -67,12 +67,13 @@ export default async function ProjectsPage() {
             { text: "Studies.", className: "font-serif italic font-normal text-emerald-600" },
           ]}
         />
-        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
-          Selected web systems and platforms built by{" "}
+        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 lg:max-w-4xl">
+          Selected <span className="tone-blue">web systems</span> and platforms built by{" "}
           <Link href="/" className="font-semibold text-blue-600 hover:underline">
             Md Shahed
           </Link>{" "}
-          — Senior Web Developer &amp; CEO, Shahed IT.
+          — <span className="tone-indigo">Senior Web Developer</span> &amp; CEO,{" "}
+          <span className="tone-emerald">Shahed IT</span>.
         </p>
       </div>
       </ScrollReveal>

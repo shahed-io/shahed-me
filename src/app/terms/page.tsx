@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-16 space-y-8 sm:px-6">
+    <div className="page-shell py-16 space-y-8">
       <JsonLd
         data={getWebPageJsonLd({
           type: "WebPage",
@@ -35,15 +35,19 @@ export default function TermsPage() {
       />
       <div>
         <h1 className="font-heading text-[clamp(1.75rem,4.8vw,2.5rem)] font-bold tracking-tight text-slate-900">
-          Terms
+          <span className="text-blue-600">Terms</span>
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          These terms apply to https://shahed.com.bd/, the official website of {PERSON.name}, Senior
-          Web Developer in Bangladesh and CEO &amp; Founder of Shahed IT.
+          These terms apply to https://shahed.com.bd/, the official website of{" "}
+          <span className="tone-blue">{PERSON.name}</span>,{" "}
+          <span className="tone-indigo">Senior Web Developer in Bangladesh</span> and{" "}
+          <span className="tone-emerald">CEO &amp; Founder of Shahed IT</span>.
         </p>
       </div>
       <section className="space-y-3">
-        <h2 className="font-heading text-xl font-bold text-slate-900">Website use</h2>
+        <h2 className="font-heading text-xl font-bold text-slate-900">
+          Website <span className="text-indigo-600">use</span>
+        </h2>
         <p className="text-sm leading-relaxed text-slate-600">
           The site presents {PERSON.name}&apos;s services, selected work, journal articles, and
           contact channels. Package prices and delivery times shown on the site are starting points
@@ -51,7 +55,9 @@ export default function TermsPage() {
         </p>
       </section>
       <section className="space-y-3">
-        <h2 className="font-heading text-xl font-bold text-slate-900">Inquiries</h2>
+        <h2 className="font-heading text-xl font-bold text-slate-900">
+          <span className="text-emerald-700">Inquiries</span>
+        </h2>
         <p className="text-sm leading-relaxed text-slate-600">
           Sending a form, email, or WhatsApp message does not by itself create a paid contract. Reply
           time depends on the request. Contact:{" "}

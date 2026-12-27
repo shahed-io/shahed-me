@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16 space-y-10 sm:px-6">
+    <div className="page-shell py-16 space-y-10">
       <JsonLd
         data={getWebPageJsonLd({
           type: "ContactPage",
@@ -68,9 +68,14 @@ export default function ContactPage() {
           <span className="text-slate-400"> · </span>
           <span className="text-emerald-700">CEO &amp; Founder of Shahed IT</span>
         </p>
-        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
-          Tell me about your website, e-commerce store, or custom web application idea — I reply
-          within 24 hours with a clear plan and estimate. সরাসরি ইমেইল বা WhatsApp-এও যোগাযোগ করতে পারেন।
+        <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 lg:max-w-4xl">
+          Tell me about your <span className="tone-blue">website</span>,{" "}
+          <span className="tone-emerald">e-commerce store</span>, or{" "}
+          <span className="tone-violet">custom web application</span> idea — I reply within 24 hours
+          with a clear plan and estimate.{" "}
+          <span lang="bn" className="font-bangla text-slate-700">
+            সরাসরি ইমেইল বা WhatsApp-এও যোগাযোগ করতে পারেন।
+          </span>
         </p>
       </div>
       </ScrollReveal>
@@ -78,7 +83,9 @@ export default function ContactPage() {
       <div className="grid gap-8 lg:grid-cols-12">
         <ScrollReveal variant="left" className="lg:col-span-4">
         <div className="space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 h-fit">
-          <h2 className="font-heading text-lg font-bold text-slate-900">Direct Channels</h2>
+          <h2 className="font-heading text-lg font-bold text-slate-900">
+            Direct <span className="text-blue-600">Channels</span>
+          </h2>
           <div className="space-y-4 font-mono text-xs">
             <div>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-600">

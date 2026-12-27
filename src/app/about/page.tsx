@@ -57,7 +57,7 @@ const MILESTONES = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16 space-y-12 sm:px-6">
+    <div className="page-shell py-16 space-y-12">
       <JsonLd data={getProfilePageJsonLd(`${SITE_ORIGIN}/about`)} />
       <JsonLd
         data={getWebPageJsonLd({
@@ -105,22 +105,49 @@ export default function AboutPage() {
             <span className="text-slate-400"> · </span>
             <span className="text-indigo-700">CEO &amp; Founder of Shahed IT</span>
           </p>
-          <p className="text-base leading-relaxed text-slate-600">{PERSON.bioShort}</p>
+          <p className="text-base leading-relaxed text-slate-600">
+            <span className="tone-blue">{PERSON.name}</span> (
+            <span lang="bn" className="font-bangla tone-rose">
+              মোঃ শাহেদ
+            </span>
+            ) is a <span className="tone-indigo">Senior Web Developer in Bangladesh</span> and{" "}
+            <span className="tone-emerald">CEO &amp; Founder of Shahed IT</span> (established in{" "}
+            <span className="tone-amber">2019</span> in Rajshahi). Serving clients in Dhaka, Rajshahi,
+            Chattogram, Sylhet, and across Bangladesh, he builds custom web apps, SaaS platforms,
+            e-commerce stores, WordPress websites, REST APIs, and technical SEO systems.
+          </p>
           <p className="text-base leading-relaxed text-slate-600">
             <Link href="/" className="font-semibold text-blue-600 hover:underline">
               Md Shahed
             </Link>{" "}
-            (also written as Md. Shahed, MD Shahed, Shahed, মোঃ শাহেদ, or শাহেদ) partners with
-            businesses across Dhaka, Rajshahi, Chattogram, Sylhet, and worldwide — focusing on clean
-            system architecture, reliable PostgreSQL &amp; Node.js APIs, fast Next.js interfaces, and
-            crawl-clean technical SEO rather than bloated templates.
+            (also written as Md. Shahed, MD Shahed, Shahed,{" "}
+            <span lang="bn" className="font-bangla tone-rose">
+              মোঃ শাহেদ
+            </span>
+            , or{" "}
+            <span lang="bn" className="font-bangla tone-rose">
+              শাহেদ
+            </span>
+            ) partners with businesses across{" "}
+            <span className="tone-emerald">Dhaka</span>, <span className="tone-amber">Rajshahi</span>,{" "}
+            <span className="tone-violet">Chattogram</span>, <span className="tone-rose">Sylhet</span>,
+            and worldwide — focusing on clean system architecture, reliable PostgreSQL &amp; Node.js
+            APIs, fast Next.js interfaces, and crawl-clean technical SEO rather than bloated templates.
           </p>
-          <p className="text-base leading-relaxed text-slate-600">{PERSON.humanStory}</p>
+          <p className="text-base leading-relaxed text-slate-600">
+            Outside of <span className="tone-blue">software engineering</span>, product architecture,
+            and leading client builds at <span className="tone-emerald">Shahed IT</span>, I stay
+            grounded in the heritage, rivers, and quiet landscapes of{" "}
+            <span className="tone-amber">North Bengal</span> — from Bogura and Rangpur to the tea
+            gardens of Tetulia, Panchagarh — often documenting the journey through photography.
+          </p>
           <div className="rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50/80 via-white to-amber-50/70 p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-rose-600">
+            <p lang="bn" className="font-bangla text-[12px] font-semibold tracking-wide text-rose-700">
               সংক্ষিপ্ত পরিচয় (বাংলা)
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">{PERSON.bioBn}</p>
+            <p lang="bn" className="font-bangla mt-2 text-[15px] leading-relaxed text-slate-700">
+              {PERSON.bioBn}
+            </p>
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
@@ -200,7 +227,7 @@ export default function AboutPage() {
               Skills
             </span>
             <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-slate-900">
-              Tools I use as a Senior Web Developer
+              Tools I use as a <span className="text-blue-600">Senior Web Developer</span>
             </h2>
           </div>
         </ScrollReveal>
@@ -217,14 +244,16 @@ export default function AboutPage() {
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 sm:p-8">
-        <h2 className="font-heading text-2xl font-bold text-slate-900">Contact Md Shahed</h2>
+        <h2 className="font-heading text-2xl font-bold text-slate-900">
+          Contact <span className="text-blue-600">Md Shahed</span>
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Email{" "}
           <a href={SOCIAL_LINKS.email} className="font-semibold text-blue-700 hover:underline">
             {SOCIAL_LINKS.emailRaw}
           </a>{" "}
-          or WhatsApp {SOCIAL_LINKS.phoneDisplay}. Based in {PERSON.location}, serving clients across
-          Bangladesh.
+          or WhatsApp <span className="tone-emerald">{SOCIAL_LINKS.phoneDisplay}</span>. Based in{" "}
+          <span className="tone-amber">{PERSON.location}</span>, serving clients across Bangladesh.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
