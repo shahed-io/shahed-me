@@ -1,0 +1,9 @@
+# Robots.txt for https://shahed.com.bd
+# Note: /dashboard uses meta + X-Robots-Tag noindex (not blocked here so crawlers can read noindex cleanly)
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://shahed.com.bd/sitemap.xml

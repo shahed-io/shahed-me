@@ -1,17 +1,17 @@
 "use strict";
 
 /**
- * Copies the Next.js static export (`frontend/out`) into root `dist/` so Hostinger
+ * Copies the Next.js static export (`out/`) into root `dist/` so Hostinger
  * serves the full Next.js website even when the hosting preset points to `dist/`,
- * while `backend/dist` + `frontend/.next` remain ready for `node server.js`.
+ * while `dist-server/` + `.next/` remain ready for `node server.js`.
  */
 const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
 const dist = path.join(root, "dist");
-const staticOut = path.join(root, "frontend", "out");
-const publicDir = path.join(root, "frontend", "public");
+const staticOut = path.join(root, "out");
+const publicDir = path.join(root, "public");
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
@@ -27,11 +27,11 @@ fs.writeFileSync(
   JSON.stringify(
     {
       app: "shahed-me",
-      type: "nextjs-express-fullstack",
+      type: "nextjs-express-unified",
       entry: "server.js",
       start: "npm start",
-      backendBuild: "backend/dist",
-      frontendBuild: "frontend/.next",
+      backendBuild: "dist-server",
+      frontendBuild: ".next",
       staticExport: fs.existsSync(staticOut),
       builtAt: new Date().toISOString(),
     },

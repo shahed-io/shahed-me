@@ -59,27 +59,32 @@ Designed & Developed by [Md Shahed](https://shahed.com.bd)
 
 ```text
 shahed-me/
-├── frontend/                   # Next.js 15 App Router Frontend (Port 3000)
-│   ├── public/                 # Portraits, project covers, favicon, sitemap.xml, robots.txt
-│   ├── src/
-│   │   ├── app/                # Pages: /, /about, /projects, /services, /blog, /contact, /dashboard
-│   │   ├── components/         # Navbar, Footer, CapabilitiesSection, ServiceOrderGrid, ContactForm
-│   │   └── lib/                # Canonical identity, social links & typed API client
-│   ├── Dockerfile
-│   └── package.json
-├── backend/                    # Node.js + Express.js REST API (Port 5000)
-│   ├── src/
-│   │   ├── config/             # PostgreSQL connection pool (db.ts) & schema initializer (initDb.ts)
-│   │   ├── middleware/         # JWT authentication & CEO/Admin RBAC guards
-│   │   ├── routes/             # auth.ts, products.ts, orders.ts, reports.ts, content.ts
-│   │   └── index.ts            # Express server entrypoint & /api/health endpoint
-│   ├── Dockerfile
-│   └── package.json
+├── public/                     # Portraits, project covers, favicon, sitemap, robots.txt
+├── src/
+│   ├── app/                    # Next.js 15 App Router pages: /, /about, /projects, /services, /blog, /contact, /dashboard
+│   ├── components/             # Navbar, Footer, CapabilitiesSection, ServiceOrderGrid, ContactForm
+│   ├── lib/                    # Canonical identity, social links & typed API client
+│   └── server/                 # Node.js + Express.js REST API
+│       ├── config/             # PostgreSQL connection pool (db.ts) & schema initializer (initDb.ts)
+│       ├── middleware/         # JWT authentication & CEO/Admin RBAC guards
+│       ├── routes/             # auth.ts, products.ts, orders.ts, reports.ts, content.ts
+│       ├── app.ts              # Express app & /api/health endpoint
+│       └── index.ts            # Standalone Express dev entrypoint (Port 5000)
 ├── database/                   # PostgreSQL SQL Schema & Initial Seed Data
 │   ├── schema.sql              # Tables, constraints & performance indexes
 │   └── seed.sql                # Initial services, portfolio case studies, blog posts & reports
-├── docker-compose.yml          # Full-stack multi-container orchestration
-└── package.json                # Root workspace helper scripts
+├── scripts/
+│   ├── build-static.js         # Static export helper
+│   ├── dev.js                  # Unified local dev runner (Express API + Next.js)
+│   └── postbuild.js            # Populates dist/ for Hostinger static fallback
+├── Dockerfile                  # Unified single-container app build
+├── docker-compose.yml          # Unified app + PostgreSQL orchestration
+├── next.config.ts              # Root Next.js configuration
+├── tailwind.config.ts          # Root Tailwind CSS configuration
+├── tsconfig.json               # Next.js TypeScript configuration
+├── tsconfig.server.json        # Express API TypeScript configuration
+├── server.js                   # Unified Express + Next.js production entrypoint
+└── package.json                # Single unified package.json for everything
 ```
 
 ---
@@ -130,30 +135,25 @@ cd shahed-me
 docker compose up --build
 ```
 
-- **Frontend:** `http://localhost:3000`
-- **Backend API Health:** `http://localhost:5000/api/health`
+- **Unified App (Frontend + API):** `http://localhost:3000`
+- **API Health:** `http://localhost:3000/api/health`
 - **PostgreSQL:** `localhost:5432` (`shahed_db`)
 
 ### Option 2: Local Node.js + Local PostgreSQL
 
-1. **Install dependencies for both backend & frontend:**
+1. **Install dependencies in the single root folder:**
    ```bash
-   npm run install:all
+   npm install
    ```
 2. **Configure environment variables:**
-   - Copy `backend/.env.example` → `backend/.env` and set your PostgreSQL `DATABASE_URL` and `JWT_SECRET`.
-   - Copy `frontend/.env.example` → `frontend/.env.local` and set `NEXT_PUBLIC_API_URL=http://localhost:5000/api`.
+   - Copy `.env.example` → `.env` and set your PostgreSQL `DATABASE_URL` and `JWT_SECRET`.
 3. **Initialize PostgreSQL schema & seed data:**
    ```bash
    npm run db:init
    ```
-4. **Start backend & frontend servers:**
+4. **Start unified development (API + Next.js) with one command:**
    ```bash
-   # Terminal 1
-   npm run dev:backend
-
-   # Terminal 2
-   npm run dev:frontend
+   npm run dev
    ```
 
 ---

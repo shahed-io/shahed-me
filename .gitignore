@@ -1,6 +1,8 @@
 node_modules/
 .next/
 dist/
+dist-server/
+out/
 .env
 .env.local
 *.log

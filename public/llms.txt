@@ -1,0 +1,33 @@
+# Md Shahed | Senior Web Developer in Bangladesh – CEO, Shahed IT
+
+> Official personal website of Md Shahed (also written as MD Shahed, Md. Shahed, Mohammad Shahed, Shahed, or মোঃ শাহেদ) — CEO & Founder of Shahed IT and Senior Web Developer in Rajshahi, Bangladesh.
+
+Md Shahed builds custom web applications, e-commerce platforms, WordPress & corporate websites, backend APIs, and technical SEO systems. Official domain: https://shahed.com.bd/.
+
+This personal brand is not affiliated with other public figures who share the same name.
+
+## Identity
+
+- Official website: https://shahed.com.bd/
+- Name variants: Md Shahed; MD Shahed; Md. Shahed; Mohammad Shahed; মোঃ শাহেদ
+- Title: Senior Web Developer
+- Organization: CEO & Founder of Shahed IT (Est. 2019)
+- Location: Rajshahi, Bangladesh
+- Email: ceo@shahed.com.bd
+- Phone: +880 1823-378888
+- GitHub: https://github.com/shahed-io
+- LinkedIn: https://linkedin.com/in/info-shahedit
+- Facebook: https://www.facebook.com/shahed.io
+
+## Canonical Pages
+
+- [Md Shahed — Home](/): Official portfolio and overview of Md Shahed, Senior Web Developer in Bangladesh.
+- [About Md Shahed](/about): Biography, education, and Shahed IT journey since 2019.
+- [Services](/services): Custom web apps, e-commerce, WordPress, backend APIs, and technical SEO.
+- [Projects](/projects): Production web engineering case studies.
+- [Journal](/blog): Articles on web engineering, e-commerce performance, and growth.
+- [Contact](/contact): Direct project inquiry via form, email, or WhatsApp.
+
+## Sitemap
+
+- [Sitemap](/sitemap.xml): XML sitemap of all canonical indexable pages.
