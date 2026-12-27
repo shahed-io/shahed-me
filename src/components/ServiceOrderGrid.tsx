@@ -5,6 +5,7 @@ import { Check, Mail, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { API_BASE, parseApiResponse, Product } from "@/lib/api";
 import { SOCIAL_LINKS } from "@/lib/identity";
 import ScrollReveal from "@/components/ScrollReveal";
+import GlowButton from "@/components/GlowButton";
 
 const CARD_THEMES = [
   {
@@ -129,17 +130,18 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 </ul>
               </div>
 
-              <button
+              <GlowButton
                 type="button"
+                block
+                className="mt-6"
+                icon={<ShoppingBag className="h-4 w-4" />}
                 onClick={() => {
                   setSelected(product);
                   setFeedback(null);
                 }}
-                className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${theme.button}`}
               >
-                <ShoppingBag className="h-4 w-4" />
                 Order Package
-              </button>
+              </GlowButton>
             </div>
             </ScrollReveal>
           );
@@ -164,7 +166,8 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-800"
+                className="btn-glow btn-glow-soft inline-flex h-10 w-10 items-center justify-center rounded-full p-0"
+                aria-label="Close order form"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -211,32 +214,29 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                   <p>{feedback.message}</p>
                   {!feedback.ok && (
                     <div className="flex flex-wrap gap-2 pt-1">
-                      <a
+                      <GlowButton
                         href={`mailto:${SOCIAL_LINKS.emailRaw}?subject=${encodeURIComponent(`Order Request: ${selected.name}`)}&body=${encodeURIComponent(`Name: ${customerName}\nPhone: ${customerPhone}\n\n${notes}`)}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-700 hover:bg-blue-50"
+                        size="sm"
+                        tone="soft"
+                        icon={<Mail className="h-3.5 w-3.5" />}
                       >
-                        <Mail className="h-3 w-3" /> Email Order
-                      </a>
-                      <a
+                        Email Order
+                      </GlowButton>
+                      <GlowButton
                         href={`${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(`Hi Md Shahed, I'd like to order ${selected.name}. Name: ${customerName}, Email: ${customerEmail}. ${notes}`)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50"
+                        size="sm"
+                        icon={<MessageCircle className="h-3.5 w-3.5" />}
                       >
-                        <MessageCircle className="h-3 w-3" /> WhatsApp Order
-                      </a>
+                        WhatsApp Order
+                      </GlowButton>
                     </div>
                   )}
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
-              >
+              <GlowButton type="submit" block disabled={submitting}>
                 {submitting ? "Submitting Request..." : "Confirm Order Request"}
-              </button>
+              </GlowButton>
             </form>
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Database, LogOut, ShieldCheck, Users, ShoppingBag, MessageSquare, BarChart3 } from "lucide-react";
 import { API_BASE, parseApiResponse } from "@/lib/api";
+import GlowButton from "@/components/GlowButton";
 
 interface UserInfo {
   id: string;
@@ -163,13 +164,9 @@ export default function DashboardPage() {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
-            >
+            <GlowButton type="submit" block disabled={loading}>
               {loading ? "Signing in..." : "Sign In"}
-            </button>
+            </GlowButton>
           </form>
         </div>
       </div>
@@ -190,13 +187,9 @@ export default function DashboardPage() {
             {user.email} · Role: <span className="font-semibold text-blue-700">{user.role.toUpperCase()}</span>
           </p>
         </div>
-        <button
-          type="button"
-          onClick={logout}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-mono font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          <LogOut className="h-3.5 w-3.5" /> Sign Out
-        </button>
+        <GlowButton type="button" size="sm" tone="soft" onClick={logout} icon={<LogOut className="h-3.5 w-3.5" />}>
+          Sign Out
+        </GlowButton>
       </div>
 
       {summary && (

@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Send, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { API_BASE, parseApiResponse } from "@/lib/api";
 import { SOCIAL_LINKS } from "@/lib/identity";
+import GlowButton from "@/components/GlowButton";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -150,35 +151,29 @@ export default function ContactForm() {
           </div>
           {status.type === "err" && (
             <div className="flex flex-wrap gap-2 pt-1">
-              <a
+              <GlowButton
                 href={`mailto:${SOCIAL_LINKS.emailRaw}?subject=${encodeURIComponent(subject || "Project Inquiry")}&body=${encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nBudget: ${budgetRange}\n\n${message}`)}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-blue-700 hover:bg-blue-50"
+                size="sm"
+                tone="soft"
+                icon={<Mail className="h-3.5 w-3.5" />}
               >
-                <Mail className="h-3.5 w-3.5" />
                 Send via Email
-              </a>
-              <a
+              </GlowButton>
+              <GlowButton
                 href={`${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(`Hi Md Shahed, I'm ${name || "interested in a project"} (${subject || "Web Project"}): ${message}`)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-emerald-700 hover:bg-emerald-50"
+                size="sm"
+                icon={<MessageCircle className="h-3.5 w-3.5" />}
               >
-                <MessageCircle className="h-3.5 w-3.5" />
                 Send via WhatsApp
-              </a>
+              </GlowButton>
             </div>
           )}
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700 disabled:opacity-60 transition-colors"
-      >
-        <Send className="h-4 w-4" />
+      <GlowButton type="submit" disabled={loading} icon={<Send className="h-4 w-4" />}>
         {loading ? "Sending..." : "Send Project Inquiry"}
-      </button>
+      </GlowButton>
     </form>
   );
 }

@@ -91,6 +91,7 @@ export default async function BlogPage() {
           <ScrollReveal key={post.id} delay={idx * 80}>
           <Link
             href={`/blog/${post.slug}`}
+            data-press
             className="group block rounded-2xl card-elevated p-6 sm:p-7 transition-all"
           >
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs">

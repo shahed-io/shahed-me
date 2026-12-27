@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin, Briefcase, Users, Layers } from "lucide-react";
+import { MapPin, Briefcase, Users, Layers, MessageCircle } from "lucide-react";
 import { IDENTITY_FAQS, PERSON, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE, SOCIAL_LINKS } from "@/lib/identity";
 import { getBlogPosts, getProducts, getProjects } from "@/lib/api";
 import { getFaqJsonLd, getProfilePageJsonLd } from "@/lib/schema";
@@ -10,9 +10,11 @@ import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import ContactForm from "@/components/ContactForm";
 import CopyEmailButton from "@/components/CopyEmailButton";
+import GlowButton from "@/components/GlowButton";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import ScrollReveal from "@/components/ScrollReveal";
 import RevealWords from "@/components/RevealWords";
+import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
   title: {
@@ -104,29 +106,20 @@ export default async function HomePage() {
 
             <ScrollReveal delay={200}>
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 hover:bg-blue-700 transition-colors"
-              >
+              <GlowButton href="/contact" icon={<MessageCircle className="h-4 w-4" />}>
                 Start a Conversation
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
-              >
+              </GlowButton>
+              <GlowButton href="/projects" tone="soft" icon={<Layers className="h-4 w-4" />}>
                 Explore Case Studies
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
+              </GlowButton>
+              <GlowButton
                 href={SOCIAL_LINKS.facebook}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-100 bg-indigo-50/60 px-3.5 py-2.5 font-mono text-xs font-medium text-indigo-700 hover:bg-indigo-100/70 transition-colors"
+                size="sm"
+                tone="soft"
+                icon={<Users className="h-3.5 w-3.5" />}
               >
                 fb.com/shahed.io ({PERSON.followers})
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              </GlowButton>
             </div>
             </ScrollReveal>
           </div>
@@ -165,6 +158,7 @@ export default async function HomePage() {
           <ScrollReveal delay={0}>
           <Link
             href="/about"
+            data-press
             className="group block h-full rounded-2xl border border-blue-100 bg-blue-50/40 p-5 hover:border-blue-300 hover:bg-blue-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
@@ -180,6 +174,7 @@ export default async function HomePage() {
           <ScrollReveal delay={80}>
           <Link
             href="/services"
+            data-press
             className="group block h-full rounded-2xl border border-violet-100 bg-violet-50/40 p-5 hover:border-violet-300 hover:bg-violet-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-700">
@@ -197,6 +192,7 @@ export default async function HomePage() {
           <ScrollReveal delay={160}>
           <Link
             href="/contact"
+            data-press
             className="group block h-full rounded-2xl border border-amber-100 bg-amber-50/40 p-5 hover:border-amber-300 hover:bg-amber-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
@@ -216,6 +212,7 @@ export default async function HomePage() {
             href={SOCIAL_LINKS.facebook}
             target="_blank"
             rel="noreferrer"
+            data-press
             className="group block h-full rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 hover:border-emerald-300 hover:bg-emerald-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
@@ -255,12 +252,9 @@ export default async function HomePage() {
               ]}
             />
           </div>
-          <Link
-            href="/projects"
-            className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
-          >
-            All Projects →
-          </Link>
+          <GlowButton href="/projects" size="sm">
+            All Projects
+          </GlowButton>
         </div>
         </ScrollReveal>
 
@@ -310,12 +304,9 @@ export default async function HomePage() {
                         </span>
                       ))}
                     </div>
-                    <Link
-                      href="/projects"
-                      className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 hover:underline"
-                    >
-                      View Case Study <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                    <GlowButton href="/projects" size="sm">
+                      View Case Study
+                    </GlowButton>
                   </div>
                 </div>
               </article>
@@ -403,12 +394,9 @@ export default async function HomePage() {
                 <span className="tone-rose">মোঃ শাহেদ</span>, শাহেদ।
               </p>
             </div>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"
-            >
-              Read full founder story <ArrowRight className="h-4 w-4" />
-            </Link>
+            <GlowButton href="/about" className="mt-2">
+              Read full founder story
+            </GlowButton>
           </ScrollReveal>
         </div>
       </section>
@@ -435,9 +423,9 @@ export default async function HomePage() {
               ]}
             />
             </div>
-            <Link href="/blog" className="text-sm font-semibold text-blue-600 hover:underline">
-              All Articles →
-            </Link>
+            <GlowButton href="/blog" size="sm">
+              All Articles
+            </GlowButton>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
@@ -445,6 +433,7 @@ export default async function HomePage() {
               <ScrollReveal key={post.id} delay={idx * 90}>
               <Link
                 href={`/blog/${post.slug}`}
+                data-press
                 className="group block h-full rounded-2xl card-elevated p-6 transition-all"
               >
                 <span
@@ -521,22 +510,22 @@ export default async function HomePage() {
                   {SOCIAL_LINKS.phoneDisplay}
                 </a>{" "}
                 ·{" "}
-                <a
+                <GlowButton
                   href={SOCIAL_LINKS.whatsapp}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-semibold text-emerald-700 hover:underline"
+                  size="sm"
+                  tone="soft"
+                  icon={<MessageCircle className="h-3.5 w-3.5" />}
                 >
-                  WhatsApp Chat ↗
-                </a>
+                  WhatsApp Chat
+                </GlowButton>
               </p>
               <p className="text-slate-500">
                 Location: <span className="font-semibold text-slate-900">{PERSON.location}</span>
               </p>
               <div className="pt-1">
-                <Link href="/contact" className="font-semibold text-blue-600 hover:underline">
-                  Open full contact page →
-                </Link>
+                <GlowButton href="/contact" size="sm">
+                  Open full contact page
+                </GlowButton>
               </div>
             </div>
           </div>
@@ -546,41 +535,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* IDENTITY & BANGLADESH FAQ */}
-      <section className="border-t border-slate-200/80 bg-slate-50/70">
-        <div className="page-shell py-16 space-y-6">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
-              Identity &amp; Coverage · পরিচয় ও সেবা
-            </span>
-            <RevealWords
-              as="h2"
-              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
-              words={[
-                { text: "Frequently", className: "text-blue-600" },
-                { text: "Asked", className: "text-violet-600" },
-                { text: "Questions", className: "text-emerald-600" },
-              ]}
-            />
-          </div>
-
-          <div className="space-y-3">
-            {IDENTITY_FAQS.map((item) => (
-              <details
-                key={item.question}
-                open
-                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-              >
-                <summary className="cursor-pointer list-none font-heading text-base font-bold text-slate-900 flex items-center justify-between gap-4">
-                  <span className="text-indigo-800">{item.question}</span>
-                </summary>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection />
     </div>
   );
 }

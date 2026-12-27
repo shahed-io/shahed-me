@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Facebook, Github, Linkedin, MessageCircle } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import GlowButton from "@/components/GlowButton";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -112,14 +113,14 @@ export default function ContactPage() {
                 >
                   {SOCIAL_LINKS.phoneDisplay}
                 </a>
-                <a
+                <GlowButton
                   href={SOCIAL_LINKS.whatsapp}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700 hover:bg-emerald-100"
+                  size="sm"
+                  tone="soft"
+                  icon={<MessageCircle className="h-3.5 w-3.5" />}
                 >
-                  WhatsApp <ArrowUpRight className="h-3 w-3" />
-                </a>
+                  WhatsApp
+                </GlowButton>
               </div>
             </div>
             <div>
@@ -135,38 +136,18 @@ export default function ContactPage() {
                 Official Profiles
               </span>
               <div className="flex flex-wrap gap-2">
-                <a
-                  href={SOCIAL_LINKS.facebook}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700"
-                >
-                  Facebook <ArrowUpRight className="h-3 w-3" />
-                </a>
-                <a
-                  href={SOCIAL_LINKS.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
-                >
-                  LinkedIn <ArrowUpRight className="h-3 w-3" />
-                </a>
-                <a
-                  href={SOCIAL_LINKS.githubWork}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900"
-                >
-                  GitHub · shahed-me <ArrowUpRight className="h-3 w-3" />
-                </a>
-                <a
-                  href={SOCIAL_LINKS.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900"
-                >
-                  GitHub · shahed-io <ArrowUpRight className="h-3 w-3" />
-                </a>
+                <GlowButton href={SOCIAL_LINKS.facebook} size="sm" icon={<Facebook className="h-3.5 w-3.5" />}>
+                  Facebook
+                </GlowButton>
+                <GlowButton href={SOCIAL_LINKS.linkedin} size="sm" tone="soft" icon={<Linkedin className="h-3.5 w-3.5" />}>
+                  LinkedIn
+                </GlowButton>
+                <GlowButton href={SOCIAL_LINKS.githubWork} size="sm" tone="soft" icon={<Github className="h-3.5 w-3.5" />}>
+                  GitHub · shahed-me
+                </GlowButton>
+                <GlowButton href={SOCIAL_LINKS.github} size="sm" tone="soft" icon={<Github className="h-3.5 w-3.5" />}>
+                  GitHub · shahed-io
+                </GlowButton>
               </div>
             </div>
           </div>

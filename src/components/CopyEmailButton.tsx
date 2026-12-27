@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import GlowButton from "@/components/GlowButton";
 
 export default function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -17,22 +18,15 @@ export default function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button
+    <GlowButton
       type="button"
+      size="sm"
+      tone="soft"
+      showArrow={false}
       onClick={handleCopy}
-      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors"
+      icon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
     >
-      {copied ? (
-        <>
-          <Check className="h-3 w-3 text-emerald-600" />
-          Copied
-        </>
-      ) : (
-        <>
-          <Copy className="h-3 w-3" />
-          Copy Email
-        </>
-      )}
-    </button>
+      {copied ? "Copied" : "Copy Email"}
+    </GlowButton>
   );
 }

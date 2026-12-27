@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PERSON, SITE_ORIGIN, SKILLS, SOCIAL_LINKS } from "@/lib/identity";
-import { ArrowUpRight } from "lucide-react";
+import { Facebook, Github, Linkedin, MessageCircle } from "lucide-react";
+import GlowButton from "@/components/GlowButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getProfilePageJsonLd, getWebPageJsonLd } from "@/lib/schema";
@@ -150,38 +151,18 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href={SOCIAL_LINKS.facebook}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-mono font-semibold text-blue-700 hover:bg-blue-100"
-            >
-              Facebook ({PERSON.followers}) <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.githubWork}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-mono font-semibold text-slate-800 hover:bg-slate-100"
-            >
-              GitHub · shahed-me <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-mono font-semibold text-slate-800 hover:bg-slate-100"
-            >
-              GitHub · shahed-io <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-mono font-semibold text-indigo-700 hover:bg-indigo-100"
-            >
-              LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <GlowButton href={SOCIAL_LINKS.facebook} size="sm" icon={<Facebook className="h-3.5 w-3.5" />}>
+              Facebook ({PERSON.followers})
+            </GlowButton>
+            <GlowButton href={SOCIAL_LINKS.githubWork} size="sm" tone="soft" icon={<Github className="h-3.5 w-3.5" />}>
+              GitHub · shahed-me
+            </GlowButton>
+            <GlowButton href={SOCIAL_LINKS.github} size="sm" tone="soft" icon={<Github className="h-3.5 w-3.5" />}>
+              GitHub · shahed-io
+            </GlowButton>
+            <GlowButton href={SOCIAL_LINKS.linkedin} size="sm" tone="soft" icon={<Linkedin className="h-3.5 w-3.5" />}>
+              LinkedIn
+            </GlowButton>
           </div>
         </ScrollReveal>
       </div>
@@ -256,20 +237,10 @@ export default function AboutPage() {
           <span className="tone-amber">{PERSON.location}</span>, serving clients across Bangladesh.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-          >
-            Start a Project <ArrowUpRight className="h-4 w-4" />
-          </Link>
-          <a
-            href={SOCIAL_LINKS.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-100"
-          >
+          <GlowButton href="/contact">Start a Project</GlowButton>
+          <GlowButton href={SOCIAL_LINKS.whatsapp} tone="soft" icon={<MessageCircle className="h-4 w-4" />}>
             WhatsApp Chat
-          </a>
+          </GlowButton>
         </div>
       </section>
     </div>

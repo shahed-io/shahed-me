@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, Home, Search } from "lucide-react";
+import { BookOpen, Briefcase, Home, Search, UserRound } from "lucide-react";
+import GlowButton from "@/components/GlowButton";
 
 export const metadata: Metadata = {
   title: "Page Not Found (404)",
@@ -36,32 +36,18 @@ export default function NotFound() {
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors"
-        >
-          <Home className="h-4 w-4" />
+        <GlowButton href="/" icon={<Home className="h-4 w-4" />}>
           Back to Home
-        </Link>
-        <Link
-          href="/about"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
-        >
+        </GlowButton>
+        <GlowButton href="/about" tone="soft" icon={<UserRound className="h-4 w-4" />}>
           About Md Shahed
-        </Link>
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
-        >
+        </GlowButton>
+        <GlowButton href="/services" tone="soft" icon={<Briefcase className="h-4 w-4" />}>
           Services
-        </Link>
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:border-blue-300 hover:text-blue-700 transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
+        </GlowButton>
+        <GlowButton href="/blog" tone="soft" icon={<BookOpen className="h-4 w-4" />}>
           Journal
-        </Link>
+        </GlowButton>
       </div>
     </div>
   );

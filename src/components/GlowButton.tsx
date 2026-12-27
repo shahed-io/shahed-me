@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 
 type GlowButtonProps = {
   children: ReactNode;
@@ -12,7 +12,8 @@ type GlowButtonProps = {
   block?: boolean;
   showArrow?: boolean;
   className?: string;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
+  onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children" | "onClick">;
 
 export default function GlowButton({
   children,
@@ -25,6 +26,7 @@ export default function GlowButton({
   showArrow = true,
   className = "",
   type = "button",
+  onClick,
   ...buttonProps
 }: GlowButtonProps) {
   const classes = [
@@ -46,7 +48,8 @@ export default function GlowButton({
   );
 
   if (href) {
-    const isExternal = external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:");
+    const isExternal =
+      external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:");
     if (isExternal) {
       return (
         <a
@@ -54,6 +57,7 @@ export default function GlowButton({
           className={classes}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel={href.startsWith("http") ? "noreferrer" : undefined}
+          onClick={onClick}
         >
           {content}
         </a>
@@ -61,14 +65,14 @@ export default function GlowButton({
     }
 
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} onClick={onClick}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} className={classes} {...buttonProps}>
+    <button type={type} className={classes} onClick={onClick} {...buttonProps}>
       {content}
     </button>
   );

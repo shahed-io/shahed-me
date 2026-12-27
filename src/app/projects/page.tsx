@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/api";
 import { SITE_ORIGIN } from "@/lib/identity";
 import { getWebPageJsonLd } from "@/lib/schema";
@@ -9,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ScrollReveal from "@/components/ScrollReveal";
+import GlowButton from "@/components/GlowButton";
 import RevealWords from "@/components/RevealWords";
 
 export const metadata: Metadata = {
@@ -127,15 +127,9 @@ export default async function ProjectsPage() {
                   </div>
                   {proj.live_url && (
                     <div className="pt-1">
-                      <a
-                        href={proj.live_url}
-                        target={proj.live_url.startsWith("http") ? "_blank" : undefined}
-                        rel={proj.live_url.startsWith("http") ? "noreferrer" : undefined}
-                        className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 hover:underline"
-                      >
+                      <GlowButton href={proj.live_url} size="sm">
                         Inspect Scope / Live Link
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      </GlowButton>
                     </div>
                   )}
                 </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Code2, ShoppingCart, Globe, Server, Palette, SearchCheck } from "lucide-react";
+import { ArrowUpRight, Code2, ShoppingCart, Globe, Server, Palette, SearchCheck } from "lucide-react";
 import Tilt3DCard from "./Tilt3DCard";
 import ScrollReveal from "./ScrollReveal";
 import RevealWords from "./RevealWords";
@@ -114,6 +114,7 @@ export default function CapabilitiesSection() {
               <Tilt3DCard maxTilt={5} className="rounded-2xl h-full">
                 <Link
                   href={cap.href}
+                  data-press
                   className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl card-elevated p-6 transition-all duration-200"
                 >
                   <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${cap.topBar}`} />
@@ -139,8 +140,9 @@ export default function CapabilitiesSection() {
                         </span>
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 group-hover:underline">
-                      Explore service <ArrowRight className="h-3.5 w-3.5" />
+                    <span className="btn-glow btn-glow-solid btn-glow-sm btn-glow-visual">
+                      <span className="btn-glow-label">Explore service</span>
+                      <ArrowUpRight className="btn-glow-arrow" aria-hidden="true" />
                     </span>
                   </div>
                 </Link>

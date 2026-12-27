@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/identity";
 import BrandMark from "@/components/BrandMark";
+import GlowButton from "@/components/GlowButton";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", hint: "Overview", icon: Home, tone: "text-blue-600 bg-blue-50" },
@@ -75,11 +76,8 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3.5 py-1.5 text-[13px] transition-all duration-150 lg:px-4 ${
-                  active
-                    ? "bg-white text-blue-700 font-semibold shadow-sm ring-1 ring-slate-200/70"
-                    : "text-slate-600 hover:text-slate-900 font-medium"
-                }`}
+                className={`btn-option nav-option ${active ? "is-active" : ""}`}
+                aria-current={active ? "page" : undefined}
               >
                 {item.label}
               </Link>
@@ -88,19 +86,15 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2.5">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-600/25 hover:from-blue-700 hover:to-indigo-700 hover:shadow-md transition-all"
-          >
+          <GlowButton href="/contact" size="sm">
             Start a Project
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          </GlowButton>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm hover:bg-slate-50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          className="btn-glow btn-glow-solid lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-0"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -128,45 +122,43 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 transition-all duration-200 ${
+                  className={`btn-option btn-option-row transition-all duration-200 ${
                     open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-                  } ${
-                    active
-                      ? "border-blue-200 bg-blue-50 text-blue-800"
-                      : "border-slate-200 bg-slate-50/80 text-slate-800 hover:border-slate-300 hover:bg-white"
-                  }`}
+                  } ${active ? "is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
                 >
-                  <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.tone}`}>
+                  <span className={`flex h-10 w-10 items-center justify-center rounded-full ${active ? "bg-white/20 text-white" : item.tone}`}>
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-heading text-sm font-bold">{item.label}</span>
-                    <span className="block text-xs text-slate-500">{item.hint}</span>
+                    <span className="btn-option-hint">{item.hint}</span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400" />
+                  <ArrowUpRight className="btn-option-arrow" />
                 </Link>
               );
             })}
           </nav>
 
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <Link
+            <GlowButton
               href="/contact"
+              size="sm"
+              block
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-3 py-3 text-sm font-semibold text-white"
             >
               Start a Project
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <a
+            </GlowButton>
+            <GlowButton
               href={SOCIAL_LINKS.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm font-semibold text-emerald-700"
+              size="sm"
+              block
+              tone="soft"
+              onClick={() => setOpen(false)}
+              icon={<MessageCircle className="h-4 w-4" />}
             >
-              <MessageCircle className="h-4 w-4" />
               WhatsApp
-            </a>
+            </GlowButton>
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs">

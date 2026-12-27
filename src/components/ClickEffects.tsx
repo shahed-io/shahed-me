@@ -15,18 +15,19 @@ export default function ClickEffects() {
       target.classList.add("is-pressed");
       window.setTimeout(() => target.classList.remove("is-pressed"), 180);
 
-      if (target.classList.contains("btn-glow") || target.classList.contains("btn-option")) {
+      const animated =
+        target.classList.contains("btn-glow") ||
+        target.classList.contains("btn-option") ||
+        target.hasAttribute("data-press");
+
+      if (animated) {
         target.classList.remove("is-clicked");
         void target.offsetWidth;
         target.classList.add("is-clicked");
         window.setTimeout(() => target.classList.remove("is-clicked"), 420);
       }
 
-      if (
-        target.tagName !== "BUTTON" &&
-        !target.classList.contains("btn-glow") &&
-        !target.classList.contains("btn-option")
-      ) {
+      if (target.tagName !== "BUTTON" && !animated) {
         return;
       }
 

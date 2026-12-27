@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { getBlogPost, getBlogPosts } from "@/lib/api";
 import { PERSON, SITE_ORIGIN } from "@/lib/identity";
 import { pageAlternates } from "@/lib/seo";
@@ -9,6 +9,7 @@ import { ORG_ID, PERSON_ID } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import ScrollReveal from "@/components/ScrollReveal";
+import GlowButton from "@/components/GlowButton";
 
 export async function generateStaticParams() {
   const { posts } = await getBlogPosts();
@@ -107,12 +108,9 @@ export default async function BlogPostPage({
         ]}
       />
 
-      <Link
-        href="/blog"
-        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-blue-600 hover:text-blue-700"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to Journal
-      </Link>
+      <GlowButton href="/blog" size="sm" tone="soft" icon={<ArrowLeft className="h-3.5 w-3.5" />}>
+        Back to Journal
+      </GlowButton>
 
       <ScrollReveal>
       <header className="space-y-4">
@@ -177,12 +175,9 @@ export default async function BlogPostPage({
           </Link>
           .
         </p>
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-blue-600 hover:underline"
-        >
-          View Web Development Packages <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <GlowButton href="/services" size="sm">
+          View Web Development Packages
+        </GlowButton>
       </aside>
     </article>
   );

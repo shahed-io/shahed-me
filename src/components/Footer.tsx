@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
 import BrandMark from "@/components/BrandMark";
+import GlowButton from "@/components/GlowButton";
 
 const EXPLORE_LINKS = [
   { href: "/", label: "Home" },
@@ -70,19 +71,14 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link href="/contact" className="footer-cta-primary">
-                Start a Project
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <a
+              <GlowButton href="/contact">Start a Project</GlowButton>
+              <GlowButton
                 href={SOCIAL_LINKS.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="footer-cta-secondary"
+                tone="soft"
+                icon={<MessageCircle className="h-4 w-4" />}
               >
-                <MessageCircle className="h-4 w-4" />
                 WhatsApp Chat
-              </a>
+              </GlowButton>
             </div>
           </div>
         </div>
@@ -119,7 +115,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="footer-social"
+                    className="footer-social btn-option"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -133,8 +129,9 @@ export default function Footer() {
             <ul className="mt-4 space-y-1">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="footer-nav-link">
+                  <Link href={item.href} className="footer-nav-link btn-option">
                     {item.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </li>
               ))}
@@ -146,8 +143,9 @@ export default function Footer() {
             <ul className="mt-4 space-y-1">
               {CAPABILITY_LINKS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="footer-nav-link">
+                  <Link href={item.href} className="footer-nav-link btn-option">
                     {item.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </li>
               ))}
@@ -193,12 +191,12 @@ export default function Footer() {
             reserved.
           </p>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Link href="/privacy" className="hover:text-blue-700 transition-colors">
+            <GlowButton href="/privacy" size="sm" tone="soft" showArrow={false}>
               Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-blue-700 transition-colors">
+            </GlowButton>
+            <GlowButton href="/terms" size="sm" tone="soft" showArrow={false}>
               Terms
-            </Link>
+            </GlowButton>
             <span>
               <span className="font-medium text-amber-700">{PERSON.tagline}</span> · {PERSON.languages}
             </span>

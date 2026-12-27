@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { getProducts } from "@/lib/api";
 import { getServicesJsonLd } from "@/lib/schema";
 import { pageAlternates } from "@/lib/seo";
@@ -122,6 +123,7 @@ export default async function ServicesPage() {
           <Link
             id={item.id}
             href="/contact"
+            data-press
             className="group scroll-mt-24 flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 hover:border-blue-300 hover:shadow-md transition-all"
           >
             <div>
@@ -130,8 +132,9 @@ export default async function ServicesPage() {
               </h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
             </div>
-            <span className="mt-4 inline-block font-mono text-xs font-semibold text-blue-600 group-hover:underline">
-              Discuss this service →
+            <span className="btn-glow btn-glow-solid btn-glow-sm btn-glow-visual mt-4">
+              <span className="btn-glow-label">Discuss this service</span>
+              <ArrowUpRight className="btn-glow-arrow" aria-hidden="true" />
             </span>
           </Link>
           </ScrollReveal>
