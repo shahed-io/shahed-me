@@ -17,6 +17,8 @@ const STATIC_ROUTES: Array<{
   { path: "/projects", lastModified: "2026-12-27T12:00:00Z", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", lastModified: "2026-12-27T12:00:00Z", changeFrequency: "weekly", priority: 0.9 },
   { path: "/contact", lastModified: "2026-12-27T12:00:00Z", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/privacy", lastModified: "2026-12-27T12:00:00Z", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", lastModified: "2026-12-27T12:00:00Z", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

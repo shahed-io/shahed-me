@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getProducts } from "@/lib/api";
 import { getServicesJsonLd } from "@/lib/schema";
+import { pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -14,9 +15,7 @@ export const metadata: Metadata = {
   },
   description:
     "Web development services by Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh: custom web apps, SaaS, e-commerce, WordPress & technical SEO.",
-  alternates: {
-    canonical: "/services",
-  },
+  alternates: pageAlternates("/services"),
   openGraph: {
     title: "Web Development Services in Bangladesh | Md Shahed",
     description:
@@ -78,7 +77,9 @@ export default async function ServicesPage() {
         <ServiceOrderGrid products={products} />
       </section>
 
-      <section className="grid gap-6 border-t border-slate-200 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="space-y-6 border-t border-slate-200 pt-12">
+        <h2 className="font-heading text-2xl font-bold text-slate-900">All Services</h2>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {[
           {
             id: "custom-web-apps",
@@ -101,9 +102,14 @@ export default async function ServicesPage() {
             desc: "Secure Node.js/Express and PostgreSQL/MySQL architectures with role-based auth, webhooks, and clean REST APIs.",
           },
           {
-            id: "ui-ux-seo",
-            title: "UI/UX & Technical SEO",
-            desc: "Core Web Vitals optimization, Schema.org structured data, clean canonicals, and accessible responsive interfaces.",
+            id: "ui-ux",
+            title: "UI/UX & Responsive Frontend",
+            desc: "Human-centered interface design, accessible component systems, crisp typography, and pixel-accurate implementation across every device.",
+          },
+          {
+            id: "seo-support",
+            title: "Speed, Technical SEO & Support",
+            desc: "Core Web Vitals optimization, Schema.org structured data, clean canonicals, security hardening, and long-term technical maintenance.",
           },
         ].map((item, idx) => (
           <ScrollReveal key={item.id} delay={idx * 70}>
@@ -113,9 +119,9 @@ export default async function ServicesPage() {
             className="group scroll-mt-24 flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 hover:border-blue-300 hover:shadow-md transition-all"
           >
             <div>
-              <h2 className="font-heading text-lg font-bold text-slate-900 group-hover:text-blue-700">
+              <h3 className="font-heading text-lg font-bold text-slate-900 group-hover:text-blue-700">
                 {item.title}
-              </h2>
+              </h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
             </div>
             <span className="mt-4 inline-block font-mono text-xs font-semibold text-blue-600 group-hover:underline">
@@ -124,6 +130,7 @@ export default async function ServicesPage() {
           </Link>
           </ScrollReveal>
         ))}
+        </div>
       </section>
     </div>
   );

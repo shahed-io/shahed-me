@@ -51,7 +51,7 @@ const CAPABILITIES = [
   },
   {
     icon: Palette,
-    href: "/services#ui-ux-seo",
+    href: "/services#ui-ux",
     title: "UI/UX & Responsive Frontend",
     desc: "Human-centered interface design, accessible component systems, crisp typography, and pixel-accurate implementation across every device.",
     tags: ["UI/UX Design", "Tailwind CSS", "Design Systems", "Responsive"],
@@ -62,7 +62,7 @@ const CAPABILITIES = [
   },
   {
     icon: SearchCheck,
-    href: "/services#ui-ux-seo",
+    href: "/services#seo-support",
     title: "Speed, Technical SEO & Support",
     desc: "Core Web Vitals optimization, Schema.org structured data, security hardening, server deployment, and long-term technical maintenance.",
     tags: ["Technical SEO", "Core Web Vitals", "DevOps / VPS", "Maintenance"],

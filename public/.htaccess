@@ -1,0 +1,74 @@
+# shahed.com.bd — Hostinger / LiteSpeed SEO rules
+# Next.js static export writes /about.html, but Google indexes /about.
+# Without these rewrites, pretty URLs fall back to the homepage.
+
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://shahed.com.bd%{REQUEST_URI} [L,R=301]
+
+  # www -> apex
+  RewriteCond %{HTTP_HOST} ^www\.shahed\.com\.bd$ [NC]
+  RewriteRule ^ https://shahed.com.bd%{REQUEST_URI} [L,R=301]
+
+  # Strip trailing slash except homepage
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+  # /about.html -> /about so Google sees one URL form
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # Legacy URLs that Google still has in the index
+  RewriteRule ^md-shahed/?$ / [L,R=301]
+  RewriteRule ^md-shahed-web-developer/?$ /about [L,R=301]
+  RewriteRule ^timeline/?$ /about [L,R=301]
+  RewriteRule ^bangladesh-web-development/?$ /services [L,R=301]
+  RewriteRule ^shahed-business/?$ /services [L,R=301]
+  RewriteRule ^digital-consulting/?$ /services [L,R=301]
+  RewriteRule ^skills/?$ /services [L,R=301]
+
+  # Removed URLs
+  RewriteRule ^feed/?$ - [G,L]
+  RewriteRule ^rss/?$ - [G,L]
+  RewriteRule \.php$ - [G,L]
+  RewriteRule ^blog/reactjs-developer-in-dhaka-hire-md-shahed/?$ - [G,L]
+  RewriteRule ^blog/best-web-developer-in-bangladesh-2026-md-shahed/?$ - [G,L]
+  RewriteRule ^blog/best-web-developer-in-bangladesh/?$ - [G,L]
+  RewriteRule ^blog/seo-services-in-bangladesh-md-shahed/?$ - [G,L]
+  RewriteRule ^blog/nextjs-developer-bangladesh-md-shahed/?$ - [G,L]
+  RewriteRule ^blog/e-commerce-website-development-bangladesh/?$ - [G,L]
+  RewriteRule ^blog/digital-marketing-consultant-bangladesh-md-shahed/?$ - [G,L]
+  RewriteRule ^blog/freelance-web-developer-bangladesh-md-shahed/?$ - [G,L]
+  RewriteRule ^blog/how-to-rank-on-google-in-bangladesh-2026-guide/?$ - [G,L]
+
+  # Map /about -> /about.html and /blog/slug -> /blog/slug.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # Unknown URLs must be a real 404, never the homepage HTML
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  SetEnvIf Request_URI "^/dashboard" noindex_private
+  Header always set X-Robots-Tag "noindex, nofollow" env=noindex_private
+</IfModule>

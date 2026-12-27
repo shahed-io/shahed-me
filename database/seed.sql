@@ -123,13 +123,17 @@ VALUES
     'building-a-founder-brand-from-rajshahi',
     'Building a Global-Standard Web Agency from Rajshahi, Bangladesh',
     'Lessons from founding Shahed IT in 2019 in Rajshahi, serving clients across Bangladesh and abroad, and staying grounded in North Bengal.',
-    'You do not need to be in a mega-city to engineer disciplined, reliable web software. Founding Shahed IT in Rajshahi in 2019 after studying CSE at CNPI taught me three core principles: clarity beats complexity, technical SEO and clean database modeling are baseline engineering standards, and staying grounded in North Bengal—from Bogura and Rangpur to Tetulia—keeps design human.\n\nরাজশাহী থেকে যাত্রা শুরু (২০১৯ – বর্তমান): প্রযুক্তির জগতে অবস্থান নয়, কাজের মান ও বিশ্বাসযোগ্যতাই আসল পরিচয়।',
+    'You do not need to be in a mega-city to engineer disciplined, reliable web software. Founding Shahed IT in Rajshahi in 2019 taught me three core principles: clarity beats complexity, technical SEO and clean database modeling are baseline engineering standards, and staying grounded in North Bengal—from Bogura and Rangpur to Tetulia—keeps design human.\n\nরাজশাহী থেকে যাত্রা শুরু (২০১৯ – বর্তমান): প্রযুক্তির জগতে অবস্থান নয়, কাজের মান ও বিশ্বাসযোগ্যতাই আসল পরিচয়।',
     'Entrepreneurship',
     '/images/blog-branding.jpg',
     TRUE,
     4
   )
 ON CONFLICT (slug) DO NOTHING;
+
+UPDATE blog_posts
+SET content = 'You do not need to be in a mega-city to engineer disciplined, reliable web software. Founding Shahed IT in Rajshahi in 2019 taught me three core principles: clarity beats complexity, technical SEO and clean database modeling are baseline engineering standards, and staying grounded in North Bengal—from Bogura and Rangpur to Tetulia—keeps design human.\n\nরাজশাহী থেকে যাত্রা শুরু (২০১৯ – বর্তমান): প্রযুক্তির জগতে অবস্থান নয়, কাজের মান ও বিশ্বাসযোগ্যতাই আসল পরিচয়।'
+WHERE slug = 'building-a-founder-brand-from-rajshahi';
 
 -- Seed Initial Executive Reports
 INSERT INTO reports (report_type, period_label, title, metrics)

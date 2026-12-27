@@ -23,10 +23,6 @@ function buildPersonEntity() {
       name: PERSON.company,
       url: SITE_ORIGIN,
     },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Chapainawabganj Govt. Polytechnic Institute",
-    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Rajshahi",
@@ -46,6 +42,7 @@ function buildPersonEntity() {
     ],
     sameAs: [
       SOCIAL_LINKS.facebook,
+      SOCIAL_LINKS.githubWork,
       SOCIAL_LINKS.github,
       SOCIAL_LINKS.linkedin,
       SOCIAL_LINKS.x,
@@ -86,7 +83,13 @@ export function getGlobalJsonLd() {
           addressRegion: "Rajshahi",
           addressCountry: "BD",
         },
-        sameAs: [SOCIAL_LINKS.facebook, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
+        sameAs: [
+          SOCIAL_LINKS.companySite,
+          SOCIAL_LINKS.facebook,
+          SOCIAL_LINKS.linkedin,
+          SOCIAL_LINKS.githubWork,
+          SOCIAL_LINKS.github,
+        ],
       },
       {
         "@type": "WebSite",
@@ -107,6 +110,8 @@ export function getGlobalJsonLd() {
           { "@type": "SiteNavigationElement", name: "Projects & Case Studies", url: `${SITE_ORIGIN}/projects` },
           { "@type": "SiteNavigationElement", name: "Journal", url: `${SITE_ORIGIN}/blog` },
           { "@type": "SiteNavigationElement", name: "Contact & Email Md Shahed", url: `${SITE_ORIGIN}/contact` },
+          { "@type": "SiteNavigationElement", name: "Privacy Policy", url: `${SITE_ORIGIN}/privacy` },
+          { "@type": "SiteNavigationElement", name: "Terms", url: `${SITE_ORIGIN}/terms` },
         ],
       },
     ],

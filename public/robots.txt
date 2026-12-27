@@ -1,9 +1,20 @@
 # Robots.txt for https://shahed.com.bd
-# Note: /dashboard uses meta + X-Robots-Tag noindex (not blocked here so crawlers can read noindex cleanly)
+# /dashboard is noindex. It is disallowed here so private portal URLs stay out of crawl.
+# CSS, JS, and images remain crawlable. Noindex HTML pages other than /dashboard are not blocked.
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
 Disallow: /api/
 Disallow: /admin/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Googlebot-Image
+Allow: /
 
 Sitemap: https://shahed.com.bd/sitemap.xml

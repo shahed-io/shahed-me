@@ -22,6 +22,14 @@ if (fs.existsSync(staticOut)) {
   fs.cpSync(publicDir, dist, { recursive: true });
 }
 
+const htaccessSrc = path.join(publicDir, ".htaccess");
+if (fs.existsSync(htaccessSrc)) {
+  fs.copyFileSync(htaccessSrc, path.join(dist, ".htaccess"));
+  if (fs.existsSync(staticOut)) {
+    fs.copyFileSync(htaccessSrc, path.join(staticOut, ".htaccess"));
+  }
+}
+
 fs.writeFileSync(
   path.join(dist, "build-manifest.json"),
   JSON.stringify(

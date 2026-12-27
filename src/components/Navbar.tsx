@@ -62,8 +62,8 @@ export default function Navbar() {
             <span className="block truncate font-heading text-[16px] font-bold leading-none tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
               Md Shahed
             </span>
-            <span className="brand-lockup-sub mt-1.5 flex items-center gap-1.5 whitespace-nowrap">
-              <span className="text-blue-600">Web Developer</span>
+            <span className="brand-lockup-sub mt-1.5 flex max-w-[10.5rem] flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug sm:max-w-none sm:flex-nowrap">
+              <span className="text-blue-600">Senior Web Developer</span>
               <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
               <span className="text-violet-600">Shahed IT</span>
             </span>

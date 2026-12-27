@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, MapPin, Briefcase, Users, Layers } from "luci
 import { IDENTITY_FAQS, PERSON, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE, SOCIAL_LINKS } from "@/lib/identity";
 import { getBlogPosts, getProducts, getProjects } from "@/lib/api";
 import { getFaqJsonLd, getProfilePageJsonLd } from "@/lib/schema";
+import { pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
@@ -18,9 +19,7 @@ export const metadata: Metadata = {
     absolute: SITE_TITLE,
   },
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: `${SITE_ORIGIN}/`,
-  },
+  alternates: pageAlternates("/"),
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -144,13 +143,17 @@ export default async function HomePage() {
                   decoding="async"
                   className="aspect-[4/5] w-full rounded-2xl object-cover"
                 />
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2.5 py-1 font-mono text-xs">
-                  <span className="min-w-0 font-medium text-slate-700">
-                    {PERSON.name} · <span className="text-amber-600">{PERSON.tagline}</span>
-                  </span>
-                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-                    Rajshahi, BD
-                  </span>
+                <div className="mt-3 space-y-1.5 px-2.5 py-1">
+                  <p className="font-heading text-sm font-bold text-slate-900">{PERSON.name}</p>
+                  <p className="text-xs font-semibold text-blue-700">
+                    Senior Web Developer in Bangladesh
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-medium text-indigo-700">CEO &amp; Founder of Shahed IT</p>
+                    <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      Rajshahi, BD
+                    </span>
+                  </div>
                 </div>
               </div>
             </Tilt3DCard>
@@ -381,10 +384,15 @@ export default async function HomePage() {
               ]}
             />
             <p className="text-base leading-relaxed text-slate-600">{PERSON.humanStory}</p>
-            <p className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm leading-relaxed text-slate-700">
-              <strong className="font-semibold text-slate-900">বাংলা পরিচিতি:</strong>{" "}
-              {PERSON.bioBn}
-            </p>
+            <div className="rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50/80 via-white to-amber-50/70 p-5 shadow-sm">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-rose-600">
+                বাংলা পরিচিতি
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">{PERSON.bioBn}</p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                নামের রূপ: Md Shahed, Md. Shahed, MD Shahed, Shahed, মোঃ শাহেদ, শাহেদ।
+              </p>
+            </div>
             <Link
               href="/about"
               className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline"

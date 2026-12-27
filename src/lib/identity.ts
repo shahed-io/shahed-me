@@ -5,7 +5,7 @@ export const SITE_TITLE =
   "Md Shahed | Senior Web Developer in Bangladesh – CEO, Shahed IT";
 
 export const SITE_DESCRIPTION =
-  "Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh. Building custom web apps, e-commerce stores, WordPress websites & technical SEO since 2019.";
+  "Official website of Md Shahed (মোঃ শাহেদ) — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh. Custom web apps, e-commerce stores, WordPress websites & technical SEO since 2019.";
 
 export const PERSON = {
   name: "Md Shahed",
@@ -17,8 +17,6 @@ export const PERSON = {
   followers: "4.6K+",
   location: "Rajshahi, Bangladesh",
   languages: "English & বাংলা",
-  education:
-    "Chapainawabganj Govt. Polytechnic Institute (CNPI) — Computer Science & Engineering (CSE)",
   bioShort:
     "Md Shahed (মোঃ শাহেদ) is a Senior Web Developer in Bangladesh and CEO & Founder of Shahed IT (established in 2019 in Rajshahi). Serving clients in Dhaka, Rajshahi, Chattogram, Sylhet, and across Bangladesh, he builds custom web apps, SaaS platforms, e-commerce stores, WordPress websites, REST APIs, and technical SEO systems.",
   bioBn:
@@ -29,6 +27,7 @@ export const PERSON = {
 
 export const SOCIAL_LINKS = {
   website: "https://shahed.com.bd/",
+  companySite: "https://shahedit.com/",
   email: "mailto:ceo@shahed.com.bd",
   emailRaw: "ceo@shahed.com.bd",
   phone: "tel:+8801823378888",
@@ -40,7 +39,25 @@ export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/shahed.com.bd",
   threads: "https://www.threads.com/@shahed.com.bd",
   github: "https://github.com/shahed-io",
+  githubWork: "https://github.com/shahed-me",
 };
+
+export const SKILLS = [
+  "React / Next.js",
+  "TypeScript",
+  "Vue",
+  "WooCommerce",
+  "Shopify",
+  "WordPress",
+  "Headless CMS",
+  "Node.js / Express",
+  "PHP / Laravel",
+  "PostgreSQL",
+  "MySQL / MongoDB",
+  "Tailwind CSS",
+  "DevOps / VPS",
+  "bKash / Nagad / SSLCommerz / Stripe",
+] as const;
 
 export const IDENTITY_FAQS = [
   {
@@ -61,7 +78,7 @@ export const IDENTITY_FAQS = [
   {
     question: "What is the official website and contact channel for Md Shahed?",
     answer:
-      "The official website is https://shahed.com.bd/. Direct inquiries can be sent to ceo@shahed.com.bd or via WhatsApp at +880 1823-378888, with verified profiles on Facebook (facebook.com/shahed.io), GitHub (github.com/shahed-io), and LinkedIn.",
+      "The official website is https://shahed.com.bd/. Direct inquiries can be sent to ceo@shahed.com.bd or via WhatsApp at +880 1823-378888, with verified profiles on Facebook (facebook.com/shahed.io), GitHub (github.com/shahed-me and github.com/shahed-io), and LinkedIn.",
   },
 ];
 
@@ -247,7 +264,7 @@ Before launching your next campaign, test your product and checkout URLs on a th
     title: "Building a Global-Standard Web Agency from Rajshahi, Bangladesh",
     excerpt:
       "Lessons from founding Shahed IT in 2019 in Rajshahi, serving clients across Bangladesh and abroad, and staying grounded in North Bengal.",
-    content: `You do not need to be based in a mega-city to engineer disciplined, reliable web software. When I founded Shahed IT in Rajshahi back in 2019 after studying Computer Science & Engineering at Chapainawabganj Govt. Polytechnic Institute (CNPI), the goal was straightforward: build honest, fast, maintainable websites that solve real business problems.
+    content: `You do not need to be based in a mega-city to engineer disciplined, reliable web software. When I founded Shahed IT in Rajshahi back in 2019, the goal was straightforward: build honest, fast, maintainable websites that solve real business problems.
 
 Over the past seven years, working as a Senior Web Developer from Rajshahi has taught me three principles that matter far more than postcode or hype.
 

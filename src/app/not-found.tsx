@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     index: false,
     follow: true,
   },
+  alternates: {
+    canonical: "/404",
+  },
 };
 
 export default function NotFound() {

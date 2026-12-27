@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/api";
 import { SITE_ORIGIN } from "@/lib/identity";
 import { getWebPageJsonLd } from "@/lib/schema";
+import { pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -16,9 +17,7 @@ export const metadata: Metadata = {
   },
   description:
     "Web applications, e-commerce storefronts, and business portals engineered by Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh.",
-  alternates: {
-    canonical: "/projects",
-  },
+  alternates: pageAlternates("/projects"),
   openGraph: {
     title: "Projects & Case Studies | Md Shahed",
     description:
@@ -82,12 +81,13 @@ export default async function ProjectsPage() {
         {projects.map((proj, idx) => (
           <ScrollReveal key={proj.id} delay={idx * 80} className="h-full">
           <Tilt3DCard maxTilt={5} className="rounded-2xl h-full">
-            <article className="group h-full overflow-hidden rounded-2xl card-elevated flex flex-col transition-all">
+            <article className="group relative h-full overflow-hidden rounded-2xl card-elevated flex flex-col transition-all">
+              <div className="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-blue-600 via-violet-600 to-emerald-500" />
               {proj.image_url && (
                 <div className="overflow-hidden border-b border-slate-100">
                   <img
                     src={proj.image_url}
-                    alt={proj.title}
+                    alt={`${proj.title} — Senior Web Developer Md Shahed`}
                     width={1200}
                     height={675}
                     loading="lazy"
@@ -98,11 +98,11 @@ export default async function ProjectsPage() {
               )}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <div className="flex justify-between font-mono text-[11px]">
+                  <div className="flex justify-between gap-3 font-mono text-[11px]">
                     <span className="font-semibold text-indigo-600">{proj.client_or_ventures}</span>
-                    <span className="text-slate-500">{proj.year}</span>
+                    <span className="shrink-0 text-slate-500">{proj.year}</span>
                   </div>
-                  <h2 className="mt-2 font-heading text-lg font-bold text-slate-900">{proj.title}</h2>
+                  <h2 className="mt-2 font-heading text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors">{proj.title}</h2>
                   <p className="mt-1 font-mono text-[11px] font-medium text-slate-500">
                     Role: <span className="text-slate-700">{proj.role}</span>
                   </p>

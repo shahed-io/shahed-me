@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getBlogPosts } from "@/lib/api";
 import { PERSON, SITE_ORIGIN } from "@/lib/identity";
 import { getWebPageJsonLd } from "@/lib/schema";
+import { pageAlternates } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -15,9 +16,7 @@ export const metadata: Metadata = {
   },
   description:
     "Engineering guides and field notes by Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh — covering web architecture, e-commerce speed, and technical SEO.",
-  alternates: {
-    canonical: "/blog",
-  },
+  alternates: pageAlternates("/blog"),
   openGraph: {
     title: "Journal | Md Shahed – Senior Web Developer in Bangladesh",
     description:

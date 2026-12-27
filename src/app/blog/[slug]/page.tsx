@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getBlogPost, getBlogPosts } from "@/lib/api";
 import { PERSON, SITE_ORIGIN } from "@/lib/identity";
+import { pageAlternates } from "@/lib/seo";
 import { ORG_ID, PERSON_ID } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -34,9 +35,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: {
-      canonical: canonicalPath,
-    },
+    alternates: pageAlternates(canonicalPath),
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -126,7 +125,7 @@ export default async function BlogPostPage({
             <Link href="/" className="font-semibold text-blue-600 hover:underline">
               {PERSON.name}
             </Link>{" "}
-            (Senior Web Developer)
+            (Senior Web Developer · CEO &amp; Founder of Shahed IT)
             {publishedDate ? ` · Published ${publishedDate}` : ""}
             {updatedDate && updatedDate !== publishedDate ? ` · Updated ${updatedDate}` : ""}
           </span>
@@ -161,7 +160,7 @@ export default async function BlogPostPage({
           <Link href="/" className="text-blue-600 hover:underline">
             {PERSON.name}
           </Link>{" "}
-          — Senior Web Developer &amp; CEO, {PERSON.company}
+          — Senior Web Developer · CEO &amp; Founder of {PERSON.company}
         </p>
         <p className="text-sm text-slate-600 leading-relaxed">
           CEO &amp; Founder of {PERSON.company} in Rajshahi, Bangladesh. Read{" "}

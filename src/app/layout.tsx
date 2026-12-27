@@ -36,7 +36,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   alternates: {
-    canonical: `${SITE_ORIGIN}/`,
+    languages: {
+      "en-BD": "/",
+      "bn-BD": "/",
+      "x-default": "/",
+    },
   },
   other: {
     "geo.region": "BD",

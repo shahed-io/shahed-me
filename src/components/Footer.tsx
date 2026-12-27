@@ -31,13 +31,15 @@ const CAPABILITY_LINKS = [
   { href: "/services#ecommerce", label: "E-Commerce & Gateways" },
   { href: "/services#business-websites", label: "WordPress & Corporate Sites" },
   { href: "/services#backend-apis", label: "Backend APIs & Databases" },
-  { href: "/services#ui-ux-seo", label: "UI/UX & Technical SEO" },
+  { href: "/services#ui-ux", label: "UI/UX & Responsive Frontend" },
+  { href: "/services#seo-support", label: "Speed, Technical SEO & Support" },
 ];
 
 const SOCIAL_BADGES = [
   { label: "Facebook", href: SOCIAL_LINKS.facebook, icon: Facebook },
   { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, icon: Linkedin },
-  { label: "GitHub", href: SOCIAL_LINKS.github, icon: Github },
+  { label: "GitHub shahed-me", href: SOCIAL_LINKS.githubWork, icon: Github },
+  { label: "GitHub shahed-io", href: SOCIAL_LINKS.github, icon: Github },
   { label: "X / Twitter", href: SOCIAL_LINKS.x, icon: Twitter },
   { label: "Instagram", href: SOCIAL_LINKS.instagram, icon: Instagram },
   { label: "Threads", href: SOCIAL_LINKS.threads, icon: AtSign },
@@ -206,8 +208,16 @@ export default function Footer() {
             <span className="font-semibold text-blue-300">{PERSON.company}</span>. All rights
             reserved.
           </p>
-          <p>
-            <span className="font-medium text-amber-300">{PERSON.tagline}</span> · {PERSON.languages}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms
+            </Link>
+            <span>
+              <span className="font-medium text-amber-300">{PERSON.tagline}</span> · {PERSON.languages}
+            </span>
           </p>
         </div>
       </div>

@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { PERSON, SITE_ORIGIN, SOCIAL_LINKS } from "@/lib/identity";
 import { getWebPageJsonLd } from "@/lib/schema";
+import { pageAlternates } from "@/lib/seo";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -15,9 +16,7 @@ export const metadata: Metadata = {
   },
   description:
     "Contact & Email Md Shahed (ceo@shahed.com.bd, +880 1823-378888) — CEO & Founder of Shahed IT and Senior Web Developer in Rajshahi, Bangladesh for web apps, e-commerce & SEO.",
-  alternates: {
-    canonical: "/contact",
-  },
+  alternates: pageAlternates("/contact"),
   openGraph: {
     title: "Contact Md Shahed | Senior Web Developer in Bangladesh",
     description:
@@ -146,12 +145,20 @@ export default function ContactPage() {
                   LinkedIn <ArrowUpRight className="h-3 w-3" />
                 </a>
                 <a
+                  href={SOCIAL_LINKS.githubWork}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900"
+                >
+                  GitHub · shahed-me <ArrowUpRight className="h-3 w-3" />
+                </a>
+                <a
                   href={SOCIAL_LINKS.github}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900"
                 >
-                  GitHub <ArrowUpRight className="h-3 w-3" />
+                  GitHub · shahed-io <ArrowUpRight className="h-3 w-3" />
                 </a>
               </div>
             </div>
