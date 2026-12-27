@@ -7,6 +7,8 @@ import { getWebPageJsonLd } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ScrollReveal from "@/components/ScrollReveal";
+import RevealWords from "@/components/RevealWords";
 
 export const metadata: Metadata = {
   title: {
@@ -51,14 +53,21 @@ export default async function ProjectsPage() {
           { name: "Projects", path: "/projects" },
         ]}
       />
+      <ScrollReveal>
       <div>
         <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
           Portfolio &amp; Case Studies
         </span>
-        <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900">
-          Projects &amp; <span className="font-serif italic font-normal text-blue-600">Case Studies.</span>
-        </h1>
+        <RevealWords
+          className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900"
+          words={[
+            { text: "Projects", className: "text-blue-600" },
+            { text: "&" },
+            { text: "Case", className: "text-violet-600" },
+            { text: "Studies.", className: "font-serif italic font-normal text-emerald-600" },
+          ]}
+        />
         <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
           Selected web systems and platforms built by{" "}
           <Link href="/" className="font-semibold text-blue-600 hover:underline">
@@ -67,10 +76,12 @@ export default async function ProjectsPage() {
           — Senior Web Developer &amp; CEO, Shahed IT.
         </p>
       </div>
+      </ScrollReveal>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {projects.map((proj) => (
-          <Tilt3DCard key={proj.id} maxTilt={5} className="rounded-2xl h-full">
+        {projects.map((proj, idx) => (
+          <ScrollReveal key={proj.id} delay={idx * 80} className="h-full">
+          <Tilt3DCard maxTilt={5} className="rounded-2xl h-full">
             <article className="group h-full overflow-hidden rounded-2xl card-elevated flex flex-col transition-all">
               {proj.image_url && (
                 <div className="overflow-hidden border-b border-slate-100">
@@ -130,6 +141,7 @@ export default async function ProjectsPage() {
               </div>
             </article>
           </Tilt3DCard>
+          </ScrollReveal>
         ))}
       </div>
     </div>

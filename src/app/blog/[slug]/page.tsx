@@ -7,6 +7,7 @@ import { PERSON, SITE_ORIGIN } from "@/lib/identity";
 import { ORG_ID, PERSON_ID } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export async function generateStaticParams() {
   const { posts } = await getBlogPosts();
@@ -114,6 +115,7 @@ export default async function BlogPostPage({
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Journal
       </Link>
 
+      <ScrollReveal>
       <header className="space-y-4">
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
           <span className="inline-block rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-semibold uppercase tracking-wider text-indigo-700">
@@ -129,11 +131,12 @@ export default async function BlogPostPage({
             {updatedDate && updatedDate !== publishedDate ? ` · Updated ${updatedDate}` : ""}
           </span>
         </div>
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-slate-900">
-          {post.title}
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+          <span className="text-slate-900">{post.title}</span>
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{post.excerpt}</p>
       </header>
+      </ScrollReveal>
 
       {post.cover_image && (
         <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">

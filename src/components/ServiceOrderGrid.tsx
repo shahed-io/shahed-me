@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Check, Mail, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { API_BASE, parseApiResponse, Product } from "@/lib/api";
 import { SOCIAL_LINKS } from "@/lib/identity";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const CARD_THEMES = [
   {
@@ -91,9 +92,9 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
         {products.map((product, idx) => {
           const theme = CARD_THEMES[idx % CARD_THEMES.length];
           return (
+            <ScrollReveal key={product.id} delay={idx * 90} className="h-full">
             <div
-              key={product.id}
-              className="relative overflow-hidden flex flex-col justify-between rounded-2xl card-elevated p-6 transition-all"
+              className="relative overflow-hidden flex h-full flex-col justify-between rounded-2xl card-elevated p-6 transition-all"
             >
               <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.accentBar}`} />
               <div>
@@ -140,6 +141,7 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
                 Order Package
               </button>
             </div>
+            </ScrollReveal>
           );
         })}
       </div>

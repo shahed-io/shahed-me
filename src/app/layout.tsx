@@ -3,6 +3,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
+import ClickEffects from "@/components/ClickEffects";
+import ScrollProgress from "@/components/ScrollProgress";
+import DirectionalScrollbar from "@/components/DirectionalScrollbar";
 import JsonLd from "@/components/JsonLd";
 import { PERSON, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE } from "@/lib/identity";
 import { getGlobalJsonLd } from "@/lib/schema";
@@ -83,6 +86,9 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
         <JsonLd data={getGlobalJsonLd()} />
         <CustomCursor />
+        <ClickEffects />
+        <ScrollProgress />
+        <DirectionalScrollbar />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

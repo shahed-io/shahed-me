@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
+import BrandMark from "@/components/BrandMark";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const SOCIAL_BADGES = [
   { label: "Facebook", href: SOCIAL_LINKS.facebook, style: "hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700" },
@@ -16,6 +18,7 @@ export default function Footer() {
     <footer className="mt-24 border-t border-slate-200 bg-gradient-to-b from-slate-50/70 to-white">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-10 space-y-14">
         {/* Pre-Footer CTA Banner */}
+        <ScrollReveal>
         <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-10 shadow-xl shadow-slate-900/[0.04]">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500" />
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -26,10 +29,10 @@ export default function Footer() {
               </span>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Turn your idea into a{" "}
-                <span className="font-serif italic font-normal text-blue-600">
+                <span className="font-serif italic font-normal text-violet-600">
                   high-performing
                 </span>{" "}
-                web product.
+                <span className="text-emerald-600">web product.</span>
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Custom web apps, e-commerce stores, WordPress/corporate sites, backend APIs &amp;
@@ -57,15 +60,14 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Main Footer Columns */}
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 font-mono text-xs font-bold text-white shadow-sm">
-                MS
-              </span>
+              <BrandMark />
               <div>
                 <p className="font-heading text-lg font-bold tracking-tight text-slate-900">
                   <Link href="/" className="hover:text-blue-600 transition-colors">

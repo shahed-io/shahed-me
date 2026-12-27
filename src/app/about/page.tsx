@@ -5,6 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getProfilePageJsonLd, getWebPageJsonLd } from "@/lib/schema";
+import ScrollReveal from "@/components/ScrollReveal";
+import RevealWords from "@/components/RevealWords";
 
 export const metadata: Metadata = {
   title: {
@@ -74,7 +76,7 @@ export default function AboutPage() {
         ]}
       />
       <div className="grid gap-10 md:grid-cols-12 items-center">
-        <div className="md:col-span-5">
+        <ScrollReveal variant="left" className="md:col-span-5">
           <div className="rounded-3xl border border-slate-200 bg-white p-2.5 shadow-xl shadow-slate-900/5">
             <img
               src="/images/md-shahed-senior-web-developer-bangladesh.jpg"
@@ -85,18 +87,23 @@ export default function AboutPage() {
               className="aspect-[4/5] w-full rounded-2xl object-cover"
             />
           </div>
-        </div>
-        <div className="md:col-span-7 space-y-5">
+        </ScrollReveal>
+        <ScrollReveal variant="right" className="md:col-span-7 space-y-5">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
             Founder Biography · {PERSON.tagline}
           </span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
-            {PERSON.name}
-            <span className="text-blue-600">.</span>
-          </h1>
-          <p className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-indigo-700">
-            CEO &amp; Founder of Shahed IT · Senior Web Developer
+          <RevealWords
+            className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900"
+            words={[
+              { text: "Md", className: "text-blue-600" },
+              { text: "Shahed.", className: "text-violet-600" },
+            ]}
+          />
+          <p className="font-heading text-xl sm:text-2xl font-bold tracking-tight">
+            <span className="text-indigo-700">CEO &amp; Founder of Shahed IT</span>
+            <span className="text-slate-400"> · </span>
+            <span className="text-emerald-700">Senior Web Developer</span>
           </p>
           <p className="text-base leading-relaxed text-slate-600">{PERSON.bioShort}</p>
           <p className="text-base leading-relaxed text-slate-600">
@@ -141,21 +148,30 @@ export default function AboutPage() {
               GitHub <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       <section className="space-y-6 border-t border-slate-200 pt-12">
+        <ScrollReveal>
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
             Milestones
           </span>
-          <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-slate-900">
-            Journey Since 2019
-          </h2>
+          <RevealWords
+            as="h2"
+            className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-slate-900"
+            words={[
+              { text: "Journey", className: "text-blue-600" },
+              { text: "Since", className: "text-violet-600" },
+              { text: "2019", className: "text-emerald-600" },
+            ]}
+          />
         </div>
+        </ScrollReveal>
         <div className="space-y-4">
-          {MILESTONES.map((m) => (
-            <div key={m.year} className="rounded-2xl card-elevated p-6">
+          {MILESTONES.map((m, idx) => (
+            <ScrollReveal key={m.year} delay={idx * 80}>
+            <div className="rounded-2xl card-elevated p-6">
               <span
                 className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${m.badge}`}
               >
@@ -164,6 +180,7 @@ export default function AboutPage() {
               <h3 className="mt-3 font-heading text-lg font-bold text-slate-900">{m.title}</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{m.detail}</p>
             </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>

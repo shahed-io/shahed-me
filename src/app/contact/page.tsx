@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { PERSON, SITE_ORIGIN, SOCIAL_LINKS } from "@/lib/identity";
 import { getWebPageJsonLd } from "@/lib/schema";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: {
@@ -49,29 +50,35 @@ export default function ContactPage() {
           { name: "Contact", path: "/contact" },
         ]}
       />
+      <ScrollReveal>
       <div>
         <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
           <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
           Direct Inquiry
         </span>
         <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900">
-          Start a Project with{" "}
-          <Link href="/" className="font-serif italic font-normal text-blue-600 hover:underline">
+          <span className="text-blue-600">Start</span> a{" "}
+          <span className="text-violet-600">Project</span> with{" "}
+          <Link href="/" className="font-serif italic font-normal text-emerald-600 hover:underline">
             {PERSON.name}
           </Link>
-          <span className="font-serif italic font-normal text-blue-600">.</span>
+          <span className="font-serif italic font-normal text-amber-600">.</span>
         </h1>
-        <p className="mt-2 font-heading text-lg font-bold text-indigo-700">
-          Senior Web Developer · CEO &amp; Founder of Shahed IT
+        <p className="mt-2 font-heading text-lg font-bold">
+          <span className="text-indigo-700">Senior Web Developer</span>
+          <span className="text-slate-400"> · </span>
+          <span className="text-emerald-700">CEO &amp; Founder of Shahed IT</span>
         </p>
         <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
           Tell me about your website, e-commerce store, or custom web application idea — I reply
           within 24 hours with a clear plan and estimate. সরাসরি ইমেইল বা WhatsApp-এও যোগাযোগ করতে পারেন।
         </p>
       </div>
+      </ScrollReveal>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-4 space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 h-fit">
+        <ScrollReveal variant="left" className="lg:col-span-4">
+        <div className="space-y-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 h-fit">
           <h2 className="font-heading text-lg font-bold text-slate-900">Direct Channels</h2>
           <div className="space-y-4 font-mono text-xs">
             <div>
@@ -150,10 +157,11 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
-        <div className="lg:col-span-8">
+        <ScrollReveal variant="right" className="lg:col-span-8">
           <ContactForm />
-        </div>
+        </ScrollReveal>
       </div>
     </div>
   );

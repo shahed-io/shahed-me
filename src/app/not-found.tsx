@@ -20,7 +20,9 @@ export default function NotFound() {
       </div>
 
       <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
-        This page does not exist.
+        This <span className="text-blue-600">page</span> does{" "}
+        <span className="text-violet-600">not</span>{" "}
+        <span className="text-rose-600">exist.</span>
       </h1>
 
       <p className="mx-auto max-w-lg text-base text-slate-600 leading-relaxed">

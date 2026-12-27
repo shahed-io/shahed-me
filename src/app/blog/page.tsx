@@ -6,6 +6,8 @@ import { getWebPageJsonLd } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ScrollReveal from "@/components/ScrollReveal";
+import RevealWords from "@/components/RevealWords";
 
 export const metadata: Metadata = {
   title: {
@@ -56,15 +58,21 @@ export default async function BlogPage() {
           { name: "Journal", path: "/blog" },
         ]}
       />
+      <ScrollReveal>
       <div>
         <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-violet-600">
           <span className="h-1.5 w-1.5 rounded-full bg-violet-600" />
           Journal
         </span>
-        <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900">
-          Writing &amp;{" "}
-          <span className="font-serif italic font-normal text-violet-600">Field Notes.</span>
-        </h1>
+        <RevealWords
+          className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900"
+          words={[
+            { text: "Writing", className: "text-blue-600" },
+            { text: "&" },
+            { text: "Field", className: "text-violet-600" },
+            { text: "Notes.", className: "font-serif italic font-normal text-emerald-600" },
+          ]}
+        />
         <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
           Practical web engineering notes by{" "}
           <Link href="/" className="font-semibold text-blue-600 hover:underline">
@@ -73,11 +81,12 @@ export default async function BlogPage() {
           — Senior Web Developer &amp; CEO, Shahed IT (English ও বাংলা সারসংক্ষেপসহ)।
         </p>
       </div>
+      </ScrollReveal>
 
       <div className="space-y-6">
         {posts.map((post, idx) => (
+          <ScrollReveal key={post.id} delay={idx * 80}>
           <Link
-            key={post.id}
             href={`/blog/${post.slug}`}
             className="group block rounded-2xl card-elevated p-6 sm:p-7 transition-all"
           >
@@ -108,6 +117,7 @@ export default async function BlogPage() {
               {post.excerpt}
             </p>
           </Link>
+          </ScrollReveal>
         ))}
       </div>
     </div>

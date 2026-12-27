@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Code2, ShoppingCart, Globe, Server, Palette, SearchCheck } from "lucide-react";
 import Tilt3DCard from "./Tilt3DCard";
+import ScrollReveal from "./ScrollReveal";
+import RevealWords from "./RevealWords";
 
 const CAPABILITIES = [
   {
@@ -75,27 +77,39 @@ export default function CapabilitiesSection() {
   return (
     <section className="bg-slate-50/70 border-y border-slate-200/80">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+        <ScrollReveal>
         <div className="mb-12 max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
             Full-Spectrum Web Development
           </span>
-          <h2 className="mt-2.5 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-            Every Type of Web Project,{" "}
-            <span className="font-serif italic font-normal text-blue-600">Built Right.</span>
-          </h2>
+          <RevealWords
+            as="h2"
+            className="mt-2.5 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+            words={[
+              { text: "Every" },
+              { text: "Type", className: "text-blue-600" },
+              { text: "of" },
+              { text: "Web", className: "text-violet-600" },
+              { text: "Project,", className: "text-indigo-600" },
+              { text: "Built", className: "text-emerald-600" },
+              { text: "Right.", className: "font-serif italic font-normal text-amber-600" },
+            ]}
+          />
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
             From clean business websites and WordPress/Shopify stores to complex custom web
             applications, SaaS platforms, and backend APIs — I choose the right technology for your
             goals, budget, and timeline.
           </p>
         </div>
+        </ScrollReveal>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map((cap) => {
+          {CAPABILITIES.map((cap, idx) => {
             const Icon = cap.icon;
             return (
-              <Tilt3DCard key={cap.title} maxTilt={5} className="rounded-2xl h-full">
+              <ScrollReveal key={cap.title} delay={idx * 70} className="h-full">
+              <Tilt3DCard maxTilt={5} className="rounded-2xl h-full">
                 <Link
                   href={cap.href}
                   className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl card-elevated p-6 transition-all duration-200"
@@ -129,6 +143,7 @@ export default function CapabilitiesSection() {
                   </div>
                 </Link>
               </Tilt3DCard>
+              </ScrollReveal>
             );
           })}
         </div>

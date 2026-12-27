@@ -10,6 +10,8 @@ import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import ContactForm from "@/components/ContactForm";
 import CopyEmailButton from "@/components/CopyEmailButton";
 import Tilt3DCard from "@/components/Tilt3DCard";
+import ScrollReveal from "@/components/ScrollReveal";
+import RevealWords from "@/components/RevealWords";
 
 export const metadata: Metadata = {
   title: {
@@ -52,37 +54,56 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-6">
+            <ScrollReveal variant="fade">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-800">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Available for New Web Projects &amp; Technical Consulting</span>
             </div>
+            </ScrollReveal>
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight leading-[1.1] text-slate-900">
-              {PERSON.name}{" "}
-              <span className="font-serif italic font-normal text-blue-600">
-                — Senior
-              </span>{" "}
-              Web Developer in{" "}
-              <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600 bg-clip-text text-transparent">
-                Bangladesh.
-              </span>
-            </h1>
+            <RevealWords
+              className="font-heading text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight leading-[1.1] text-slate-900"
+              words={[
+                { text: PERSON.name },
+                { text: "—" },
+                { text: "Senior", className: "font-serif italic font-normal text-blue-600" },
+                { text: "Web", className: "text-indigo-600" },
+                { text: "Developer", className: "text-violet-600" },
+                { text: "in" },
+                { text: "Bangladesh.", className: "text-rainbow" },
+              ]}
+            />
 
-            <p className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-bold tracking-tight text-indigo-700 leading-snug">
-              CEO &amp; Founder of Shahed IT
+            <ScrollReveal delay={80}>
+            <p className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-bold tracking-tight leading-snug">
+              <span className="text-indigo-700">CEO</span>
+              <span className="text-slate-400"> &amp; </span>
+              <span className="text-violet-700">Founder</span>
+              <span className="text-slate-500"> of </span>
+              <span className="text-emerald-700">Shahed IT</span>
             </p>
+            </ScrollReveal>
 
+            <ScrollReveal delay={140}>
             <p className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-600">
               I&apos;m <strong className="text-slate-900 font-semibold">{PERSON.name}</strong>{" "}
-              (মোঃ শাহেদ), Senior Web Developer in Bangladesh and{" "}
+              (<span className="text-rose-600 font-semibold">মোঃ শাহেদ</span>),{" "}
+              <span className="text-blue-700 font-semibold">Senior Web Developer</span> in Bangladesh and{" "}
               <span className="text-indigo-700 font-semibold">CEO &amp; Founder of Shahed IT</span>.
-              Based in Rajshahi and serving clients in Dhaka, Chattogram, Sylhet, and across
+              Based in <span className="text-amber-700 font-semibold">Rajshahi</span> and serving clients in{" "}
+              <span className="text-emerald-700 font-semibold">Dhaka</span>,{" "}
+              <span className="text-violet-700 font-semibold">Chattogram</span>,{" "}
+              <span className="text-rose-700 font-semibold">Sylhet</span>, and across
               Bangladesh since{" "}
               <span className="text-amber-700 font-semibold">{PERSON.foundedYear}</span>, I&apos;ve
-              built custom web apps, SaaS platforms, e-commerce stores, WordPress &amp; corporate
-              websites, REST APIs, and technical SEO systems.
+              built <span className="text-blue-700 font-medium">custom web apps</span>,{" "}
+              <span className="text-indigo-700 font-medium">SaaS platforms</span>,{" "}
+              <span className="text-emerald-700 font-medium">e-commerce stores</span>, WordPress &amp; corporate
+              websites, REST APIs, and <span className="text-violet-700 font-medium">technical SEO</span> systems.
             </p>
+            </ScrollReveal>
 
+            <ScrollReveal delay={200}>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/contact"
@@ -108,9 +129,10 @@ export default async function HomePage() {
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
+            </ScrollReveal>
           </div>
 
-          <div className="lg:col-span-5">
+          <ScrollReveal variant="right" className="lg:col-span-5">
             <Tilt3DCard maxTilt={6} className="rounded-3xl">
               <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-3 shadow-xl shadow-slate-900/5">
                 <img
@@ -132,14 +154,15 @@ export default async function HomePage() {
                 </div>
               </div>
             </Tilt3DCard>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* CREDIBILITY STRIP (Multi-Color Accent Cards on Pure White) */}
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ScrollReveal delay={0}>
           <Link
             href="/about"
-            className="group rounded-2xl border border-blue-100 bg-blue-50/40 p-5 hover:border-blue-300 hover:bg-blue-50/70 transition-colors"
+            className="group block h-full rounded-2xl border border-blue-100 bg-blue-50/40 p-5 hover:border-blue-300 hover:bg-blue-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
               <Briefcase className="h-4 w-4" />
@@ -149,10 +172,12 @@ export default async function HomePage() {
             </p>
             <p className="mt-0.5 text-xs font-medium text-blue-700">2019 – Present (7+ Years) →</p>
           </Link>
+          </ScrollReveal>
 
+          <ScrollReveal delay={80}>
           <Link
             href="/services"
-            className="group rounded-2xl border border-violet-100 bg-violet-50/40 p-5 hover:border-violet-300 hover:bg-violet-50/70 transition-colors"
+            className="group block h-full rounded-2xl border border-violet-100 bg-violet-50/40 p-5 hover:border-violet-300 hover:bg-violet-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-700">
               <Layers className="h-4 w-4" />
@@ -164,10 +189,12 @@ export default async function HomePage() {
               Apps · E-Commerce · WordPress · SEO →
             </p>
           </Link>
+          </ScrollReveal>
 
+          <ScrollReveal delay={160}>
           <Link
             href="/contact"
-            className="group rounded-2xl border border-amber-100 bg-amber-50/40 p-5 hover:border-amber-300 hover:bg-amber-50/70 transition-colors"
+            className="group block h-full rounded-2xl border border-amber-100 bg-amber-50/40 p-5 hover:border-amber-300 hover:bg-amber-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
               <MapPin className="h-4 w-4" />
@@ -179,12 +206,14 @@ export default async function HomePage() {
               Serving Dhaka, Rajshahi &amp; All BD · {PERSON.languages} →
             </p>
           </Link>
+          </ScrollReveal>
 
+          <ScrollReveal delay={240}>
           <a
             href={SOCIAL_LINKS.facebook}
             target="_blank"
             rel="noreferrer"
-            className="group rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 hover:border-emerald-300 hover:bg-emerald-50/70 transition-colors"
+            className="group block h-full rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 hover:border-emerald-300 hover:bg-emerald-50/70 transition-colors"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
               <Users className="h-4 w-4" />
@@ -196,6 +225,7 @@ export default async function HomePage() {
               facebook.com/shahed.io ↗
             </p>
           </a>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -204,16 +234,23 @@ export default async function HomePage() {
 
       {/* SELECTED WORK */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+        <ScrollReveal>
         <div className="flex items-end justify-between gap-4 mb-10">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
               Selected Work
             </span>
-            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Systems Shipped to{" "}
-              <span className="font-serif italic font-normal text-emerald-600">Production.</span>
-            </h2>
+            <RevealWords
+              as="h2"
+              className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              words={[
+                { text: "Systems" },
+                { text: "Shipped", className: "text-blue-600" },
+                { text: "to" },
+                { text: "Production.", className: "font-serif italic font-normal text-emerald-600" },
+              ]}
+            />
           </div>
           <Link
             href="/projects"
@@ -222,10 +259,12 @@ export default async function HomePage() {
             All Projects →
           </Link>
         </div>
+        </ScrollReveal>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {projects.slice(0, 3).map((proj) => (
-            <Tilt3DCard key={proj.id} maxTilt={5} className="rounded-2xl h-full">
+          {projects.slice(0, 3).map((proj, idx) => (
+            <ScrollReveal key={proj.id} delay={idx * 90} className="h-full">
+            <Tilt3DCard maxTilt={5} className="rounded-2xl h-full">
               <article className="group h-full overflow-hidden rounded-2xl card-elevated flex flex-col transition-all">
                 {proj.image_url && (
                   <div className="overflow-hidden border-b border-slate-100">
@@ -278,6 +317,7 @@ export default async function HomePage() {
                 </div>
               </article>
             </Tilt3DCard>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -285,16 +325,24 @@ export default async function HomePage() {
       {/* SERVICES & PACKAGES */}
       <section className="bg-slate-50/70 border-y border-slate-200/80">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+          <ScrollReveal>
           <div className="mb-10">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
               Services &amp; Packages
             </span>
-            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Transparent Scope,{" "}
-              <span className="font-serif italic font-normal text-amber-600">Direct Execution.</span>
-            </h2>
+            <RevealWords
+              as="h2"
+              className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              words={[
+                { text: "Transparent", className: "text-blue-600" },
+                { text: "Scope," },
+                { text: "Direct", className: "text-violet-600" },
+                { text: "Execution.", className: "font-serif italic font-normal text-amber-600" },
+              ]}
+            />
           </div>
+          </ScrollReveal>
           <ServiceOrderGrid products={products} />
         </div>
       </section>
@@ -302,7 +350,7 @@ export default async function HomePage() {
       {/* HUMAN STORY & NORTH BENGAL ROOTS */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
         <div className="grid gap-10 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-5">
+          <ScrollReveal variant="left" className="lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-lg shadow-slate-900/5">
               <img
                 src="/images/about-portrait.jpg"
@@ -314,17 +362,24 @@ export default async function HomePage() {
                 className="aspect-[4/3] w-full rounded-xl object-cover"
               />
             </div>
-          </div>
-          <div className="lg:col-span-7 space-y-4">
+          </ScrollReveal>
+          <ScrollReveal variant="right" className="lg:col-span-7 space-y-4">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-rose-600">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
               Beyond the Screen
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Rooted in{" "}
-              <span className="text-amber-600">Rajshahi</span> &amp;{" "}
-              <span className="text-emerald-700">North Bengal</span>
-            </h2>
+            <RevealWords
+              as="h2"
+              className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              words={[
+                { text: "Rooted" },
+                { text: "in" },
+                { text: "Rajshahi", className: "text-amber-600" },
+                { text: "&" },
+                { text: "North", className: "text-emerald-700" },
+                { text: "Bengal", className: "text-blue-600" },
+              ]}
+            />
             <p className="text-base leading-relaxed text-slate-600">{PERSON.humanStory}</p>
             <p className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm leading-relaxed text-slate-700">
               <strong className="font-semibold text-slate-900">বাংলা পরিচিতি:</strong>{" "}
@@ -336,7 +391,7 @@ export default async function HomePage() {
             >
               Read full founder story <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -349,10 +404,18 @@ export default async function HomePage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-violet-600" />
                 Journal
               </span>
-              <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-slate-900">
-                Notes on Web Engineering &amp;{" "}
-                <span className="font-serif italic font-normal text-violet-600">Growth.</span>
-              </h2>
+              <RevealWords
+              as="h2"
+              className="mt-2 font-heading text-3xl font-bold tracking-tight text-slate-900"
+              words={[
+                { text: "Notes" },
+                { text: "on" },
+                { text: "Web", className: "text-blue-600" },
+                { text: "Engineering", className: "text-indigo-600" },
+                { text: "&" },
+                { text: "Growth.", className: "font-serif italic font-normal text-violet-600" },
+              ]}
+            />
             </div>
             <Link href="/blog" className="text-sm font-semibold text-blue-600 hover:underline">
               All Articles →
@@ -361,10 +424,10 @@ export default async function HomePage() {
 
           <div className="grid gap-6 md:grid-cols-3">
             {posts.slice(0, 3).map((post, idx) => (
+              <ScrollReveal key={post.id} delay={idx * 90}>
               <Link
-                key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group rounded-2xl card-elevated p-6 transition-all"
+                className="group block h-full rounded-2xl card-elevated p-6 transition-all"
               >
                 <span
                   className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${
@@ -390,6 +453,7 @@ export default async function HomePage() {
                     : ""}
                 </p>
               </Link>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -403,10 +467,18 @@ export default async function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
               Start a Project
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              Let&apos;s build your next{" "}
-              <span className="font-serif italic font-normal text-blue-600">web product.</span>
-            </h2>
+            <RevealWords
+              as="h2"
+              className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              words={[
+                { text: "Let's" },
+                { text: "build" },
+                { text: "your" },
+                { text: "next", className: "text-violet-600" },
+                { text: "web", className: "text-blue-600" },
+                { text: "product.", className: "font-serif italic font-normal text-emerald-600" },
+              ]}
+            />
             <p className="text-sm leading-relaxed text-slate-600">
               Share your project goals, timeline, and ideas — whether you need a custom web app,
               an e-commerce store, a WordPress/business site, or technical SEO. Prefer direct chat?
@@ -461,9 +533,15 @@ export default async function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
               Identity &amp; Coverage · পরিচয় ও সেবা
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              Frequently Asked Questions
-            </h2>
+            <RevealWords
+              as="h2"
+              className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
+              words={[
+                { text: "Frequently", className: "text-blue-600" },
+                { text: "Asked", className: "text-violet-600" },
+                { text: "Questions", className: "text-emerald-600" },
+              ]}
+            />
           </div>
 
           <div className="space-y-3">
