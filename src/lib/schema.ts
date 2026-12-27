@@ -154,6 +154,7 @@ export function getBreadcrumbJsonLd(items: Array<{ name: string; path: string }>
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    name: items.map((item) => item.name).join(" › "),
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
