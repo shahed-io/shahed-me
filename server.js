@@ -55,10 +55,34 @@ async function main() {
   await nextApp.prepare();
 
   app.use((req, res, nextMiddleware) => {
+    const rawHost = String(req.headers.host || "").toLowerCase();
+    if (rawHost.startsWith("www.")) {
+      const targetHost = rawHost.slice(4);
+      const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
+      res.redirect(301, `${proto}://${targetHost}${req.originalUrl}`);
+      return;
+    }
+
+    // Security & language signals for public HTML/assets
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+
     const rawPath = req.path || "/";
     const cleanPath = rawPath.replace(/\/+$/, "") || "/";
     const queryIndex = req.originalUrl.indexOf("?");
     const queryString = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
+
+    // Long-lived caching for static images & icons to speed up repeat loads on BD mobile networks
+    if (
+      rawPath.startsWith("/images/") ||
+      rawPath === "/favicon.ico" ||
+      rawPath === "/icon-192.png" ||
+      rawPath === "/icon-512.png" ||
+      rawPath === "/apple-touch-icon.png" ||
+      rawPath === "/og-image.jpg"
+    ) {
+      res.setHeader("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
+    }
 
     // 1. Enforce canonical non-trailing-slash URLs for subpaths in a single 301 hop
     if (

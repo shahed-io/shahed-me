@@ -12,7 +12,7 @@ export function getGlobalJsonLd() {
         "@type": "Person",
         "@id": PERSON_ID,
         name: PERSON.name,
-        alternateName: ["মোঃ শাহেদ", "MD Shahed", "Shahed"],
+        alternateName: ["Md. Shahed", "MD Shahed", "Shahed", "Shahed Md", "মোঃ শাহেদ", "শাহেদ"],
         url: SITE_ORIGIN,
         image: `${SITE_ORIGIN}/images/md-shahed-senior-web-developer-bangladesh.jpg`,
         jobTitle: "Senior Web Developer",
@@ -30,6 +30,7 @@ export function getGlobalJsonLd() {
           addressRegion: "Rajshahi",
           addressCountry: "BD",
         },
+        knowsLanguage: ["en", "bn"],
         knowsAbout: [
           "Web Development",
           "Software Development",
@@ -57,6 +58,18 @@ export function getGlobalJsonLd() {
         logo: `${SITE_ORIGIN}/icon-512.png`,
         foundingDate: String(PERSON.foundedYear),
         founder: { "@id": PERSON_ID },
+        areaServed: {
+          "@type": "Country",
+          name: "Bangladesh",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+8801823378888",
+          email: SOCIAL_LINKS.emailRaw,
+          contactType: "customer service",
+          areaServed: "BD",
+          availableLanguage: ["English", "Bengali"],
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Rajshahi",
@@ -71,7 +84,7 @@ export function getGlobalJsonLd() {
         url: SITE_ORIGIN,
         name: SITE_TITLE,
         publisher: { "@id": PERSON_ID },
-        inLanguage: "en-US",
+        inLanguage: ["en-US", "bn-BD"],
       },
     ],
   };
@@ -84,6 +97,44 @@ export function getProfilePageJsonLd(pageUrl: string) {
     url: pageUrl,
     mainEntity: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
+  };
+}
+
+export function getFaqJsonLd(items: Array<{ question: string; answer: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function getServicesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: `${PERSON.company} — ${PERSON.name}`,
+    url: `${SITE_ORIGIN}/services`,
+    image: `${SITE_ORIGIN}/images/md-shahed-senior-web-developer-bangladesh.jpg`,
+    telephone: "+8801823378888",
+    email: SOCIAL_LINKS.emailRaw,
+    founder: { "@id": PERSON_ID },
+    areaServed: {
+      "@type": "Country",
+      name: "Bangladesh",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Rajshahi",
+      addressRegion: "Rajshahi",
+      addressCountry: "BD",
+    },
   };
 }
 

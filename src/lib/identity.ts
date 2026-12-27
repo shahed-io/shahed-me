@@ -20,7 +20,7 @@ export const PERSON = {
   education:
     "Chapainawabganj Govt. Polytechnic Institute (CNPI) — Computer Science & Engineering (CSE)",
   bioShort:
-    "Md Shahed is a Senior Web Developer in Bangladesh and CEO & Founder of Shahed IT (established in 2019 in Rajshahi). He builds custom web applications, SaaS platforms, e-commerce stores, WordPress & corporate websites, REST APIs, and technical SEO systems.",
+    "Md Shahed (মোঃ শাহেদ) is a Senior Web Developer in Bangladesh and CEO & Founder of Shahed IT (established in 2019 in Rajshahi). Serving clients in Dhaka, Rajshahi, Chattogram, Sylhet, and across Bangladesh, he builds custom web apps, SaaS platforms, e-commerce stores, WordPress websites, REST APIs, and technical SEO systems.",
   bioBn:
     "মোঃ শাহেদ (Md Shahed) বাংলাদেশের রাজশাহীর একজন Senior Web Developer ও ওয়েব ডেভেলপার এবং Shahed IT (প্রতিষ্ঠিত ২০১৯)-এর CEO & Founder। রাজশাহী ও বাংলাদেশজুড়ে ক্লায়েন্টদের পাশাপাশি আন্তর্জাতিক প্রজেক্টে কাস্টম ওয়েব অ্যাপ্লিকেশন, ই-কমার্স স্টোর, WordPress ওয়েবসাইট, REST API এবং টেকনিক্যাল SEO নিয়ে কাজ করছেন।",
   humanStory:
@@ -41,6 +41,29 @@ export const SOCIAL_LINKS = {
   threads: "https://www.threads.com/@shahed.com.bd",
   github: "https://github.com/shahed-io",
 };
+
+export const IDENTITY_FAQS = [
+  {
+    question: "Who is Md Shahed (মোঃ শাহেদ)?",
+    answer:
+      "Md Shahed (also written as Md. Shahed, MD Shahed, Shahed, মোঃ শাহেদ, or শাহেদ) is a Senior Web Developer in Bangladesh and the CEO & Founder of Shahed IT, established in 2019 in Rajshahi, Bangladesh.",
+  },
+  {
+    question: "Does Md Shahed work with clients in Dhaka and across all of Bangladesh?",
+    answer:
+      "Yes. While based in Rajshahi, Md Shahed and Shahed IT work directly with businesses, startups, and e-commerce brands in Dhaka, Rajshahi, Chattogram, Sylhet, Khulna, Rangpur, and across Bangladesh, as well as international remote teams.",
+  },
+  {
+    question: "What web development services does Shahed IT provide in Bangladesh?",
+    answer:
+      "Shahed IT provides custom Next.js and React web applications, SaaS dashboards, mobile-first e-commerce stores (with bKash, Nagad, SSLCommerz, and Stripe), WordPress and corporate websites, Node.js/PostgreSQL APIs, and technical SEO.",
+  },
+  {
+    question: "What is the official website and contact channel for Md Shahed?",
+    answer:
+      "The official website is https://shahed.com.bd/. Direct inquiries can be sent to ceo@shahed.com.bd or via WhatsApp at +880 1823-378888, with verified profiles on Facebook (facebook.com/shahed.io), GitHub (github.com/shahed-io), and LinkedIn.",
+  },
+];
 
 export const FALLBACK_PROJECTS = [
   {

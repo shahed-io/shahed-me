@@ -20,8 +20,24 @@ export const metadata: Metadata = {
     template: `%s | ${PERSON.name}`,
   },
   description: SITE_DESCRIPTION,
+  authors: [{ name: PERSON.name, url: SITE_ORIGIN }],
+  creator: PERSON.name,
+  publisher: PERSON.company,
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   alternates: {
     canonical: `${SITE_ORIGIN}/`,
+  },
+  other: {
+    "geo.region": "BD",
+    "geo.placename": "Bangladesh",
   },
   openGraph: {
     title: SITE_TITLE,
@@ -29,6 +45,7 @@ export const metadata: Metadata = {
     url: SITE_ORIGIN,
     siteName: "Md Shahed",
     locale: "en_US",
+    alternateLocale: ["bn_BD"],
     type: "website",
     images: [
       {

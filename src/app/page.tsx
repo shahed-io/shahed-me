@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin, Briefcase, Users, Layers } from "lucide-react";
-import { PERSON, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE, SOCIAL_LINKS } from "@/lib/identity";
+import { IDENTITY_FAQS, PERSON, SITE_DESCRIPTION, SITE_ORIGIN, SITE_TITLE, SOCIAL_LINKS } from "@/lib/identity";
 import { getBlogPosts, getProducts, getProjects } from "@/lib/api";
-import { getProfilePageJsonLd } from "@/lib/schema";
+import { getFaqJsonLd, getProfilePageJsonLd } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
@@ -46,6 +46,7 @@ export default async function HomePage() {
   return (
     <div className="bg-white">
       <JsonLd data={getProfilePageJsonLd(SITE_ORIGIN)} />
+      <JsonLd data={getFaqJsonLd(IDENTITY_FAQS)} />
       {/* HERO */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -73,8 +74,9 @@ export default async function HomePage() {
             <p className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-600">
               I&apos;m <strong className="text-slate-900 font-semibold">{PERSON.name}</strong>{" "}
               (মোঃ শাহেদ), Senior Web Developer in Bangladesh and{" "}
-              <span className="text-indigo-700 font-semibold">CEO &amp; Founder of Shahed IT</span>{" "}
-              in Rajshahi. Since{" "}
+              <span className="text-indigo-700 font-semibold">CEO &amp; Founder of Shahed IT</span>.
+              Based in Rajshahi and serving clients in Dhaka, Chattogram, Sylhet, and across
+              Bangladesh since{" "}
               <span className="text-amber-700 font-semibold">{PERSON.foundedYear}</span>, I&apos;ve
               built custom web apps, SaaS platforms, e-commerce stores, WordPress &amp; corporate
               websites, REST APIs, and technical SEO systems.
@@ -164,7 +166,7 @@ export default async function HomePage() {
               {PERSON.location}
             </p>
             <p className="mt-0.5 text-xs font-medium text-amber-800">
-              Remote Worldwide · {PERSON.languages}
+              Serving Dhaka, Rajshahi &amp; All BD · {PERSON.languages}
             </p>
           </div>
 
@@ -414,6 +416,36 @@ export default async function HomePage() {
           </div>
           <div className="lg:col-span-7">
             <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      {/* IDENTITY & BANGLADESH FAQ */}
+      <section className="border-t border-slate-200/80 bg-slate-50/70">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 space-y-6">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
+              Identity &amp; Coverage · পরিচয় ও সেবা
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {IDENTITY_FAQS.map((item) => (
+              <details
+                key={item.question}
+                open
+                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-heading text-base font-bold text-slate-900 flex items-center justify-between gap-4">
+                  <span>{item.question}</span>
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

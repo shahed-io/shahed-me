@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProducts } from "@/lib/api";
+import { getServicesJsonLd } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -32,6 +34,7 @@ export default async function ServicesPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-12">
+      <JsonLd data={getServicesJsonLd()} />
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },

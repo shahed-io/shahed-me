@@ -96,8 +96,10 @@ export default function AboutPage() {
             <Link href="/" className="font-semibold text-blue-600 hover:underline">
               Md Shahed
             </Link>{" "}
-            focuses on clean system architecture, reliable PostgreSQL &amp; Node.js APIs, fast
-            Next.js interfaces, and crawl-clean technical SEO rather than bloated templates.
+            (also written as Md. Shahed or শাহেদ) partners with businesses across Dhaka, Rajshahi,
+            Chattogram, Sylhet, and worldwide — focusing on clean system architecture, reliable
+            PostgreSQL &amp; Node.js APIs, fast Next.js interfaces, and crawl-clean technical SEO
+            rather than bloated templates.
           </p>
           <p className="text-base leading-relaxed text-slate-600">{PERSON.humanStory}</p>
           <p className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm leading-relaxed text-slate-700">
