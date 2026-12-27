@@ -55,16 +55,16 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80">
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5 group" aria-label="Md Shahed home">
-          <span className="transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+          <span className="shrink-0 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
             <BrandMark showStatus />
           </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate font-heading text-[15px] font-bold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors">
+          <span className="min-w-0">
+            <span className="block truncate font-heading text-[16px] font-bold leading-none tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
               Md Shahed
             </span>
-            <span className="block truncate text-[11px] font-semibold text-slate-500 sm:font-mono sm:text-[10px] sm:uppercase sm:tracking-widest">
+            <span className="brand-lockup-sub mt-1.5 flex items-center gap-1.5">
               <span className="text-blue-600">Web Developer</span>
-              <span className="text-slate-400"> · </span>
+              <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
               <span className="text-violet-600">Shahed IT</span>
             </span>
           </span>

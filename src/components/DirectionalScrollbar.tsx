@@ -56,7 +56,7 @@ export default function DirectionalScrollbar() {
           setDirection("idle");
           document.documentElement.dataset.scrollDir = "idle";
         }
-      }, 780);
+      }, 1600);
     };
 
     const sync = (fromScroll: boolean) => {
@@ -136,9 +136,7 @@ export default function DirectionalScrollbar() {
       aria-hidden="true"
     >
       <div className="site-scrollbar-track">
-        <button
-          type="button"
-          tabIndex={-1}
+        <div
           className="site-scrollbar-thumb"
           style={{
             height: `${thumb.height}px`,
@@ -150,9 +148,7 @@ export default function DirectionalScrollbar() {
             dragOffset.current = event.clientY - thumb.top;
             document.body.classList.add("is-scrollbar-dragging");
             setActive(true);
-            (event.currentTarget as HTMLButtonElement).setPointerCapture(
-              event.pointerId
-            );
+            event.currentTarget.setPointerCapture(event.pointerId);
           }}
         />
       </div>
