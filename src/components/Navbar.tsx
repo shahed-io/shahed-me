@@ -54,15 +54,10 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80">
-      <div className="page-shell flex h-[68px] items-center justify-between gap-3 sm:h-[72px]">
+      <div className="page-shell flex h-[72px] items-center justify-between gap-3 sm:h-[76px]">
         <Link href="/" className="brand-lockup group" aria-label="Md Shahed home">
-          <span className="shrink-0 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
-            <BrandMark showStatus />
-          </span>
-          <span className="brand-lockup-name">
-            Md Shahed
-            <span className="brand-lockup-rule" aria-hidden="true" />
-          </span>
+          <BrandMark />
+          <span className="brand-lockup-name">Md Shahed</span>
         </Link>
 
         <nav
@@ -108,7 +103,7 @@ export default function Navbar() {
         inert={!open}
         aria-hidden={!open}
         className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
-          open ? "max-h-[calc(100dvh-68px)] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
+          open ? "max-h-[calc(100dvh-72px)] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
         <div className="border-t border-slate-200 bg-white px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 shadow-xl">

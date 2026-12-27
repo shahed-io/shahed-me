@@ -85,19 +85,15 @@ export default function Footer() {
 
         <div className="footer-grid">
           <div className="footer-brand">
-            <div className="flex items-center gap-3">
-              <BrandMark />
-              <div className="min-w-0">
-                <p className="font-heading text-xl font-bold tracking-tight text-slate-900">
-                  <Link href="/" className="hover:text-blue-700 transition-colors">
-                    {PERSON.name}
-                  </Link>
-                </p>
-                <p className="mt-1 text-[12px] font-medium text-emerald-700">
+            <Link href="/" className="brand-lockup brand-lockup-footer group" aria-label="Md Shahed home">
+              <BrandMark size="lg" />
+              <span className="brand-lockup-copy">
+                <span className="brand-lockup-name">{PERSON.name}</span>
+                <span className="brand-lockup-meta">
                   {PERSON.company} · Est. {PERSON.foundedYear} · {PERSON.followers} Followers
-                </p>
-              </div>
-            </div>
+                </span>
+              </span>
+            </Link>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-600">
               <span className="font-semibold text-indigo-700">{PERSON.role}</span>. Building fast,
