@@ -38,6 +38,7 @@ body {
   background-color: #ffffff;
   color: #0f172a;
   overflow-x: clip;
+  min-width: 0;
   -webkit-tap-highlight-color: transparent;
   background-image:
     radial-gradient(ellipse 65% 40% at 12% -8%, rgba(37, 99, 235, 0.10), transparent 60%),
@@ -162,6 +163,44 @@ button {
   cursor: pointer;
 }
 
+img,
+video {
+  max-width: 100%;
+}
+
+main {
+  min-width: 0;
+  width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
 .brand-lockup-sub {
   font-family: var(--font-body), Inter, system-ui, sans-serif;
   font-size: 11px;
@@ -169,6 +208,232 @@ button {
   letter-spacing: 0.01em;
   line-height: 1;
   text-transform: none;
+}
+
+.site-footer {
+  position: relative;
+  margin-top: 5rem;
+  overflow: hidden;
+  color: #e2e8f0;
+  background:
+    radial-gradient(ellipse 52% 42% at 8% -8%, rgba(37, 99, 235, 0.28), transparent 58%),
+    radial-gradient(ellipse 42% 36% at 94% 4%, rgba(124, 58, 237, 0.22), transparent 54%),
+    radial-gradient(ellipse 38% 30% at 72% 108%, rgba(16, 185, 129, 0.14), transparent 52%),
+    linear-gradient(180deg, #0c1830 0%, #07111f 100%);
+}
+
+.site-footer-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 78%);
+}
+
+.footer-cta,
+.footer-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
+    rgba(8, 18, 36, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 40px -24px rgba(0, 0, 0, 0.85),
+    0 2px 0 rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.footer-cta {
+  border-radius: 28px;
+  padding: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .footer-cta {
+    padding: 2.5rem;
+  }
+}
+
+.footer-cta-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+}
+
+.footer-cta-primary,
+.footer-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  padding: 0.75rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.footer-cta-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #3b82f6, #4f46e5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 22px -12px rgba(37, 99, 235, 0.9);
+}
+
+.footer-cta-secondary {
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.footer-cta-primary:hover,
+.footer-cta-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.footer-panel {
+  border-radius: 22px;
+  padding: 1.25rem 1.2rem 1.3rem;
+}
+
+.footer-panel-title {
+  font-family: var(--font-heading), "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.footer-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.footer-nav-link:hover,
+.footer-nav-link:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translate3d(3px, -1px, 0);
+}
+
+.footer-nav-link:hover svg,
+.footer-nav-link:focus-visible svg {
+  opacity: 1;
+}
+
+.footer-social {
+  display: inline-flex;
+  height: 42px;
+  width: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 18px -12px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.footer-social:hover,
+.footer-social:focus-visible {
+  color: #fff;
+  border-color: rgba(147, 197, 253, 0.45);
+  transform: translateY(-3px) rotateX(10deg);
+}
+
+.footer-contact-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border-radius: 12px;
+  padding: 0.45rem 0.35rem;
+  font-size: 0.8rem;
+  transition: background 180ms ease;
+}
+
+a.footer-contact-link:hover,
+a.footer-contact-link:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.footer-contact-icon {
+  display: inline-flex;
+  height: 28px;
+  width: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.footer-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.35rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .footer-legal {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-cta-primary,
+  .footer-cta-secondary,
+  .footer-nav-link,
+  .footer-social {
+    transition: none;
+  }
+
+  .footer-cta-primary:hover,
+  .footer-cta-secondary:hover,
+  .footer-nav-link:hover,
+  .footer-social:hover {
+    transform: none;
+  }
 }
 
 .card-elevated {
@@ -204,6 +469,13 @@ button {
 
 .reveal-right {
   transform: translate3d(22px, 0, 0);
+}
+
+@media (max-width: 1023px) {
+  .reveal-left,
+  .reveal-right {
+    transform: translate3d(0, 18px, 0);
+  }
 }
 
 .reveal-scale {

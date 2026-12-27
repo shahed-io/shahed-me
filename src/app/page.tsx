@@ -51,18 +51,18 @@ export default async function HomePage() {
       <JsonLd data={getProfilePageJsonLd(SITE_ORIGIN)} />
       <JsonLd data={getFaqJsonLd(IDENTITY_FAQS)} />
       {/* HERO */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <section className="page-shell pt-14 pb-20 sm:pt-20 sm:pb-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-6">
             <ScrollReveal variant="fade">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-800">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="inline-flex max-w-full items-start gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1.5 font-mono text-[11px] font-medium leading-snug text-emerald-800 sm:items-center sm:text-xs">
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse sm:mt-0" />
               <span>Available for New Web Projects &amp; Technical Consulting</span>
             </div>
             </ScrollReveal>
 
             <RevealWords
-              className="font-heading text-4xl sm:text-5xl lg:text-[3.3rem] font-bold tracking-tight leading-[1.1] text-slate-900"
+              className="font-heading text-[clamp(1.85rem,5.8vw,3.3rem)] font-bold tracking-tight leading-[1.12] text-slate-900"
               words={[
                 { text: PERSON.name },
                 { text: "—" },
@@ -75,7 +75,7 @@ export default async function HomePage() {
             />
 
             <ScrollReveal delay={80}>
-            <p className="font-heading text-xl sm:text-2xl lg:text-[1.75rem] font-bold tracking-tight leading-snug">
+            <p className="font-heading text-[clamp(1.15rem,3.4vw,1.75rem)] font-bold tracking-tight leading-snug">
               <span className="text-indigo-700">CEO</span>
               <span className="text-slate-400"> &amp; </span>
               <span className="text-violet-700">Founder</span>
@@ -144,8 +144,8 @@ export default async function HomePage() {
                   decoding="async"
                   className="aspect-[4/5] w-full rounded-2xl object-cover"
                 />
-                <div className="mt-3 flex items-center justify-between px-2.5 py-1 font-mono text-xs">
-                  <span className="font-medium text-slate-700">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2.5 py-1 font-mono text-xs">
+                  <span className="min-w-0 font-medium text-slate-700">
                     {PERSON.name} · <span className="text-amber-600">{PERSON.tagline}</span>
                   </span>
                   <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
@@ -233,9 +233,9 @@ export default async function HomePage() {
       <CapabilitiesSection />
 
       {/* SELECTED WORK */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+      <section className="page-shell py-20">
         <ScrollReveal>
-        <div className="flex items-end justify-between gap-4 mb-10">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
@@ -243,7 +243,7 @@ export default async function HomePage() {
             </span>
             <RevealWords
               as="h2"
-              className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              className="mt-2 font-heading text-[clamp(1.6rem,4.2vw,2.25rem)] font-bold tracking-tight text-slate-900"
               words={[
                 { text: "Systems" },
                 { text: "Shipped", className: "text-blue-600" },
@@ -324,7 +324,7 @@ export default async function HomePage() {
 
       {/* SERVICES & PACKAGES */}
       <section className="bg-slate-50/70 border-y border-slate-200/80">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+        <div className="page-shell py-20">
           <ScrollReveal>
           <div className="mb-10">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-amber-600">
@@ -333,7 +333,7 @@ export default async function HomePage() {
             </span>
             <RevealWords
               as="h2"
-              className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              className="mt-2 font-heading text-[clamp(1.6rem,4.2vw,2.25rem)] font-bold tracking-tight text-slate-900"
               words={[
                 { text: "Transparent", className: "text-blue-600" },
                 { text: "Scope," },
@@ -348,7 +348,7 @@ export default async function HomePage() {
       </section>
 
       {/* HUMAN STORY & NORTH BENGAL ROOTS */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+      <section className="page-shell py-20">
         <div className="grid gap-10 lg:grid-cols-12 items-center">
           <ScrollReveal variant="left" className="lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-lg shadow-slate-900/5">
@@ -370,7 +370,7 @@ export default async function HomePage() {
             </span>
             <RevealWords
               as="h2"
-              className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              className="font-heading text-[clamp(1.6rem,4.2vw,2.25rem)] font-bold tracking-tight text-slate-900"
               words={[
                 { text: "Rooted" },
                 { text: "in" },
@@ -397,7 +397,7 @@ export default async function HomePage() {
 
       {/* JOURNAL PREVIEW */}
       <section className="bg-slate-50/70 border-y border-slate-200/80">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+        <div className="page-shell py-20">
           <div className="flex items-end justify-between mb-10">
             <div>
               <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-violet-600">
@@ -460,7 +460,7 @@ export default async function HomePage() {
       </section>
 
       {/* DIRECT CONTACT */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+      <section className="page-shell py-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
@@ -469,7 +469,7 @@ export default async function HomePage() {
             </span>
             <RevealWords
               as="h2"
-              className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+              className="font-heading text-[clamp(1.6rem,4.2vw,2.25rem)] font-bold tracking-tight text-slate-900"
               words={[
                 { text: "Let's" },
                 { text: "build" },
@@ -527,7 +527,7 @@ export default async function HomePage() {
 
       {/* IDENTITY & BANGLADESH FAQ */}
       <section className="border-t border-slate-200/80 bg-slate-50/70">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 py-16 space-y-6">
+        <div className="mx-auto w-full max-w-4xl px-4 py-16 space-y-6 sm:px-6">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />

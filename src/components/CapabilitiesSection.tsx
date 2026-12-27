@@ -76,7 +76,7 @@ const CAPABILITIES = [
 export default function CapabilitiesSection() {
   return (
     <section className="bg-slate-50/70 border-y border-slate-200/80">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20">
+      <div className="page-shell py-20">
         <ScrollReveal>
         <div className="mb-12 max-w-2xl">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600">
@@ -85,7 +85,7 @@ export default function CapabilitiesSection() {
           </span>
           <RevealWords
             as="h2"
-            className="mt-2.5 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-slate-900"
+            className="mt-2.5 font-heading text-[clamp(1.6rem,4.2vw,2.25rem)] font-bold tracking-tight text-slate-900"
             words={[
               { text: "Every" },
               { text: "Type", className: "text-blue-600" },

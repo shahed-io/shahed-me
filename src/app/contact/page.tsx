@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
+    <div className="mx-auto w-full max-w-5xl px-4 py-16 space-y-10 sm:px-6">
       <JsonLd
         data={getWebPageJsonLd({
           type: "ContactPage",
@@ -56,7 +56,7 @@ export default function ContactPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
           Direct Inquiry
         </span>
-        <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 font-heading text-[clamp(1.75rem,4.8vw,2.5rem)] font-bold tracking-tight text-slate-900">
           <span className="text-blue-600">Start</span> a{" "}
           <span className="text-violet-600">Project</span> with{" "}
           <Link href="/" className="font-serif italic font-normal text-emerald-600 hover:underline">
@@ -64,7 +64,7 @@ export default function ContactPage() {
           </Link>
           <span className="font-serif italic font-normal text-amber-600">.</span>
         </h1>
-        <p className="mt-2 font-heading text-lg font-bold">
+        <p className="mt-2 font-heading text-[clamp(1rem,2.8vw,1.125rem)] font-bold leading-snug">
           <span className="text-indigo-700">Senior Web Developer</span>
           <span className="text-slate-400"> · </span>
           <span className="text-emerald-700">CEO &amp; Founder of Shahed IT</span>

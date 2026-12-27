@@ -53,13 +53,14 @@ export default function RevealWords({
       className={`${className} ${ready ? (visible ? "words-visible" : "words-pending") : ""}`}
     >
       {words.map((word, index) => (
-        <span
-          key={`${word.text}-${index}`}
-          className={`reveal-word ${word.className || ""}`}
-          style={{ transitionDelay: `${index * 55}ms` }}
-        >
-          {word.text}
-          {index < words.length - 1 ? "\u00A0" : ""}
+        <span key={`${word.text}-${index}`}>
+          <span
+            className={`reveal-word ${word.className || ""}`}
+            style={{ transitionDelay: `${index * 55}ms` }}
+          >
+            {word.text}
+          </span>
+          {index < words.length - 1 ? " " : ""}
         </span>
       ))}
     </Tag>

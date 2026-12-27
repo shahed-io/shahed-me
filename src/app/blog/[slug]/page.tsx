@@ -98,7 +98,7 @@ export default async function BlogPostPage({
   };
 
   return (
-    <article className="mx-auto max-w-3xl px-4 sm:px-6 py-16 space-y-8">
+    <article className="mx-auto w-full max-w-3xl px-4 py-16 space-y-8 sm:px-6">
       <JsonLd data={articleJsonLd} />
       <Breadcrumbs
         items={[
@@ -131,7 +131,7 @@ export default async function BlogPostPage({
             {updatedDate && updatedDate !== publishedDate ? ` · Updated ${updatedDate}` : ""}
           </span>
         </div>
-        <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+        <h1 className="font-heading text-[clamp(1.6rem,4.4vw,2.25rem)] font-bold tracking-tight leading-tight">
           <span className="text-slate-900">{post.title}</span>
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{post.excerpt}</p>

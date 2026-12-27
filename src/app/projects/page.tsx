@@ -37,7 +37,7 @@ export default async function ProjectsPage() {
   const { projects } = await getProjects();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
+    <div className="page-shell py-16 space-y-10">
       <JsonLd
         data={getWebPageJsonLd({
           type: "CollectionPage",
@@ -60,7 +60,7 @@ export default async function ProjectsPage() {
           Portfolio &amp; Case Studies
         </span>
         <RevealWords
-          className="mt-2 font-heading text-4xl font-bold tracking-tight text-slate-900"
+          className="mt-2 font-heading text-[clamp(1.75rem,4.8vw,2.5rem)] font-bold tracking-tight text-slate-900"
           words={[
             { text: "Projects", className: "text-blue-600" },
             { text: "&" },

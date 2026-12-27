@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-24 text-center space-y-6">
+    <div className="mx-auto w-full max-w-3xl px-4 py-24 text-center space-y-6 sm:px-6">
       <div className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1 font-mono text-xs font-semibold text-rose-700">
         <Search className="h-3.5 w-3.5" />
         404 · Page Not Found
       </div>
 
-      <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
+      <h1 className="font-heading text-[clamp(1.85rem,5.4vw,3rem)] font-bold tracking-tight text-slate-900">
         This <span className="text-blue-600">page</span> does{" "}
         <span className="text-violet-600">not</span>{" "}
         <span className="text-rose-600">exist.</span>

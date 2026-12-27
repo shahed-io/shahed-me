@@ -53,8 +53,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80">
-      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5 group" aria-label="Md Shahed home">
+      <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6">
+        <Link href="/" className="flex min-w-0 shrink items-center gap-2.5 group" aria-label="Md Shahed home">
           <span className="shrink-0 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
             <BrandMark showStatus />
           </span>
@@ -62,7 +62,7 @@ export default function Navbar() {
             <span className="block truncate font-heading text-[16px] font-bold leading-none tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
               Md Shahed
             </span>
-            <span className="brand-lockup-sub mt-1.5 flex items-center gap-1.5">
+            <span className="brand-lockup-sub mt-1.5 flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-blue-600">Web Developer</span>
               <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-slate-300" aria-hidden="true" />
               <span className="text-violet-600">Shahed IT</span>
@@ -72,7 +72,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/75 p-1 shadow-inner shadow-slate-900/[0.02]"
+          className="hidden lg:flex items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/75 p-1 shadow-inner shadow-slate-900/[0.02]"
         >
           {NAV_ITEMS.map((item) => {
             const active =
@@ -93,7 +93,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden lg:flex items-center gap-2.5">
           <Link
             href="/contact"
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-600/25 hover:from-blue-700 hover:to-indigo-700 hover:shadow-md transition-all"
@@ -106,7 +106,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm hover:bg-slate-50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-sm hover:bg-slate-50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -119,7 +119,7 @@ export default function Navbar() {
         id="mobile-navigation"
         inert={!open}
         aria-hidden={!open}
-        className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
+        className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
           open ? "max-h-[calc(100dvh-68px)] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >

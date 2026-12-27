@@ -58,7 +58,7 @@ const MILESTONES = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-12">
+    <div className="mx-auto w-full max-w-5xl px-4 py-16 space-y-12 sm:px-6">
       <JsonLd data={getProfilePageJsonLd(`${SITE_ORIGIN}/about`)} />
       <JsonLd
         data={getWebPageJsonLd({
@@ -94,13 +94,13 @@ export default function AboutPage() {
             Founder Biography · {PERSON.tagline}
           </span>
           <RevealWords
-            className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-slate-900"
+            className="font-heading text-[clamp(1.85rem,5.4vw,3rem)] font-bold tracking-tight text-slate-900"
             words={[
               { text: "Md", className: "text-blue-600" },
               { text: "Shahed.", className: "text-violet-600" },
             ]}
           />
-          <p className="font-heading text-xl sm:text-2xl font-bold tracking-tight">
+          <p className="font-heading text-[clamp(1.1rem,3.2vw,1.5rem)] font-bold tracking-tight leading-snug">
             <span className="text-indigo-700">CEO &amp; Founder of Shahed IT</span>
             <span className="text-slate-400"> · </span>
             <span className="text-emerald-700">Senior Web Developer</span>

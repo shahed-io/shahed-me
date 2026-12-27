@@ -124,7 +124,7 @@ export default function DashboardPage() {
 
   if (!token || !user) {
     return (
-      <div className="mx-auto max-w-md px-4 py-20">
+      <div className="mx-auto w-full max-w-md px-4 py-20">
         <div className="rounded-2xl card-elevated p-6 sm:p-8 space-y-6">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
@@ -177,7 +177,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 space-y-10">
+    <div className="page-shell py-14 space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600">
