@@ -1,9 +1,11 @@
-import { Code2, ShoppingCart, Globe, Server, Palette, SearchCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Code2, ShoppingCart, Globe, Server, Palette, SearchCheck } from "lucide-react";
 import Tilt3DCard from "./Tilt3DCard";
 
 const CAPABILITIES = [
   {
     icon: Code2,
+    href: "/services#custom-web-apps",
     title: "Custom Web Apps & SaaS",
     desc: "End-to-end web applications, client portals, booking engines, and custom business dashboards tailored to your workflow.",
     tags: ["React / Next.js", "TypeScript", "Vue", "Full-Stack"],
@@ -14,6 +16,7 @@ const CAPABILITIES = [
   },
   {
     icon: ShoppingCart,
+    href: "/services#ecommerce",
     title: "E-Commerce & Online Stores",
     desc: "High-converting storefronts, multi-vendor marketplaces, custom checkouts, inventory management, and bKash / SSLCommerz / Stripe integration.",
     tags: ["Custom Commerce", "WooCommerce", "Shopify", "Payments"],
@@ -24,6 +27,7 @@ const CAPABILITIES = [
   },
   {
     icon: Globe,
+    href: "/services#business-websites",
     title: "Business, Corporate & CMS Sites",
     desc: "Credible company websites, agency portals, news & blog platforms, and landing pages built for clarity and fast mobile loading.",
     tags: ["WordPress", "Headless CMS", "Corporate", "Landing Pages"],
@@ -34,6 +38,7 @@ const CAPABILITIES = [
   },
   {
     icon: Server,
+    href: "/services#backend-apis",
     title: "Backend, APIs & Databases",
     desc: "Secure authentication, REST & GraphQL APIs, third-party integrations, payment webhooks, and scalable relational or NoSQL databases.",
     tags: ["Node.js / Express", "PHP / Laravel", "PostgreSQL", "MySQL / MongoDB"],
@@ -44,6 +49,7 @@ const CAPABILITIES = [
   },
   {
     icon: Palette,
+    href: "/services#ui-ux-seo",
     title: "UI/UX & Responsive Frontend",
     desc: "Human-centered interface design, accessible component systems, crisp typography, and pixel-accurate implementation across every device.",
     tags: ["UI/UX Design", "Tailwind CSS", "Design Systems", "Responsive"],
@@ -54,6 +60,7 @@ const CAPABILITIES = [
   },
   {
     icon: SearchCheck,
+    href: "/services#ui-ux-seo",
     title: "Speed, Technical SEO & Support",
     desc: "Core Web Vitals optimization, Schema.org structured data, security hardening, server deployment, and long-term technical maintenance.",
     tags: ["Technical SEO", "Core Web Vitals", "DevOps / VPS", "Maintenance"],
@@ -89,28 +96,38 @@ export default function CapabilitiesSection() {
             const Icon = cap.icon;
             return (
               <Tilt3DCard key={cap.title} maxTilt={5} className="rounded-2xl h-full">
-                <div className="group relative h-full overflow-hidden rounded-2xl card-elevated p-6 transition-all duration-200">
+                <Link
+                  href={cap.href}
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl card-elevated p-6 transition-all duration-200"
+                >
                   <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${cap.topBar}`} />
-                  <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl border ${cap.iconBox}`}
-                  >
-                    <Icon className="h-5 w-5" />
+                  <div>
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl border ${cap.iconBox}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className={`mt-4 font-heading text-lg font-bold transition-colors ${cap.titleColor}`}>
+                      {cap.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{cap.desc}</p>
                   </div>
-                  <h3 className={`mt-4 font-heading text-lg font-bold transition-colors ${cap.titleColor}`}>
-                    {cap.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{cap.desc}</p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {cap.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium ${cap.tagStyle}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="mt-5 space-y-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {cap.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-medium ${cap.tagStyle}`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 group-hover:underline">
+                      Explore service <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
                   </div>
-                </div>
+                </Link>
               </Tilt3DCard>
             );
           })}

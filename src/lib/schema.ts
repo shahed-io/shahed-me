@@ -96,6 +96,19 @@ export function getGlobalJsonLd() {
         publisher: { "@id": PERSON_ID },
         inLanguage: ["en-US", "bn-BD"],
       },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": `${SITE_ORIGIN}/#navigation`,
+        name: "Primary Navigation",
+        hasPart: [
+          { "@type": "SiteNavigationElement", name: "Md Shahed — Home", url: SITE_ORIGIN },
+          { "@type": "SiteNavigationElement", name: "About Md Shahed", url: `${SITE_ORIGIN}/about` },
+          { "@type": "SiteNavigationElement", name: "Web Development Services", url: `${SITE_ORIGIN}/services` },
+          { "@type": "SiteNavigationElement", name: "Projects & Case Studies", url: `${SITE_ORIGIN}/projects` },
+          { "@type": "SiteNavigationElement", name: "Journal", url: `${SITE_ORIGIN}/blog` },
+          { "@type": "SiteNavigationElement", name: "Contact & Email Md Shahed", url: `${SITE_ORIGIN}/contact` },
+        ],
+      },
     ],
   };
 }
@@ -147,6 +160,24 @@ export function getServicesJsonLd() {
       addressRegion: "Rajshahi",
       addressCountry: "BD",
     },
+  };
+}
+
+export function getWebPageJsonLd(opts: {
+  type: "AboutPage" | "ContactPage" | "CollectionPage" | "WebPage";
+  url: string;
+  name: string;
+  description: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type,
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    about: { "@id": PERSON_ID },
+    mainEntity: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
 

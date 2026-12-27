@@ -1,8 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Check, ShoppingBag, X } from "lucide-react";
+import { Check, Mail, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { API_BASE, parseApiResponse, Product } from "@/lib/api";
+import { SOCIAL_LINKS } from "@/lib/identity";
 
 const CARD_THEMES = [
   {
@@ -199,13 +200,31 @@ export default function ServiceOrderGrid({ products }: { products: Product[] }) 
 
               {feedback && (
                 <div
-                  className={`rounded-xl border p-3 text-xs font-medium ${
+                  className={`space-y-2 rounded-xl border p-3 text-xs font-medium ${
                     feedback.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                       : "border-rose-200 bg-rose-50 text-rose-700"
                   }`}
                 >
-                  {feedback.message}
+                  <p>{feedback.message}</p>
+                  {!feedback.ok && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <a
+                        href={`mailto:${SOCIAL_LINKS.emailRaw}?subject=${encodeURIComponent(`Order Request: ${selected.name}`)}&body=${encodeURIComponent(`Name: ${customerName}\nPhone: ${customerPhone}\n\n${notes}`)}`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-700 hover:bg-blue-50"
+                      >
+                        <Mail className="h-3 w-3" /> Email Order
+                      </a>
+                      <a
+                        href={`${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(`Hi Md Shahed, I'd like to order ${selected.name}. Name: ${customerName}, Email: ${customerEmail}. ${notes}`)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50"
+                      >
+                        <MessageCircle className="h-3 w-3" /> WhatsApp Order
+                      </a>
+                    </div>
+                  )}
                 </div>
               )}
 

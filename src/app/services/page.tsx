@@ -71,36 +71,50 @@ export default async function ServicesPage() {
       </section>
 
       <section className="grid gap-6 border-t border-slate-200 pt-12 sm:grid-cols-2 lg:grid-cols-3">
-        <div id="custom-web-apps" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-heading text-lg font-bold text-slate-900">Custom Web Apps &amp; SaaS</h2>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Tailor-made React, Next.js, and TypeScript applications, client portals, and SaaS dashboards engineered for speed and scale.
-          </p>
-        </div>
-        <div id="ecommerce" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-heading text-lg font-bold text-slate-900">E-Commerce &amp; Gateways</h2>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            High-converting online stores with bKash, Nagad, SSLCommerz, and Stripe checkout, courier tracking, and inventory control.
-          </p>
-        </div>
-        <div id="business-websites" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-heading text-lg font-bold text-slate-900">WordPress &amp; Corporate Sites</h2>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Fast, editable WordPress and corporate websites built to establish credibility and convert visitors into qualified leads.
-          </p>
-        </div>
-        <div id="backend-apis" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-heading text-lg font-bold text-slate-900">Backend APIs &amp; Databases</h2>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Secure Node.js/Express and PostgreSQL/MySQL architectures with role-based auth, webhooks, and clean REST APIs.
-          </p>
-        </div>
-        <div id="ui-ux-seo" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-heading text-lg font-bold text-slate-900">UI/UX &amp; Technical SEO</h2>
-          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Core Web Vitals optimization, Schema.org structured data, clean canonicals, and accessible responsive interfaces.
-          </p>
-        </div>
+        {[
+          {
+            id: "custom-web-apps",
+            title: "Custom Web Apps & SaaS",
+            desc: "Tailor-made React, Next.js, and TypeScript applications, client portals, and SaaS dashboards engineered for speed and scale.",
+          },
+          {
+            id: "ecommerce",
+            title: "E-Commerce & Gateways",
+            desc: "High-converting online stores with bKash, Nagad, SSLCommerz, and Stripe checkout, courier tracking, and inventory control.",
+          },
+          {
+            id: "business-websites",
+            title: "WordPress & Corporate Sites",
+            desc: "Fast, editable WordPress and corporate websites built to establish credibility and convert visitors into qualified leads.",
+          },
+          {
+            id: "backend-apis",
+            title: "Backend APIs & Databases",
+            desc: "Secure Node.js/Express and PostgreSQL/MySQL architectures with role-based auth, webhooks, and clean REST APIs.",
+          },
+          {
+            id: "ui-ux-seo",
+            title: "UI/UX & Technical SEO",
+            desc: "Core Web Vitals optimization, Schema.org structured data, clean canonicals, and accessible responsive interfaces.",
+          },
+        ].map((item) => (
+          <Link
+            key={item.id}
+            id={item.id}
+            href="/contact"
+            className="group scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <h2 className="font-heading text-lg font-bold text-slate-900 group-hover:text-blue-700">
+                {item.title}
+              </h2>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+            </div>
+            <span className="mt-4 inline-block font-mono text-xs font-semibold text-blue-600 group-hover:underline">
+              Discuss this service →
+            </span>
+          </Link>
+        ))}
       </section>
     </div>
   );

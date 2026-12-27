@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/api";
+import { SITE_ORIGIN } from "@/lib/identity";
+import { getWebPageJsonLd } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -33,6 +36,15 @@ export default async function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
+      <JsonLd
+        data={getWebPageJsonLd({
+          type: "CollectionPage",
+          url: `${SITE_ORIGIN}/projects`,
+          name: "Projects & Case Studies | Md Shahed",
+          description:
+            "Web applications, e-commerce storefronts, and business portals engineered by Md Shahed — Senior Web Developer in Bangladesh.",
+        })}
+      />
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },

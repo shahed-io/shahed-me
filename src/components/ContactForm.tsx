@@ -1,8 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import { API_BASE, parseApiResponse } from "@/lib/api";
+import { SOCIAL_LINKS } from "@/lib/identity";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -135,14 +136,38 @@ export default function ContactForm() {
 
       {status && (
         <div
-          className={`flex items-start gap-2 rounded-xl border p-3.5 text-sm font-medium ${
+          className={`space-y-2.5 rounded-xl border p-3.5 text-sm font-medium ${
             status.type === "ok"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800"
               : "border-rose-200 bg-rose-50 text-rose-700"
           }`}
         >
-          {status.type === "ok" && <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" />}
-          <span>{status.text}</span>
+          <div className="flex items-start gap-2">
+            {status.type === "ok" && (
+              <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" />
+            )}
+            <span>{status.text}</span>
+          </div>
+          {status.type === "err" && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <a
+                href={`mailto:${SOCIAL_LINKS.emailRaw}?subject=${encodeURIComponent(subject || "Project Inquiry")}&body=${encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nBudget: ${budgetRange}\n\n${message}`)}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-blue-700 hover:bg-blue-50"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                Send via Email
+              </a>
+              <a
+                href={`${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(`Hi Md Shahed, I'm ${name || "interested in a project"} (${subject || "Web Project"}): ${message}`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-emerald-700 hover:bg-emerald-50"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                Send via WhatsApp
+              </a>
+            </div>
+          )}
         </div>
       )}
 

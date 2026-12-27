@@ -4,7 +4,7 @@ import { PERSON, SITE_ORIGIN, SOCIAL_LINKS } from "@/lib/identity";
 import { ArrowUpRight } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
-import { getProfilePageJsonLd } from "@/lib/schema";
+import { getProfilePageJsonLd, getWebPageJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: {
@@ -58,6 +58,15 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-12">
       <JsonLd data={getProfilePageJsonLd(`${SITE_ORIGIN}/about`)} />
+      <JsonLd
+        data={getWebPageJsonLd({
+          type: "AboutPage",
+          url: `${SITE_ORIGIN}/about`,
+          name: "About Md Shahed | Senior Web Developer in Rajshahi, Bangladesh",
+          description:
+            "Biography of Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Rajshahi, Bangladesh.",
+        })}
+      />
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },

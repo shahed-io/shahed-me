@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ServiceOrderGrid from "@/components/ServiceOrderGrid";
 import ContactForm from "@/components/ContactForm";
+import CopyEmailButton from "@/components/CopyEmailButton";
 import Tilt3DCard from "@/components/Tilt3DCard";
 
 export const metadata: Metadata = {
@@ -136,51 +137,65 @@ export default async function HomePage() {
 
         {/* CREDIBILITY STRIP (Multi-Color Accent Cards on Pure White) */}
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-5">
+          <Link
+            href="/about"
+            className="group rounded-2xl border border-blue-100 bg-blue-50/40 p-5 hover:border-blue-300 hover:bg-blue-50/70 transition-colors"
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
               <Briefcase className="h-4 w-4" />
             </div>
-            <p className="mt-3 font-heading text-sm font-bold text-slate-900">
+            <p className="mt-3 font-heading text-sm font-bold text-slate-900 group-hover:text-blue-700">
               CEO &amp; Founder, Shahed IT
             </p>
-            <p className="mt-0.5 text-xs font-medium text-blue-700">2019 – Present (7+ Years)</p>
-          </div>
+            <p className="mt-0.5 text-xs font-medium text-blue-700">2019 – Present (7+ Years) →</p>
+          </Link>
 
-          <div className="rounded-2xl border border-violet-100 bg-violet-50/40 p-5">
+          <Link
+            href="/services"
+            className="group rounded-2xl border border-violet-100 bg-violet-50/40 p-5 hover:border-violet-300 hover:bg-violet-50/70 transition-colors"
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-700">
               <Layers className="h-4 w-4" />
             </div>
-            <p className="mt-3 font-heading text-sm font-bold text-slate-900">
+            <p className="mt-3 font-heading text-sm font-bold text-slate-900 group-hover:text-violet-700">
               All-In-One Web Development
             </p>
             <p className="mt-0.5 text-xs font-medium text-violet-700">
-              Apps · E-Commerce · WordPress · SEO
+              Apps · E-Commerce · WordPress · SEO →
             </p>
-          </div>
+          </Link>
 
-          <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-5">
+          <Link
+            href="/contact"
+            className="group rounded-2xl border border-amber-100 bg-amber-50/40 p-5 hover:border-amber-300 hover:bg-amber-50/70 transition-colors"
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
               <MapPin className="h-4 w-4" />
             </div>
-            <p className="mt-3 font-heading text-sm font-bold text-slate-900">
+            <p className="mt-3 font-heading text-sm font-bold text-slate-900 group-hover:text-amber-800">
               {PERSON.location}
             </p>
             <p className="mt-0.5 text-xs font-medium text-amber-800">
-              Serving Dhaka, Rajshahi &amp; All BD · {PERSON.languages}
+              Serving Dhaka, Rajshahi &amp; All BD · {PERSON.languages} →
             </p>
-          </div>
+          </Link>
 
-          <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5">
+          <a
+            href={SOCIAL_LINKS.facebook}
+            target="_blank"
+            rel="noreferrer"
+            className="group rounded-2xl border border-emerald-100 bg-emerald-50/40 p-5 hover:border-emerald-300 hover:bg-emerald-50/70 transition-colors"
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
               <Users className="h-4 w-4" />
             </div>
-            <p className="mt-3 font-heading text-sm font-bold text-slate-900">
+            <p className="mt-3 font-heading text-sm font-bold text-slate-900 group-hover:text-emerald-700">
               {PERSON.followers} Community Followers
             </p>
             <p className="mt-0.5 text-xs font-medium text-emerald-700">
-              facebook.com/shahed.io
+              facebook.com/shahed.io ↗
             </p>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -253,6 +268,12 @@ export default async function HomePage() {
                         </span>
                       ))}
                     </div>
+                    <Link
+                      href="/projects"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-600 hover:underline"
+                    >
+                      View Case Study <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -391,27 +412,39 @@ export default async function HomePage() {
               an e-commerce store, a WordPress/business site, or technical SEO. Prefer direct chat?
               Reach me on WhatsApp or email.
             </p>
-            <div className="space-y-2.5 pt-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 font-mono text-xs">
+            <div className="space-y-3 pt-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 font-mono text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-slate-500">
+                  Email:{" "}
+                  <a href={SOCIAL_LINKS.email} className="font-semibold text-blue-700 hover:underline">
+                    {SOCIAL_LINKS.emailRaw}
+                  </a>
+                </p>
+                <CopyEmailButton email={SOCIAL_LINKS.emailRaw} />
+              </div>
               <p className="text-slate-500">
-                Email:{" "}
-                <a href={SOCIAL_LINKS.email} className="font-semibold text-blue-700 hover:underline">
-                  {SOCIAL_LINKS.emailRaw}
-                </a>
-              </p>
-              <p className="text-slate-500">
-                WhatsApp:{" "}
+                Phone:{" "}
+                <a href={SOCIAL_LINKS.phone} className="font-semibold text-slate-900 hover:underline">
+                  {SOCIAL_LINKS.phoneDisplay}
+                </a>{" "}
+                ·{" "}
                 <a
                   href={SOCIAL_LINKS.whatsapp}
                   target="_blank"
                   rel="noreferrer"
                   className="font-semibold text-emerald-700 hover:underline"
                 >
-                  {SOCIAL_LINKS.phoneDisplay}
+                  WhatsApp Chat ↗
                 </a>
               </p>
               <p className="text-slate-500">
                 Location: <span className="font-semibold text-slate-900">{PERSON.location}</span>
               </p>
+              <div className="pt-1">
+                <Link href="/contact" className="font-semibold text-blue-600 hover:underline">
+                  Open full contact page →
+                </Link>
+              </div>
             </div>
           </div>
           <div className="lg:col-span-7">

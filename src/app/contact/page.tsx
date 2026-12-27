@@ -1,35 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import CopyEmailButton from "@/components/CopyEmailButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { PERSON, SOCIAL_LINKS } from "@/lib/identity";
+import JsonLd from "@/components/JsonLd";
+import { PERSON, SITE_ORIGIN, SOCIAL_LINKS } from "@/lib/identity";
+import { getWebPageJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Contact Md Shahed | Senior Web Developer in Bangladesh",
   },
   description:
-    "Contact Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Rajshahi, Bangladesh for custom web applications, e-commerce stores, WordPress websites, and technical SEO consulting.",
+    "Contact & Email Md Shahed (ceo@shahed.com.bd, +880 1823-378888) — CEO & Founder of Shahed IT and Senior Web Developer in Rajshahi, Bangladesh for web apps, e-commerce & SEO.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact Md Shahed | Senior Web Developer in Bangladesh",
     description:
-      "Contact Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh for web applications, e-commerce, WordPress & technical SEO.",
+      "Email ceo@shahed.com.bd or WhatsApp +880 1823-378888 — Contact Md Shahed, CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh.",
     url: "/contact",
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Md Shahed | Senior Web Developer in Bangladesh",
     description:
-      "Contact Md Shahed — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh for web applications, e-commerce, WordPress & technical SEO.",
+      "Email ceo@shahed.com.bd or WhatsApp +880 1823-378888 — Contact Md Shahed, CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh.",
   },
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
+      <JsonLd
+        data={getWebPageJsonLd({
+          type: "ContactPage",
+          url: `${SITE_ORIGIN}/contact`,
+          name: "Contact Md Shahed | Senior Web Developer in Bangladesh",
+          description:
+            "Contact and email Md Shahed (ceo@shahed.com.bd) — CEO & Founder of Shahed IT and Senior Web Developer in Bangladesh.",
+        })}
+      />
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
@@ -65,31 +78,75 @@ export default function ContactPage() {
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-600">
                 Email
               </span>
-              <a
-                href={SOCIAL_LINKS.email}
-                className="mt-0.5 block font-semibold text-slate-900 hover:text-blue-600"
-              >
-                {SOCIAL_LINKS.emailRaw}
-              </a>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                <a
+                  href={SOCIAL_LINKS.email}
+                  className="font-semibold text-slate-900 hover:text-blue-600 break-all"
+                >
+                  {SOCIAL_LINKS.emailRaw}
+                </a>
+                <CopyEmailButton email={SOCIAL_LINKS.emailRaw} />
+              </div>
             </div>
             <div>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
-                Phone / WhatsApp
+                Phone &amp; WhatsApp
               </span>
-              <a
-                href={SOCIAL_LINKS.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-0.5 block font-semibold text-slate-900 hover:text-emerald-700"
-              >
-                {SOCIAL_LINKS.phoneDisplay}
-              </a>
+              <div className="mt-1 flex flex-wrap items-center gap-3">
+                <a
+                  href={SOCIAL_LINKS.phone}
+                  className="font-semibold text-slate-900 hover:text-blue-600"
+                >
+                  {SOCIAL_LINKS.phoneDisplay}
+                </a>
+                <a
+                  href={SOCIAL_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700 hover:bg-emerald-100"
+                >
+                  WhatsApp <ArrowUpRight className="h-3 w-3" />
+                </a>
+              </div>
             </div>
             <div>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-600">
                 Location
               </span>
-              <span className="mt-0.5 block font-semibold text-slate-900">{PERSON.location}</span>
+              <span className="mt-0.5 block font-semibold text-slate-900">
+                {PERSON.location} (Serving Dhaka &amp; All BD)
+              </span>
+            </div>
+            <div className="border-t border-slate-200 pt-3">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-indigo-600 mb-2">
+                Official Profiles
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={SOCIAL_LINKS.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700"
+                >
+                  Facebook <ArrowUpRight className="h-3 w-3" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+                >
+                  LinkedIn <ArrowUpRight className="h-3 w-3" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900"
+                >
+                  GitHub <ArrowUpRight className="h-3 w-3" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

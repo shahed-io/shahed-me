@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/api";
-import { PERSON } from "@/lib/identity";
+import { PERSON, SITE_ORIGIN } from "@/lib/identity";
+import { getWebPageJsonLd } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -39,6 +41,15 @@ export default async function BlogPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
+      <JsonLd
+        data={getWebPageJsonLd({
+          type: "CollectionPage",
+          url: `${SITE_ORIGIN}/blog`,
+          name: "Journal | Md Shahed – Senior Web Developer in Bangladesh",
+          description:
+            "Engineering guides and field notes by Md Shahed — Senior Web Developer in Bangladesh and CEO & Founder of Shahed IT.",
+        })}
+      />
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
